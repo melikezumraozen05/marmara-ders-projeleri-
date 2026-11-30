@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberGear - Oyuncu Ekipmanları</title>
+  <style>
+    :root {
+      --bg-color: #0b0614;
+      --card-bg: #130a24;
+      --neon-turquoise: #00f0ff;
+      --neon-purple: #a855f7;
+      --text-color: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-color: #2e1065;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: var(--bg-color); color: var(--text-color); min-height: 100vh; display: flex; flex-direction: column; }
+    
+    /* Navbar */
+    header { background-color: var(--card-bg); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 100; }
+    .nav-container { max-width: 1200px; margin: 0 auto; padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.5rem; font-weight: bold; color: var(--neon-turquoise); text-decoration: none; text-shadow: 0 0 10px rgba(0,240,255,0.5); }
+    .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-links a { color: var(--text-color); text-decoration: none; transition: color 0.2s; font-weight: 500; }
+    .nav-links a:hover, .nav-links a.active { color: var(--neon-turquoise); }
+    .cart-link { position: relative; cursor: pointer; display: flex; align-items: center; gap: 0.3rem; }
+    #sepet-sayac { background-color: var(--neon-purple); color: #fff; font-size: 0.75rem; padding: 0.1rem 0.4rem; border-radius: 99px; font-weight: bold; }
+
+    /* Hero */
+    .hero { background: linear-gradient(135deg, #130a24 0%, #1e1b4b 100%); padding: 4rem 1rem; text-align: center; border-bottom: 1px solid var(--border-color); }
+    .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; color: var(--neon-turquoise); text-shadow: 0 0 15px rgba(0,240,255,0.4); }
+    .hero p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .btn { background: linear-gradient(90deg, var(--neon-turquoise), var(--neon-purple)); color: #000; font-weight: bold; padding: 0.75rem 1.5rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; transition: opacity 0.2s; }
+    .btn:hover { opacity: 0.9; }
+
+    /* Main Container */
+    .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; flex: 1; width: 100%; }
+    
+    /* Filters & Search */
+    .filter-section { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+    @media(min-width: 768px) {
+      .filter-section { flex-direction: row; justify-content: space-between; align-items: center; }
+    }
+    .search-input { background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-color); padding: 0.75rem 1rem; border-radius: 4px; width: 100%; max-width: 350px; outline: none; }
+    .search-input:focus { border-color: var(--neon-turquoise); }
+    .categories { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.5rem; }
+    .cat-btn { background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-color); padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; white-space: nowrap; transition: all 0.2s; }
+    .cat-btn:hover, .cat-btn.active { background: var(--neon-purple); border-color: var(--neon-purple); color: #fff; }
+
+    /* Product Grid */
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+    .product-card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 4px 20px rgba(0,240,255,0.15); border-color: var(--neon-turquoise); }
+    .product-img { width: 100%; height: 180px; object-fit: cover; background: #000; }
+    .product-info { padding: 1rem; display: flex; flex-direction: column; flex: 1; }
+    .product-cat { font-size: 0.75rem; color: var(--neon-purple); text-transform: uppercase; font-weight: bold; margin-bottom: 0.3rem; }
+    .product-title { font-size: 1rem; font-weight: bold; margin-bottom: 0.5rem; color: var(--text-color); text-decoration: none; }
+    .product-title:hover { color: var(--neon-turquoise); }
+    .product-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; flex: 1; }
+    .product-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+    .price-box { display: flex; flex-direction: column; }
+    .current-price { font-size: 1.1rem; font-weight: bold; color: var(--neon-turquoise); }
+    .old-price { font-size: 0.8rem; color: var(--text-muted); text-decoration: line-through; }
+    .stock-status { font-size: 0.75rem; margin-bottom: 0.5rem; font-weight: bold; }
+    .stock-warning { color: #f59e0b; }
+    .stock-out { color: #ef4444; }
+    .stock-ok { color: #10b981; }
+
+    .card-actions { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+    .btn-sm { padding: 0.5rem 0.75rem; font-size: 0.85rem; text-align: center; flex: 1; }
+    .btn-outline { background: transparent; border: 1px solid var(--neon-turquoise); color: var(--neon-turquoise); }
+    .btn-outline:hover { background: var(--neon-turquoise); color: #000; }
+
+    /* Cart Drawer / Modal */
+    .cart-drawer { position: fixed; top: 0; right: -400px; width: 100%; max-width: 400px; height: 100%; background-color: var(--card-bg); border-left: 1px solid var(--border-color); z-index: 1000; transition: right 0.3s ease; display: flex; flex-direction: column; }
+    .cart-drawer.open { right: 0; }
+    .cart-header { padding: 1.5rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+    .close-cart { background: none; border: none; color: var(--text-color); font-size: 1.5rem; cursor: pointer; }
+    .cart-body { padding: 1.5rem; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem; }
+    .cart-item-info { flex: 1; }
+    .cart-item-title { font-size: 0.9rem; font-weight: bold; margin-bottom: 0.2rem; }
+    .cart-item-price { font-size: 0.85rem; color: var(--neon-turquoise); }
+    .cart-item-controls { display: flex; align-items: center; gap: 0.5rem; }
+    .cart-footer { padding: 1.5rem; border-top: 1px solid var(--border-color); background: var(--bg-color); }
+    .cart-total { display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: bold; margin-bottom: 1rem; }
+
+    /* Message States */
+    .msg-state { text-align: center; padding: 3rem; color: var(--text-muted); grid-column: 1 / -1; }
+
+    /* Footer */
+    footer { background-color: var(--card-bg); border-top: 1px solid var(--border-color); padding: 2rem 1rem; text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-top: auto; }
+
+    /* Responsive */
+    @media(max-width: 600px) {
+      .hero h1 { font-size: 2rem; }
+      .nav-links { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">CYBERGEAR</a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Ana Sayfa</a>
+        <a href="contact.html">İletişim</a>
+        <a href="#" class="cart-link" id="sepet-tikla">Sepetim (<span id="sepet-sayac">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>GELECEĞİN OYUN EKİPMANLARI</h1>
+    <p>Neon estetiği, üstün performans ve sıfır gecikme ile oyun deneyimini zirveye taşı.</p>
+    <a href="#urunler" class="btn">Keşfetmeye Başla</a>
+  </section>
+
+  <main class="container" id="urunler">
+    <div class="filter-section">
+      <input type="text" id="arama-input" class="search-input" placeholder="Ürün adı ara...">
+      <div class="categories" id="kategori-container">
+        <button class="cat-btn active" data-kategori="Tümü">Tümü</button>
+      </div>
+    </div>
+
+    <div class="product-grid" id="urun-grid">
+      <div class="msg-state">Ürünler yükleniyor...</div>
+    </div>
+  </main>
+
+  <!-- Sepet Paneli -->
+  <div class="cart-drawer" id="sepet-panel">
+    <div class="cart-header">
+      <h2>Alışveriş Sepeti</h2>
+      <button class="close-cart" id="sepet-kapat">&times;</button>
+    </div>
+    <div class="cart-body" id="sepet-liste">
+      <div class="msg-state">Sepetiniz boş.</div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Toplam:</span>
+        <span id="sepet-toplam" style="color: var(--neon-turquoise);">0.00 TL</span>
+      </div>
+      <button class="btn" style="width: 100%; text-align: center;" onclick="alert('Demo aşaması: Ödeme sistemi simüle edildi!')">Siparişi Tamamla</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 CyberGear. Tüm hakları saklıdır. Koyu mod oyuncu ekipmanları.</p>
+  </footer>
+
+  <script>
+    let tumUrunler = [];
+    let aktifKategori = 'Tümü';
+    let aramaMetni = '';
+
+    const urunGrid = document.getElementById('urun-grid');
+    const aramaInput = document.getElementById('arama-input');
+    const kategoriContainer = document.getElementById('kategori-container');
+    const sepetSayac = document.getElementById('sepet-sayac');
+    const sepetTikla = document.getElementById('sepet-tikla');
+    const sepetPanel = document.getElementById('sepet-panel');
+    const sepetKapat = document.getElementById('sepet-kapat');
+    const sepetListe = document.getElementById('sepet-liste');
+    const sepetToplam = document.getElementById('sepet-toplam');
+
+    // Sepet verisini localStorage'dan al
+    function getSepet() {
+      try {
+        return JSON.parse(localStorage.getItem('cybergear_sepet')) || [];
+      } catch(e) {
+        return [];
+      }
+    }
+
+    function saveSepet(sepet) {
+      localStorage.setItem('cybergear_sepet', JSON.stringify(sepet));
+      guncelleSepetUI();
+    }
+
+    // Ürünleri Çek
+    fetch('products.json')
+      .then(res => {
+        if (!res.ok) throw new Error('Veri yüklenemedi');
+        return res.json();
+      })
+      .then(data => {
+        tumUrunler = data;
+        kategoriOlustur(data);
+        filtreleVeGoster();
+      })
+      .catch(err => {
+        urunGrid.innerHTML = `<div class="msg-state">Ürünler yüklenirken bir hata oluştu: ${err.message}</div>`;
+      });
+
+    // Kategorileri Oluştur
+    function kategoriOlustur(urunler) {
+      const kategoriler = ['Tümü', ...new Set(urunler.map(u => u.kategori))];
+      kategoriContainer.innerHTML = '';
+      kategoriler.forEach(kat => {
+        const btn = document.createElement('button');
+        btn.className = `cat-btn ${kat === aktifKategori ? 'active' : ''}`;
+        btn.textContent = kat;
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          aktifKategori = kat;
+          filtreleVeGoster();
+        });
+        kategoriContainer.appendChild(btn);
+      });
+    }
+
+    // Arama ve Kategori Filtreleme
+    aramaInput.addEventListener('input', (e) => {
+      aramaMetni = e.target.value.toLowerCase().trim();
+      filtreleVeGoster();
+    });
+
+    function filtreleVeGoster() {
+      const filtrelenmis = tumUrunler.filter(u => {
+        const uyumluKat = aktifKategori === 'Tümü' || u.kategori === aktifKategori;
+        const uyumluArama = u.ad.toLowerCase().includes(aramaMetni) || u.kisa_aciklama.toLowerCase().includes(aramaMetni);
+        return uyumluKat && uyumluArama;
+      });
+      urunleriEkranaBas(filtrelenmis);
+    }
+
+    // Ürünleri DOM'a bas
+    function urunleriEkranaBas(urunler) {
+      if (urunler.length === 0) {
+        urunGrid.innerHTML = `<div class="msg-state">Aradığınız kriterlere uygun ürün bulunamadı.</div>`;
+        return;
+      }
+
+      urunGrid.innerHTML = '';
+      urunler.forEach(u => {
+        const indirimOrani = u.eski_fiyat > u.fiyat ? Math.round(((u.eski_fiyat - u.fiyat) / u.eski_fiyat) * 100) : 0;
+        
+        let stokDurumHTML = '';
+        if (u.stok === 0) {
+          stokDurumHTML = `<div class="stock-status stock-out">Tükendi</div>`;
+        } else if (u.stok <= 4) {
+          stokDurumHTML = `<div class="stock-status stock-warning">Son ${u.stok} ürün!</div>`;
+        } else {
+          stokDurumHTML = `<div class="stock-status stock-ok">Stokta Var</div>`;
+        }
+
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <img src="${u.gorsel}" alt="${u.ad}" class="product-img" loading="lazy">
+          <div class="product-info">
+            <span class="product-cat">${u.kategori}</span>
+            <a href="product.html?id=${u.id}" class="product-title">${u.ad}</a>
+            <p class="product-desc">${u.kisa_aciklama}</p>
+            ${stokDurumHTML}
+            <div class="product-footer">
+              <div class="price-box">
+                <span class="current-price">${u.fiyat.toFixed(2)} TL</span>
+                ${u.eski_fiyat > u.fiyat ? `<span class="old-price">${u.eski_fiyat.toFixed(2)} TL</span>` : ''}
+              </div>
+            </div>
+            <div class="card-actions">
+              <a href="product.html?id=${u.id}" class="btn btn-sm btn-outline">Detaylar</a>
+              <button class="btn btn-sm" ${u.stok === 0 ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''} onclick="sepeteEkle(${u.id})">Sepete Ekle</button>
+            </div>
+          </div>
+        `;
+        urunGrid.appendChild(card);
+      });
+    }
+
+    // Sepet İşlemleri
+    window.sepeteEkle = function(id) {
+      const urun = tumUrunler.find(u => u.id === id);
+      if (!urun || urun.stok <= 0) return;
+
+      let sepet = getSepet();
+      const mevcut = sepet.find(item => item.id === id);
+
+      if (mevcut) {
+        if (mevcut.adet < urun.stok) {
+          mevcut.adet++;
+        } else {
+          alert('Stok sınırına ulaşıldı.');
+          return;
+        }
+      } else {
+        sepet.push({
+          id: urun.id,
+          ad: urun.ad,
+          fiyat: urun.fiyat,
+          gorsel: urun.gorsel,
+          adet: 1,
+          stok: urun.stok
+        });
+      }
+      saveSepet(sepet);
+      sepetPanel.classList.add('open');
+    };
+
+    function guncelleSepetUI() {
+      const sepet = getSepet();
+      const toplamAdet = sepet.reduce((acc, item) => acc + item.adet, 0);
+      sepetSayac.textContent = toplamAdet;
+
+      if (sepet.length === 0) {
+        sepetListe.innerHTML = `<div class="msg-state">Sepetiniz boş.</div>`;
+        sepetToplam.textContent = '0.00 TL';
+        return;
+      }
+
+      sepetListe.innerHTML = '';
+      let genelToplam = 0;
+
+      sepet.forEach(item => {
+        genelToplam += item.fiyat * item.adet;
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+          <div class="cart-item-info">
+            <div class="cart-item-title">${item.ad}</div>
+            <div class="cart-item-price">${item.fiyat.toFixed(2)} TL x ${item.adet}</div>
+          </div>
+          <div class="cart-item-controls">
+            <button class="btn btn-sm btn-outline" onclick="adetDegistir(${item.id}, -1)">-</button>
+            <span>${item.adet}</span>
+            <button class="btn btn-sm btn-outline" onclick="adetDegistir(${item.id}, 1)">+</button>
+            <button class="btn btn-sm" style="background:#ef4444;color:#fff;" onclick="sepettenSil(${item.id})">Sil</button>
+          </div>
+        `;
+        sepetListe.appendChild(div);
+      });
+
+      sepetToplam.textContent = genelToplam.toFixed(2) + ' TL';
+    }
+
+    window.adetDegistir = function(id, miktar) {
+      let sepet = getSepet();
+      const item = sepet.find(i => i.id === id);
+      if (!item) return;
+
+      const yeniAdet = item.adet + miktar;
+      if (yeniAdet > item.stok) {
+        alert('Stok sınırını aşamazsınız.');
+        return;
+      }
+
+      if (yeniAdet <= 0) {
+        sepettenSil(id);
+      } else {
+        item.adet = yeniAdet;
+        saveSepet(sepet);
+      }
+    };
+
+    window.sepettenSil = function(id) {
+      let sepet = getSepet();
+      sepet = sepet.filter(i => i.id !== id);
+      saveSepet(sepet);
+    };
+
+    sepetTikla.addEventListener('click', (e) => {
+      e.preventDefault();
+      sepetPanel.classList.add('open');
+    });
+
+    sepetKapat.addEventListener('click', () => {
+      sepetPanel.classList.remove('open');
+    });
+
+    // Sayfa açıldığında sepet sayacını güncelle
+    guncelleSepetUI();
+  </script>
+</body>
+</html>
