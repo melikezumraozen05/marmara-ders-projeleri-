@@ -1,0 +1,852 @@
+[
+  {
+    "id": 1,
+    "ad": "CyberMech Pro Mekanik Klavye",
+    "kategori": "Klavyeler",
+    "fiyat": 2499.99,
+    "eski_fiyat": 2999.99,
+    "stok": 12,
+    "puan": 4.8,
+    "gorsel": "urun-gorselleri/1.png",
+    "kisa_aciklama": "Ultra hızlı optik mekanik anahtarlar ve özelleştirilebilir RGB aydınlatma.",
+    "ozellikler": [
+      "Hot-swappable anahtarlar",
+      "Özelleştirilebilir RGB",
+      "Alüminyum gövde",
+      "Kablosuz 2.4GHz ve Bluetooth"
+    ]
+  },
+  {
+    "id": 2,
+    "ad": "NeonStike X Kablosuz Oyuncu Faresi",
+    "kategori": " Fareler",
+    "fiyat": 1299.5,
+    "eski_fiyat": 1599.0,
+    "stok": 3,
+    "puan": 4.6,
+    "gorsel": "urun-gorselleri/2.png",
+    "kisa_aciklama": "26000 DPI hassasiyet ve ultra hafif delikli bal peteği tasarımı.",
+    "ozellikler": [
+      "26K DPI Optik Sensör",
+      "65g ultra hafif",
+      "70 saat pil ömrü",
+      "Neon mor vurgular"
+    ]
+  },
+  {
+    "id": 3,
+    "ad": "VoidSurround 7.1 Kulaklık",
+    "kategori": "Kulaklıklar",
+    "fiyat": 1899.0,
+    "eski_fiyat": 2199.0,
+    "stok": 0,
+    "puan": 4.7,
+    "gorsel": "urun-gorselleri/3.png",
+    "kisa_aciklama": "Uzamsal ses teknolojisi ve gürültü engellemeli mikrofon.",
+    "ozellikler": [
+      "7.1 Sanal Çevresel Ses",
+      "Hafızalı köpük kulak yastıkları",
+      "Gürültü önleyici mikrofon",
+      "Çoklu platform desteği"
+    ]
+  },
+  {
+    "id": 4,
+    "ad": "MatrixGlow RGB Mousepad",
+    "kategori": "Aksesuarlar",
+    "fiyat": 449.9,
+    "eski_fiyat": 599.9,
+    "stok": 25,
+    "puan": 4.3,
+    "gorsel": "urun-gorselleri/4.png",
+    "kisa_aciklama": "Su geçirmez mikro dokulu yüzey ve kenar LED aydınlatma.",
+    "ozellikler": [
+      "900x400 mm geniş boyut",
+      "Kaymaz taban",
+      "14 farklı RGB modu",
+      "Su itici kaplama"
+    ]
+  },
+  {
+    "id": 5,
+    "ad": "CyberDeck Stream Deck",
+    "kategori": "Yayıncı Ekipmanları",
+    "fiyat": 3499.0,
+    "eski_fiyat": 3999.0,
+    "stok": 7,
+    "puan": 4.9,
+    "gorsel": "urun-gorselleri/5.png",
+    "kisa_aciklama": "İçerik üreticileri için özelleştirilebilir 15 LCD tuşlu kontrol paneli.",
+    "ozellikler": [
+      "15 özelleştirilebilir LCD tuş",
+      "Tek dokunuşla makro",
+      "OBS ve Twitch entegrasyonu",
+      "Ayarlanabilir stand"
+    ]
+  },
+  {
+    "id": 6,
+    "ad": "QuantumSwitch 60% Mini Klavye",
+    "kategori": "Klavyeler",
+    "fiyat": 1799.99,
+    "eski_fiyat": 1999.99,
+    "stok": 15,
+    "puan": 4.5,
+    "gorsel": "urun-gorselleri/6.png",
+    "kisa_aciklama": "Kompakt tasarım, mekanik tuşlar ve turkuaz arka aydınlatma.",
+    "ozellikler": [
+      "60% kompakt form",
+      "Çıkarılabilir Type-C kablo",
+      "Kırmızı mekanik anahtarlar",
+      "N-Key Rollover"
+    ]
+  },
+  {
+    "id": 7,
+    "ad": "HyperPulse Ergonomik Fare",
+    "kategori": "Fareler",
+    "fiyat": 999.0,
+    "eski_fiyat": 1299.0,
+    "stok": 4,
+    "puan": 4.2,
+    "gorsel": "urun-gorselleri/7.png",
+    "kisa_aciklama": "Uzun süreli oyun seansları için dikey ergonomik tutuş.",
+    "ozellikler": [
+      "Dikey ergonomi",
+      "10000 DPI",
+      "Programlanabilir 6 tuş",
+      "Mat siyah kaplama"
+    ]
+  },
+  {
+    "id": 8,
+    "ad": "NeonWave Oyuncu Koltuğu",
+    "kategori": "Koltuklar",
+    "fiyat": 5999.0,
+    "eski_fiyat": 6999.0,
+    "stok": 2,
+    "puan": 4.9,
+    "gorsel": "urun-gorselleri/8.png",
+    "kisa_aciklama": "Bel ve boyun destekli, 180 derece yatan profesyonel oyuncu koltuğu.",
+    "ozellikler": [
+      "4D ayarlanabilir kolçaklar",
+      "180 derece yatma",
+      "Nefes alabilen deri",
+      "Çelik iskelet"
+    ]
+  },
+  {
+    "id": 9,
+    "ad": "SpectraMic USB Mikrofon",
+    "kategori": "Yayıncı Ekipmanları",
+    "fiyat": 2199.0,
+    "eski_fiyat": 2599.0,
+    "stok": 10,
+    "puan": 4.7,
+    "gorsel": "urun-gorselleri/9.png",
+    "kisa_aciklama": "Stüdyo kalitesinde ses yakalama ve dokunmatik sessize alma özelliği.",
+    "ozellikler": [
+      "Kardioid kutup deseni",
+      "Dahili pop filtre",
+      "Dokunmatik mute tuşu",
+      "RGB durum göstergesi"
+    ]
+  },
+  {
+    "id": 10,
+    "ad": "CyberEye 4K Web Kamerası",
+    "kategori": "Yayıncı Ekipmanları",
+    "fiyat": 2899.0,
+    "eski_fiyat": 3299.0,
+    "stok": 8,
+    "puan": 4.4,
+    "gorsel": "urun-gorselleri/10.png",
+    "kisa_aciklama": "Ultra HD netlik ve düşük ışıkta üstün performans sağlayan sensör.",
+    "ozellikler": [
+      "4K 30FPS / 1080P 60FPS",
+      "HDR desteği",
+      "Otomatik odaklama",
+      "Gizlilik kapağı"
+    ]
+  },
+  {
+    "id": 11,
+    "ad": "ApexGlitch TKL Klavye",
+    "kategori": "Klavyeler",
+    "fiyat": 2199.5,
+    "eski_fiyat": 2499.5,
+    "stok": 14,
+    "puan": 4.6,
+    "gorsel": "urun-gorselleri/11.png",
+    "kisa_aciklama": "Tenkeyless tasarımıyla masanızda daha fazla alan yaratın.",
+    "ozellikler": [
+      "TKL düzen",
+      "Kahverengi anahtarlar",
+      "Çift enjeksiyon tuş başlıkları",
+      "Mor arka ışık"
+    ]
+  },
+  {
+    "id": 12,
+    "ad": "ShadowStep Kablosuz Fare",
+    "kategori": "Fareler",
+    "fiyat": 1499.0,
+    "eski_fiyat": 1799.0,
+    "stok": 6,
+    "puan": 4.7,
+    "gorsel": "urun-gorselleri/12.png",
+    "kisa_aciklama": "Gecikmesiz kablosuz bağlantı ve uzun pil ömrü.",
+    "ozellikler": [
+      "1ms gecikme",
+      "Optik switchler",
+      "Şarj standı dahil",
+      "Ergonomik form"
+    ]
+  },
+  {
+    "id": 13,
+    "ad": "EchoSound Kulaklık Standı",
+    "kategori": "Aksesuarlar",
+    "fiyat": 599.0,
+    "eski_fiyat": 749.0,
+    "stok": 20,
+    "puan": 4.1,
+    "gorsel": "urun-gorselleri/13.png",
+    "kisa_aciklama": "Dahili USB hub özellikli RGB aydınlatmalı kulaklık standı.",
+    "ozellikler": [
+      "2x USB 3.0 portu",
+      "3.5mm jak çıkışı",
+      "RGB taban",
+      "Sağlam alüminyum direk"
+    ]
+  },
+  {
+    "id": 14,
+    "ad": "TitanArmor Oyuncu Masası",
+    "kategori": "Koltuklar",
+    "fiyat": 7499.0,
+    "eski_fiyat": 8499.0,
+    "stok": 1,
+    "puan": 4.9,
+    "gorsel": "urun-gorselleri/14.png",
+    "kisa_aciklama": "Karbon fiber kaplama yüzey, kablo yönetimi ve bardak tutucu.",
+    "ozellikler": [
+      "Karbon fiber yüzey",
+      "Kablo yönetim kanalı",
+      "Kulaklık askısı",
+      "Tam kaplama mousepad"
+    ]
+  },
+  {
+    "id": 15,
+    "ad": "PulsePad XXL Mousepad",
+    "kategori": "Aksesuarlar",
+    "fiyat": 349.99,
+    "eski_fiyat": 449.99,
+    "stok": 30,
+    "puan": 4.5,
+    "gorsel": "urun-gorselleri/15.png",
+    "kisa_aciklama": "Masanızı tamamen kaplayan devasa, pürüzsüz oyun yüzeyi.",
+    "ozellikler": [
+      "1200x600 mm dev boyut",
+      "Dikişli kenarlar",
+      "Kaymaz kauçuk taban",
+      "Kolay temizlenir"
+    ]
+  },
+  {
+    "id": 16,
+    "ad": "NeonPulse Kulaklık",
+    "kategori": "Kulaklıklar",
+    "fiyat": 1399.0,
+    "eski_fiyat": 1699.0,
+    "stok": 11,
+    "puan": 4.3,
+    "gorsel": "urun-gorselleri/16.png",
+    "kisa_aciklama": "Derin bas ses profili ve neon turkuaz kulaklık detayları.",
+    "ozellikler": [
+      "50mm sürücüler",
+      "Esnek mikrofon",
+      "Kablolu kullanım",
+      "Hafif kafa bandı"
+    ]
+  },
+  {
+    "id": 17,
+    "ad": "CyberVolt Hızlı Şarj İstasyonu",
+    "kategori": "Aksesuarlar",
+    "fiyat": 899.0,
+    "eski_fiyat": 1099.0,
+    "stok": 18,
+    "puan": 4.6,
+    "gorsel": "urun-gorselleri/17.png",
+    "kisa_aciklama": "Gamepad ve akıllı telefonlar için çoklu GaN şarj cihazı.",
+    "ozellikler": [
+      "100W toplam güç",
+      "Çift USB-C portu",
+      "Aşırı akım koruması",
+      "Kompakt tasarım"
+    ]
+  },
+  {
+    "id": 18,
+    "ad": "MatrixGrip Fare Bandı",
+    "kategori": "Aksesuarlar",
+    "fiyat": 199.99,
+    "eski_fiyat": 249.99,
+    "stok": 50,
+    "puan": 4.2,
+    "gorsel": "urun-gorselleri/18.png",
+    "kisa_aciklama": "Kaymayı önleyici özel dokulu tutuş bantları.",
+    "ozellikler": [
+      "Ter emici yapı",
+      "Kolay uygulanır",
+      "İz bırakmayan yapışkan",
+      "Özel kesim"
+    ]
+  },
+  {
+    "id": 19,
+    "ad": "StellarKey Kablosuz Numpad",
+    "kategori": "Klavyeler",
+    "fiyat": 899.0,
+    "eski_fiyat": 1099.0,
+    "stok": 9,
+    "puan": 4.4,
+    "gorsel": "urun-gorselleri/19.png",
+    "kisa_aciklama": "Mekanik tuşlu taşınabilir kablosuz sayı tuş takımı.",
+    "ozellikler": [
+      "Bluetooth 5.0",
+      "Mekanik switchler",
+      "Alüminyum kasa",
+      "Uzun pil ömrü"
+    ]
+  },
+  {
+    "id": 20,
+    "ad": "PhantomLens Işık Çubuğu",
+    "kategori": "Aksesuarlar",
+    "fiyat": 1199.0,
+    "eski_fiyat": 1499.0,
+    "stok": 13,
+    "puan": 4.8,
+    "gorsel": "urun-gorselleri/20.png",
+    "kisa_aciklama": "Monitör üstü aydınlatma ile göz yorgunluğunu önleyin.",
+    "ozellikler": [
+      "Dokunmatik kontrol",
+      "Ayarlanabilir renk sıcaklığı",
+      "Arka ambiyans ışığı",
+      "USB beslemeli"
+    ]
+  },
+  {
+    "id": 21,
+    "ad": "CyberBlade Profesyonel Oyuncu Faresi",
+    "kategori": "Fareler",
+    "fiyat": 1699.0,
+    "eski_fiyat": 1999.0,
+    "stok": 5,
+    "puan": 4.7,
+    "gorsel": "urun-gorselleri/21.png",
+    "kisa_aciklama": "Esports seviyesinde performans ve özelleştirilebilir ağırlıklar.",
+    "ozellikler": [
+      "30000 DPI",
+      "Ağırlık ayar kiti",
+      "Optik mekanik tıklama",
+      "Örgülü kablo"
+    ]
+  },
+  {
+    "id": 22,
+    "ad": "NeonCore RGB Kontrolcüsü",
+    "kategori": "Aksesuarlar",
+    "fiyat": 749.0,
+    "eski_fiyat": 899.0,
+    "stok": 16,
+    "puan": 4.3,
+    "gorsel": "urun-gorselleri/22.png",
+    "kisa_aciklama": "Tüm kasa içi fan ve LED'lerinizi tek merkezden senkronize edin.",
+    "ozellikler": [
+      "6 port fan desteği",
+      "Yazılım kontrolü",
+      "Manyetik montaj",
+      "SATA güç girişi"
+    ]
+  },
+  {
+    "id": 23,
+    "ad": "VoidArmor Oyuncu Sırt Çantası",
+    "kategori": "Aksesuarlar",
+    "fiyat": 1899.0,
+    "eski_fiyat": 2299.0,
+    "stok": 7,
+    "puan": 4.8,
+    "gorsel": "urun-gorselleri/23.png",
+    "kisa_aciklama": "17.3 inç laptoplar için suya dayanıklı sert kabuklu sırt çantası.",
+    "ozellikler": [
+      "17.3 inç korumalı bölme",
+      "Su geçirmez sert kapak",
+      "USB şarj çıkışı",
+      "Ergonomik sırt desteği"
+    ]
+  },
+  {
+    "id": 24,
+    "ad": "HyperStream Mikrofon Kolu",
+    "kategori": "Yayıncı Ekipmanları",
+    "fiyat": 999.0,
+    "eski_fiyat": 1299.0,
+    "stok": 12,
+    "puan": 4.5,
+    "gorsel": "urun-gorselleri/24.png",
+    "kisa_aciklama": "Dahili kablo kanallı profesyonel yayıncı masa mikrofon kolu.",
+    "ozellikler": [
+      "İçeriden yaylı sistem",
+      "360 derece döner",
+      "Gizli kablo kanalı",
+      "Masaya sağlam kelepçe"
+    ]
+  },
+  {
+    "id": 25,
+    "ad": "SpectraEdge Oyuncu Monitör Standı",
+    "kategori": "Aksesuarlar",
+    "fiyat": 1299.0,
+    "eski_fiyat": 1599.0,
+    "stok": 4,
+    "puan": 4.6,
+    "gorsel": "urun-gorselleri/25.png",
+    "kisa_aciklama": "RGB aydınlatmalı ve çekmeceli cam monitör yükseltici.",
+    "ozellikler": [
+      "Temperli cam yüzey",
+      "Dahili çekmece",
+      "RGB kenar aydınlatma",
+      "Ergonomik yükseklik"
+    ]
+  },
+  {
+    "id": 26,
+    "ad": "QuantumNet Oyuncu Ethernet Kablosu",
+    "kategori": "Aksesuarlar",
+    "fiyat": 299.99,
+    "eski_fiyat": 399.99,
+    "stok": 40,
+    "puan": 4.2,
+    "gorsel": "urun-gorselleri/26.png",
+    "kisa_aciklama": "Minimum ping için Cat8 40Gbps yüksek hızda örgülü ethernet kablosu.",
+    "ozellikler": [
+      "Cat8 standardı",
+      "Altın kaplama uçlar",
+      "Örgülü koruma",
+      "2 metre uzunluk"
+    ]
+  },
+  {
+    "id": 27,
+    "ad": "CyberGlow Keycaps Seti",
+    "kategori": "Klavyeler",
+    "fiyat": 599.0,
+    "eski_fiyat": 799.0,
+    "stok": 15,
+    "puan": 4.7,
+    "gorsel": "urun-gorselleri/27.png",
+    "kisa_aciklama": "Puding tarzı ışık geçiren PBT tuş başlığı seti.",
+    "ozellikler": [
+      "PBT malzeme",
+      "Puding tasarım",
+      "MX anahtar uyumlu",
+      "Türkçe Q dizilim ekstraları"
+    ]
+  },
+  {
+    "id": 28,
+    "ad": "NeonGlide Cam Mousepad",
+    "kategori": "Aksesuarlar",
+    "fiyat": 1499.0,
+    "eski_fiyat": 1799.0,
+    "stok": 3,
+    "puan": 4.9,
+    "gorsel": "urun-gorselleri/28.png",
+    "kisa_aciklama": "Sıfır sürtünme sağlayan temperli cam oyuncu yüzeyi.",
+    "ozellikler": [
+      "Temperli cam",
+      "Ultra düşük sürtünme",
+      "Silikon kaymaz taban",
+      "Kolay silinebilir"
+    ]
+  },
+  {
+    "id": 29,
+    "ad": "ShadowSync Bluetooth Adaptör",
+    "kategori": "Aksesuarlar",
+    "fiyat": 399.0,
+    "eski_fiyat": 499.0,
+    "stok": 22,
+    "puan": 4.1,
+    "gorsel": "urun-gorselleri/29.png",
+    "kisa_aciklama": "Bilgisayarınız için Bluetooth 5.3 alıcı adaptör.",
+    "ozellikler": [
+      "Bluetooth 5.3",
+      "Tak-çalıştır",
+      "Düşük enerji tüketimi",
+      "Menzil 20 metre"
+    ]
+  },
+  {
+    "id": 30,
+    "ad": "TitanCool Laptop Soğutucu",
+    "kategori": "Aksesuarlar",
+    "fiyat": 1099.0,
+    "eski_fiyat": 1399.0,
+    "stok": 9,
+    "puan": 4.5,
+    "gorsel": "urun-gorselleri/30.png",
+    "kisa_aciklama": "6 adet yüksek hızlı fan ve LCD hız göstergeli soğutucu taban.",
+    "ozellikler": [
+      "6 fanlı sistem",
+      "LCD ekran ve hız kontrolü",
+      "Ayarlanabilir yükseklik",
+      "Çift USB çıkışı"
+    ]
+  },
+  {
+    "id": 31,
+    "ad": "ApexSound 2.0 Speaker",
+    "kategori": "Kulaklıklar",
+    "fiyat": 1699.0,
+    "eski_fiyat": 1999.0,
+    "stok": 6,
+    "puan": 4.4,
+    "gorsel": "urun-gorselleri/31.png",
+    "kisa_aciklama": "Masaüstü oyuncular için RGB aydınlatmalı kompakt hoparlör seti.",
+    "ozellikler": [
+      "Stereo ses",
+      "Ön kontrol düğmesi",
+      "RGB aydınlatma",
+      "AUX ve Bluetooth"
+    ]
+  },
+  {
+    "id": 32,
+    "ad": "CyberWrist Klavye Bilek Desteği",
+    "kategori": "Klavyeler",
+    "fiyat": 349.99,
+    "eski_fiyat": 449.99,
+    "stok": 28,
+    "puan": 4.3,
+    "gorsel": "urun-gorselleri/32.png",
+    "kisa_aciklama": "Ergonomik hafızalı köpük klavye bilek minderi.",
+    "ozellikler": [
+      "Hafızalı köpük",
+      "Soğutucu jel katman",
+      "Kaymaz taban",
+      "Deri dış yüzey"
+    ]
+  },
+  {
+    "id": 33,
+    "ad": "NeonShield Anti-Static Mat",
+    "kategori": "Aksesuarlar",
+    "fiyat": 499.0,
+    "eski_fiyat": 649.0,
+    "stok": 14,
+    "puan": 4.6,
+    "gorsel": "urun-gorselleri/33.png",
+    "kisa_aciklama": "Bilgisayar tamiri ve montajı için antistatik çalışma matı.",
+    "ozellikler": [
+      "Antistatik silikon",
+      "Manyetik parça bölmeleri",
+      "Isıya dayanıklı",
+      "Kolay temizlik"
+    ]
+  },
+  {
+    "id": 34,
+    "ad": "VoidLink HDMI 2.1 Kablo",
+    "kategori": "Aksesuarlar",
+    "fiyat": 499.0,
+    "eski_fiyat": 599.0,
+    "stok": 35,
+    "puan": 4.8,
+    "gorsel": "urun-gorselleri/34.png",
+    "kisa_aciklama": "4K 120Hz ve 8K 60Hz destekli yüksek hızlı görüntü kablosu.",
+    "ozellikler": [
+      "HDMI 2.1 standardı",
+      "48Gbps bant genişliği",
+      "Örgülü kablo",
+      "2 metre uzunluk"
+    ]
+  },
+  {
+    "id": 35,
+    "ad": "HyperVision Ring Light",
+    "kategori": "Yayıncı Ekipmanları",
+    "fiyat": 1199.0,
+    "eski_fiyat": 1499.0,
+    "stok": 8,
+    "puan": 4.4,
+    "gorsel": "urun-gorselleri/35.png",
+    "kisa_aciklama": "Yayınlar ve video çekimleri için tripodlu 18 inç halka lamba.",
+    "ozellikler": [
+      "18 inç boyut",
+      "Ayarlanabilir parlaklık ve renk",
+      "Tripod ayak dahil",
+      "Telefon tutucu"
+    ]
+  },
+  {
+    "id": 36,
+    "ad": "SpectraGrip Fare Skatez",
+    "kategori": "Aksesuarlar",
+    "fiyat": 149.99,
+    "eski_fiyat": 199.99,
+    "stok": 45,
+    "puan": 4.7,
+    "gorsel": "urun-gorselleri/36.png",
+    "kisa_aciklama": "%100 PTFE saf kaydırıcı ayak değişim seti.",
+    "ozellikler": [
+      "Saf PTFE malzeme",
+      "Düşük sürtünme",
+      "Kolay montaj",
+      "Model uyumlu özel kesim"
+    ]
+  },
+  {
+    "id": 37,
+    "ad": "QuantumPad Kablosuz Şarjlı Mousepad",
+    "kategori": "Aksesuarlar",
+    "fiyat": 1299.0,
+    "eski_fiyat": 1599.0,
+    "stok": 5,
+    "puan": 4.5,
+    "gorsel": "urun-gorselleri/37.png",
+    "kisa_aciklama": "Fare veya telefonunuzu oyun oynarken şarj edin.",
+    "ozellikler": [
+      "Dahili Qi kablosuz şarj",
+      "Sert oyun yüzeyi",
+      "RGB çevre aydınlatma",
+      "USB bağlantı"
+    ]
+  },
+  {
+    "id": 38,
+    "ad": "CyberCase Matkap Kasa",
+    "kategori": "Aksesuarlar",
+    "fiyat": 2899.0,
+    "eski_fiyat": 3399.0,
+    "stok": 2,
+    "puan": 4.9,
+    "gorsel": "urun-gorselleri/38.png",
+    "kisa_aciklama": "Temperli cam yan panel ve turkuaz fanlı oyuncu kasası.",
+    "ozellikler": [
+      "ATX anakart desteği",
+      "4x ARGB fan dahil",
+      "Temperli cam kapak",
+      "Geniş radyatör desteği"
+    ]
+  },
+  {
+    "id": 39,
+    "ad": "NeonKey Kablosuz Sayısal Tuş",
+    "kategori": "Klavyeler",
+    "fiyat": 799.0,
+    "eski_fiyat": 999.0,
+    "stok": 11,
+    "puan": 4.2,
+    "gorsel": "urun-gorselleri/39.png",
+    "kisa_aciklama": "Ofis ve oyunlar için harici mekanik numpad.",
+    "ozellikler": [
+      "2.4G kablosuz",
+      "Mekanik tuşlar",
+      "Şarj edilebilir pil",
+      "Ergonomik açı"
+    ]
+  },
+  {
+    "id": 40,
+    "ad": "ShadowPad Mini Mousepad",
+    "kategori": "Aksesuarlar",
+    "fiyat": 199.0,
+    "eski_fiyat": 249.0,
+    "stok": 35,
+    "puan": 4.1,
+    "gorsel": "urun-gorselleri/40.png",
+    "kisa_aciklama": "Hassas kontrol için optimize edilmiş kompakt mousepad.",
+    "ozellikler": [
+      "300x250 mm boyut",
+      "Hız odaklı yüzey",
+      "Kauçuk taban",
+      "Dayanıklı dikiş"
+    ]
+  },
+  {
+    "id": 41,
+    "ad": "TitanStand Çift Monitör Kolu",
+    "kategori": "Aksesuarlar",
+    "fiyat": 2199.0,
+    "eski_fiyat": 2599.0,
+    "stok": 6,
+    "puan": 4.8,
+    "gorsel": "urun-gorselleri/41.png",
+    "kisa_aciklama": "Amortisörlü çift ekran taşıyıcı masa aparatı.",
+    "ozellikler": [
+      "17-32 inç ekran desteği",
+      "Amortisörlü ayar",
+      "Kablo saklama",
+      "Vesa 75/100 uyumlu"
+    ]
+  },
+  {
+    "id": 42,
+    "ad": "ApexHub USB 3.2 Çoklayıcı",
+    "kategori": "Aksesuarlar",
+    "fiyat": 699.0,
+    "eski_fiyat": 899.0,
+    "stok": 19,
+    "puan": 4.4,
+    "gorsel": "urun-gorselleri/42.png",
+    "kisa_aciklama": "Bireysel anahtarlı 7 portlu yüksek hızlı veri çoğaltıcı.",
+    "ozellikler": [
+      "7x USB 3.2 portu",
+      "Bireysel güç tuşları",
+      "Harici adaptör",
+      "Alüminyum gövde"
+    ]
+  },
+  {
+    "id": 43,
+    "ad": "HyperClip Yakalık Mikrofon",
+    "kategori": "Yayıncı Ekipmanları",
+    "fiyat": 499.0,
+    "eski_fiyat": 599.0,
+    "stok": 15,
+    "puan": 4.3,
+    "gorsel": "urun-gorselleri/43.png",
+    "kisa_aciklama": "Video konferans ve içerik üretimi için klipsli yaka mikrofonu.",
+    "ozellikler": [
+      "3.5mm jak bağlantısı",
+      "Uzun kablo",
+      "Gürültü azaltıcı sünger",
+      "Hafif tasarım"
+    ]
+  },
+  {
+    "id": 44,
+    "ad": "CyberClean Temizlik Jeli",
+    "kategori": "Aksesuarlar",
+    "fiyat": 129.99,
+    "eski_fiyat": 169.99,
+    "stok": 60,
+    "puan": 4.6,
+    "gorsel": "urun-gorselleri/44.png",
+    "kisa_aciklama": "Klavye ve zor erişilen boşluklar için toz toplayıcı hamur.",
+    "ozellikler": [
+      "Kalıntı bırakmaz",
+      "Tekrar kullanılabilir",
+      "Antiseptik yapı",
+      "Hoş koku"
+    ]
+  },
+  {
+    "id": 45,
+    "ad": "SpectraStrap Kablo Düzenleyici",
+    "kategori": "Aksesuarlar",
+    "fiyat": 149.99,
+    "eski_fiyat": 199.99,
+    "stok": 50,
+    "puan": 4.7,
+    "gorsel": "urun-gorselleri/45.png",
+    "kisa_aciklama": "Cırt cırtlı yeniden kullanılabilir kablo toplama bantları (10'lu).",
+    "ozellikler": [
+      "10 adet paket",
+      "Kesilebilir yapı",
+      "Güçlü tutuş",
+      "Siyah renk"
+    ]
+  },
+  {
+    "id": 46,
+    "ad": "QuantumShield Ekran Koruyucu",
+    "kategori": "Aksesuarlar",
+    "fiyat": 399.0,
+    "eski_fiyat": 499.0,
+    "stok": 20,
+    "puan": 4.2,
+    "gorsel": "urun-gorselleri/46.png",
+    "kisa_aciklama": "Oyuncu monitörleri için parlama önleyici mat koruyucu film.",
+    "ozellikler": [
+      "Parlama önleyici",
+      "Çizilmez katman",
+      "Kolay uygulama",
+      "27 inç uyumlu"
+    ]
+  },
+  {
+    "id": 47,
+    "ad": "VoidGlow RGB LED Şerit",
+    "kategori": "Aksesuarlar",
+    "fiyat": 599.0,
+    "eski_fiyat": 799.0,
+    "stok": 25,
+    "puan": 4.5,
+    "gorsel": "urun-gorselleri/47.png",
+    "kisa_aciklama": "Masa arkası ve oda ambiyansı için uzaktan kumandalı LED şerit.",
+    "ozellikler": [
+      "3 metre uzunluk",
+      "Kumandalı kontrol",
+      "USB besleme",
+      "Esnek yapı"
+    ]
+  },
+  {
+    "id": 48,
+    "ad": "NeonGrip Gamepad Kılıfı",
+    "kategori": "Aksesuarlar",
+    "fiyat": 249.99,
+    "eski_fiyat": 329.99,
+    "stok": 30,
+    "puan": 4.3,
+    "gorsel": "urun-gorselleri/48.png",
+    "kisa_aciklama": "Konsol oyun kumandaları için silikon koruyucu ve grip seti.",
+    "ozellikler": [
+      "Kaymaz silikon",
+      "Analog başlık koruyucuları",
+      "Terletmez doku",
+      "Kolay takılır"
+    ]
+  },
+  {
+    "id": 49,
+    "ad": "CyberPad Büyük Boyut Mousepad",
+    "kategori": "Aksesuarlar",
+    "fiyat": 399.0,
+    "eski_fiyat": 499.0,
+    "stok": 22,
+    "puan": 4.6,
+    "gorsel": "urun-gorselleri/49.png",
+    "kisa_aciklama": "Optik ve lazer sensörler için optimize edilmiş orta büyük boy pad.",
+    "ozellikler": [
+      "800x300 mm boyut",
+      "Kalın kauçuk taban",
+      "Örgülü kenar",
+      "Turkuaz logo"
+    ]
+  },
+  {
+    "id": 50,
+    "ad": "ApexPower UPS Kesintisiz Güç",
+    "kategori": "Aksesuarlar",
+    "fiyat": 3499.0,
+    "eski_fiyat": 3999.0,
+    "stok": 3,
+    "puan": 4.9,
+    "gorsel": "urun-gorselleri/50.png",
+    "kisa_aciklama": "Elektrik kesintilerine karşı oyunlarınızı ve sisteminizi koruyun.",
+    "ozellikler": [
+      "1500VA güç",
+      "LCD durum ekranı",
+      "Aşırı voltaj koruması",
+      "Otomatik voltaj regülatörü"
+    ]
+  }
+]

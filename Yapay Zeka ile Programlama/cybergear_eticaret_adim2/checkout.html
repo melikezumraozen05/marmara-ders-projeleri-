@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ödeme | CyberGear</title>
+  <style>
+    :root {
+      --bg-color: #0b0614;
+      --card-bg: #130a24;
+      --neon-turquoise: #00f0ff;
+      --neon-purple: #a855f7;
+      --text-color: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-color: #2e1065;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: var(--bg-color); color: var(--text-color); min-height: 100vh; display: flex; flex-direction: column; }
+    
+    /* Navbar */
+    header { background-color: var(--card-bg); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 100; }
+    .nav-container { max-width: 1200px; margin: 0 auto; padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.5rem; font-weight: bold; color: var(--neon-turquoise); text-decoration: none; text-shadow: 0 0 10px rgba(0,240,255,0.5); }
+    .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-links a { color: var(--text-color); text-decoration: none; transition: color 0.2s; font-weight: 500; }
+    .nav-links a:hover, .nav-links a.active { color: var(--neon-turquoise); }
+    .cart-link { position: relative; cursor: pointer; display: flex; align-items: center; gap: 0.3rem; }
+    #sepet-sayac { background-color: var(--neon-purple); color: #fff; font-size: 0.75rem; padding: 0.1rem 0.4rem; border-radius: 99px; font-weight: bold; }
+
+    [hidden] { display: none !important; }
+    .sayfa { width: min(1200px, 100%); margin: 0 auto; padding: 2rem 1rem 3rem; flex: 1; }
+    h1 { color: var(--neon-turquoise); font-size: clamp(1.8rem, 4vw, 2.45rem); margin-bottom: 1.25rem; }
+    h2, legend { font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; }
+    .duzen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 350px); align-items: start; gap: 1.25rem; }
+    .panel { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: clamp(1rem, 2.8vw, 1.5rem); }
+    .btn { background: linear-gradient(90deg, var(--neon-turquoise), var(--neon-purple)); color: #0b0614; font-weight: 700; font-size: .95rem; padding: .75rem 1.25rem; border: 1px solid transparent; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block; text-align: center; }
+    .btn:hover { filter: brightness(1.12); }
+    .btn.ikincil { background: transparent; border-color: var(--neon-turquoise); color: var(--neon-turquoise); }
+    :focus-visible { outline: 2px solid var(--neon-turquoise); outline-offset: 3px; }
+    .tablo-kapsayici { overflow: auto; }
+    table { width: 100%; min-width: 575px; border-collapse: collapse; text-align: left; }
+    th, td { padding: .8rem .6rem; border-bottom: 1px solid var(--border-color); }
+    th { color: var(--text-muted); font-size: .85rem; }
+    td { font-size: .9rem; }
+    td:nth-child(2), td:nth-child(4) { white-space: nowrap; }
+    .sepet-urun, .adet-kontrol { display: flex; align-items: center; gap: .55rem; }
+    .sepet-urun img, .urun-gorsel-yedek { width: 66px; height: 48px; border-radius: 5px; background: var(--bg-color); border: 1px solid var(--border-color); object-fit: cover; flex: 0 0 auto; }
+    .urun-gorsel-yedek { display: grid; place-items: center; color: var(--neon-turquoise); font-weight: 700; }
+    .adet-kontrol button, .sil { padding: .3rem .55rem; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-color); color: var(--text-color); cursor: pointer; }
+    .adet-kontrol button:disabled { opacity: .45; cursor: default; }
+    .sil { color: #fda4af; }
+    #kupon-formu { margin-top: 1.5rem; max-width: 430px; }
+    .kupon-girdi { display: flex; gap: .5rem; margin-top: .5rem; }
+    #kupon-mesaji { margin-top: .6rem; min-height: 1.25rem; }
+    .hata { color: #fda4af; }
+    .basarili { color: #6ee7b7; }
+    label { font-weight: 600; font-size: .9rem; }
+    input, textarea { width: 100%; min-width: 0; background: var(--bg-color); color: var(--text-color); border: 1px solid #563395; border-radius: 5px; padding: .65rem .7rem; font-size: 1rem; }
+    textarea { resize: vertical; }
+    .ozet dl { display: grid; gap: .8rem; }
+    .ozet dl div, .toplam-satir { display: flex; justify-content: space-between; gap: .5rem; }
+    .ozet dt { color: var(--text-muted); }
+    .ozet dd { text-align: right; }
+    .ozet .toplam-satir, .fis .toplam-satir { padding-top: .9rem; border-top: 1px solid var(--border-color); font-weight: 700; }
+    .toplam-satir strong, #genel-toplam { color: var(--neon-turquoise); }
+    #kupon-etiketi { color: #d8b4fe; font-size: .75rem; margin-left: .3rem; }
+    .ozet .btn { width: 100%; margin-top: 1.25rem; }
+    .bos, .fis { text-align: center; padding: 2.25rem 1.5rem; }
+    .bos .btn, .fis .btn { margin-top: 1rem; }
+    .geri { display: inline-block; margin-bottom: .6rem; color: var(--text-muted); }
+    fieldset { border: 0; min-width: 0; }
+    fieldset + fieldset { margin-top: 1.25rem; border-top: 1px solid var(--border-color); padding-top: .6rem; }
+    .alanlar { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; }
+    .alanlar :is(input, textarea) { display: block; margin-top: .35rem; }
+    .alanlar .tam { grid-column: 1 / -1; }
+    .demo { font-size: .86rem; color: var(--text-muted); margin-bottom: 1rem; }
+    .kart-sahnesi { perspective: 950px; width: min(100%, 375px); margin: 0 auto 1.2rem; }
+    #sanal-kart { position: relative; aspect-ratio: 1.78; transform-style: preserve-3d; transition: transform .45s ease; }
+    #sanal-kart.arka { transform: rotateY(180deg); }
+    .kart-yuzu { position: absolute; inset: 0; border: 1px solid #8650cc; border-radius: 14px; background: radial-gradient(ellipse at 100% 0, #4b227c, transparent 70%), linear-gradient(135deg, #23123b, #101d3a); padding: clamp(.85rem, 2vw, 1.25rem); backface-visibility: hidden; }
+    .kart-ust, .kart-alt { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+    .kart-ust { color: var(--neon-turquoise); font-weight: 700; }
+    .kart-alt { align-items: end; text-transform: uppercase; }
+    .kart-alt small { color: #c9b6e3; font-size: .62rem; display: block; margin-bottom: .2rem; }
+    #onizleme-sahip { max-width: 24ch; display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .cip { width: 34px; height: 25px; border-radius: 5px; background: linear-gradient(135deg, #9ca3af, #e5e7eb, #9ca3af); }
+    #onizleme-numara { font-size: clamp(1.05rem, 4vw, 1.42rem); font-variant-numeric: tabular-nums; letter-spacing: .075em; margin: 1.15rem 0 .8rem; }
+    .kart-arka { transform: rotateY(180deg); padding: 1.3rem 0; }
+    .manyetik-serit { height: 38px; background: #090616; margin-bottom: 1.4rem; }
+    .kart-arka p { margin: 0 1.25rem; text-align: right; }
+    #onizleme-cvv { padding: .3rem .7rem; background: #f3f4f6; border-radius: 4px; color: #130a24; margin-left: .3rem; }
+    .fis { max-width: 560px; margin: 1.75rem auto; }
+    #fis-takip { font-size: 1.5rem; font-weight: 700; color: var(--neon-turquoise); margin: .55rem 0 1.35rem; }
+    .fis-ozeti { text-align: left; padding: 1rem; border-radius: 6px; background: var(--bg-color); }
+    #fis-urunleri { padding: .65rem 0 .85rem 1.2rem; }
+    footer { text-align: center; padding: 2rem 1rem; border-top: 1px solid var(--border-color); color: var(--text-muted); }
+    @media (max-width: 800px) { .duzen { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 480px) {
+      .nav-container { flex-wrap: wrap; gap: .55rem 1rem; }
+      .nav-links { gap: .8rem; }
+      .alanlar { grid-template-columns: 1fr; }
+      #onizleme-numara { margin: .75rem 0 .55rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { #sanal-kart { transition: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">CYBERGEAR</a>
+      <nav class="nav-links">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="contact.html">İletişim</a>
+        <a href="cart.html" class="cart-link active" id="sepet-tikla">Sepetim (<span id="sepet-sayac">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+  <main class="sayfa">
+    <div id="odeme-dolu" hidden>
+      <a class="geri" href="cart.html">← Sepete dön</a>
+      <h1>Ödeme</h1>
+      <div class="duzen">
+        <form id="odeme-formu" class="panel" autocomplete="off">
+          <fieldset>
+            <legend>Teslimat adresi</legend>
+            <div class="alanlar">
+              <label>Ad Soyad<input id="ad-soyad" type="text" maxlength="80" required></label>
+              <label>Telefon<input id="telefon" type="tel" inputmode="numeric" placeholder="05XXXXXXXXX" pattern="05[0-9]{9}" maxlength="11" title="05 ile başlayan 11 hane" required></label>
+              <label>İl<input id="il" type="text" maxlength="50" required></label>
+              <label>İlçe<input id="ilce" type="text" maxlength="50" required></label>
+              <label class="tam">Açık Adres<textarea id="adres" rows="2" maxlength="250" required></textarea></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Kart bilgileri</legend>
+            <p class="demo">Demo ödeme. Örnek kart numarası 4242 4242 4242 4242.</p>
+            <div class="kart-sahnesi" aria-label="Kart önizleme">
+              <div id="sanal-kart">
+                <div class="kart-yuzu kart-on">
+                  <div class="kart-ust"><span>CYBERGEAR</span><span class="cip" aria-hidden="true"></span></div>
+                  <p id="onizleme-numara">•••• •••• •••• ••••</p>
+                  <div class="kart-alt"><p><small>KART SAHİBİ</small><span id="onizleme-sahip">AD SOYAD</span></p><p><small>SON KULLANMA</small><span id="onizleme-tarih">AA/YY</span></p></div>
+                </div>
+                <div class="kart-yuzu kart-arka">
+                  <div class="manyetik-serit"></div>
+                  <p>CVV <span id="onizleme-cvv">•••</span></p>
+                </div>
+              </div>
+            </div>
+            <div class="alanlar">
+              <label class="tam">Kart Numarası<input id="kart-numarasi" type="text" inputmode="numeric" pattern="[0-9]{4}( [0-9]{4}){3}" maxlength="19" placeholder="0000 0000 0000 0000" required></label>
+              <label class="tam">Kart Sahibi<input id="kart-sahibi" type="text" maxlength="80" required></label>
+              <label>Son Kullanma Tarihi<input id="son-kullanma" type="text" inputmode="numeric" pattern="(0[1-9]|1[0-2])/[0-9]{2}" placeholder="AA/YY" maxlength="5" required></label>
+              <label>CVV<input id="cvv" type="password" inputmode="numeric" pattern="[0-9]{3}" maxlength="3" placeholder="•••" required></label>
+            </div>
+          </fieldset>
+        </form>
+        <aside class="panel ozet" aria-labelledby="ozet-baslik">
+          <h2 id="ozet-baslik">Sipariş Özeti</h2>
+          <dl>
+            <div><dt>Ara Toplam</dt><dd id="ara-toplam"></dd></div>
+            <div><dt>İndirim Tutarı <span id="kupon-etiketi"></span></dt><dd id="indirim"></dd></div>
+            <div><dt>Kargo Ücreti</dt><dd id="kargo"></dd></div>
+            <div><dt>KDV (%20)</dt><dd id="kdv"></dd></div>
+            <div class="toplam-satir"><dt>Genel Toplam</dt><dd id="genel-toplam"></dd></div>
+          </dl>
+          <button class="btn" type="submit" form="odeme-formu">Siparişi Onayla</button>
+        </aside>
+      </div>
+    </div>
+    <section id="bos-sepet" class="panel bos" hidden>
+      <h1>Sepetiniz şu an boş</h1>
+      <a class="btn" href="index.html">Alışverişe Dön</a>
+    </section>
+    <section id="siparis-onayi" class="panel fis" hidden>
+      <h1 id="onay-baslik" tabindex="-1">Siparişiniz onaylandı</h1>
+      <p>Sipariş takip numaranız</p>
+      <p id="fis-takip"></p>
+      <div class="fis-ozeti">
+        <h2>Sipariş özeti</h2>
+        <p>Alıcı <strong id="fis-alici"></strong></p>
+        <ul id="fis-urunleri"></ul>
+        <p class="toplam-satir">Genel Toplam <strong id="fis-toplam"></strong></p>
+      </div>
+      <a class="btn" href="index.html">Alışverişe Dön</a>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2025 CyberGear. Tüm hakları saklıdır. Koyu mod oyuncu ekipmanları.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
