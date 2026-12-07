@@ -85,4 +85,4 @@ bulunmamaktadır.” cevabını verdi.
 | `rag_log.txt` | Dokuz yerel test sorgusunda uygulamanın ürettiği günlük |
 | [RAG_Test_Raporu.pdf](RAG_Test_Raporu.pdf) | Dokuz yerel test, kaynaklar ve iki canlı doğrulama |
 | [Canlı test ekran görüntüsü](ekran_goruntuleri/canli_gemini_testi.png) | İzin talebi ve yemek kartı sorularının canlı sonuçları |
-| [ekran_kaydi.mp4](ekran_kaydi.mp4) | Yerel terminal oturumu. Gemini yanıtı taklit edilerek arama, kaynak gösterimi ve belge dışı soruların işlenmesi gösterilir. |
+| [ekran_kaydi.mp4](ekran_kaydi.mp4) | Windows PowerShell’de alınan canlı Gemini kaydı. Yıllık izin sorusunda kaynak [04] gösterilir. Yemek kartı sorusunda belgenin yetersiz olduğu belirlenir. |
