@@ -1,0 +1,9 @@
+{"tarih_saat": "2026-12-07T13:40:34+03:00", "soru": "Yarı zamanlı personelin çalışma saatleri nedir?", "cevap": "Yarı zamanlı personelin çalışma saatleri 09:00-13:00 arasındadır."}
+{"tarih_saat": "2026-12-07T13:40:34+03:00", "soru": "Yıllık izin talebi ne zaman yapılmalıdır?", "cevap": "Yıllık izin talepleri, başlangıç tarihinden en az 5 iş günü önce İK portalı üzerinden bildirilmelidir."}
+{"tarih_saat": "2026-12-07T13:40:34+03:00", "soru": "Sağlık raporu kaç gün içinde teslim edilmelidir?", "cevap": "Sağlık raporları en geç 3 iş günü içinde İnsan Kaynakları birimine teslim edilmelidir."}
+{"tarih_saat": "2026-12-07T13:40:34+03:00", "soru": "Uzaktan çalışma için kimden onay alınmalıdır?", "cevap": "Uzaktan çalışma için birim yöneticisinin onayı gereklidir."}
+{"tarih_saat": "2026-12-07T13:40:34+03:00", "soru": "Yarı zamanlı personellerin puantaj kayıtları ne zaman sisteme girilmelidir?", "cevap": "Aylık puantaj kayıtları, her ayın son iş günü mesai bitimine kadar İK portalına yüklenmelidir."}
+{"tarih_saat": "2026-12-07T13:40:34+03:00", "soru": "Personelin yıllık izin süresi kaç iş günüdür?", "cevap": "Personelin yıllık izin süresi 20 iş günüdür."}
+{"tarih_saat": "2026-12-07T13:40:34+03:00", "soru": "Çalışanlara yemek kartı veriliyor mu?", "cevap": "Bu bilgi kurum belgesinde bulunmamaktadır."}
+{"tarih_saat": "2026-12-07T13:40:34+03:00", "soru": "Şirketin kaç çalışanı vardır?", "cevap": "Bu bilgi kurum belgesinde bulunmamaktadır."}
+{"tarih_saat": "2026-12-07T13:40:34+03:00", "soru": "Maaşlar hangi gün ödenmektedir?", "cevap": "Bu bilgi kurum belgesinde bulunmamaktadır."}

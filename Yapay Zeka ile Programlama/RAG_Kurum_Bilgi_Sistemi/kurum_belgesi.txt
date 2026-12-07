@@ -1,0 +1,23 @@
+Yarı zamanlı personelin çalışma saatleri 09:00-13:00 arasındadır.
+
+Tam zamanlı personelin çalışma saatleri 08:30-17:30 arasındadır.
+
+Aylık puantaj kayıtları, her ayın son iş günü mesai bitimine kadar İK portalına yüklenmelidir.
+
+Yıllık izin talepleri, başlangıç tarihinden en az 5 iş günü önce İK portalı üzerinden bildirilmelidir.
+
+Personelin yıllık izin süresi 20 iş günüdür.
+
+Sağlık raporları en geç 3 iş günü içinde İnsan Kaynakları birimine teslim edilmelidir.
+
+Uzaktan çalışma için birim yöneticisinin onayı gereklidir.
+
+Kullanıcı şifrelerinin başka personelle paylaşılması yasaktır.
+
+Şirket cihazlarına yetkisiz yazılım kurulamaz.
+
+Bilgi güvenliği ihlalleri Bilgi İşlem birimine bildirilmelidir.
+
+Kurum dışı ziyaretçiler girişte danışmaya kimlik göstermeli ve ziyaretçi kartı almalıdır.
+
+Yeni personel, ilk 10 iş günü içinde oryantasyon eğitimini tamamlamalıdır.
