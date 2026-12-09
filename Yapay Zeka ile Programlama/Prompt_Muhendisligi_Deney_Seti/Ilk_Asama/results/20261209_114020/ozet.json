@@ -1,0 +1,30 @@
+{
+  "date_utc": "2026-12-09T11:40:20.569377+00:00",
+  "requested_model": "gemini-3.5-flash-lite",
+  "V1": {
+    "n": 4,
+    "exact_match_pct": 50,
+    "f1_pct": 50,
+    "unsupported_answers": 1,
+    "avg_seconds": 4.415,
+    "total_tokens": 1388
+  },
+  "V2": {
+    "n": 4,
+    "exact_match_pct": 50,
+    "f1_pct": 50,
+    "unsupported_answers": 1,
+    "avg_seconds": 0.583,
+    "total_tokens": 1548
+  },
+  "optimization_call": {
+    "answer": "Extract the exact answer directly and exclusively from the passage as a continuous verbatim span that fully and precisely addresses the question. If the passage does not contain sufficient information to answer the question, return only NO_ANSWER. Do not add, omit, or modify words from the passage, and include no extraneous text or punctuation.",
+    "seconds": 0.721,
+    "input_tokens": 489,
+    "output_tokens": 63,
+    "thinking_tokens": null,
+    "total_tokens": 552,
+    "actual_model": "gemini-3.5-flash-lite"
+  },
+  "note": "Small pilot, no statistical claim. Optimization token usage is separate."
+}
