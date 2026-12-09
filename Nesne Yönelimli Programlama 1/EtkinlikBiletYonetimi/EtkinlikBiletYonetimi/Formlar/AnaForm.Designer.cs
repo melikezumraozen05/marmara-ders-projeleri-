@@ -46,22 +46,20 @@
             //
             // btnEtkinlikler
             //
-            btnEtkinlikler.Enabled = false;
             btnEtkinlikler.Location = new Point(30, 110);
             btnEtkinlikler.Name = "btnEtkinlikler";
             btnEtkinlikler.Size = new Size(190, 50);
             btnEtkinlikler.TabIndex = 2;
-            btnEtkinlikler.Text = "Etkinlikler (Hafta 2)";
+            btnEtkinlikler.Text = "Etkinlikler";
             btnEtkinlikler.UseVisualStyleBackColor = true;
             //
             // btnMekanlar
             //
-            btnMekanlar.Enabled = false;
             btnMekanlar.Location = new Point(240, 110);
             btnMekanlar.Name = "btnMekanlar";
             btnMekanlar.Size = new Size(190, 50);
             btnMekanlar.TabIndex = 3;
-            btnMekanlar.Text = "Mekanlar (Hafta 2)";
+            btnMekanlar.Text = "Mekânlar";
             btnMekanlar.UseVisualStyleBackColor = true;
             //
             // btnBiletSatis

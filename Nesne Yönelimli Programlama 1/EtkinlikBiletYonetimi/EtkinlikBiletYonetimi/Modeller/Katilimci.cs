@@ -11,6 +11,21 @@
         public string Telefon { get; set; }   // zorunlu değil
         public int? Yas { get; set; }         // zorunlu değil (? = boş olabilir)
 
-        // Hafta 2: Katilimci(ad, eposta) ve Katilimci(ad, eposta, telefon, yas) kurucuları eklenecek.
+        public Katilimci()
+        {
+        }
+
+        public Katilimci(string ad, string eposta)
+        {
+            AdSoyad = ad;
+            Eposta = eposta;
+        }
+
+        public Katilimci(string ad, string eposta, string telefon, int? yas)
+            : this(ad, eposta)
+        {
+            Telefon = telefon;
+            Yas = yas;
+        }
     }
 }

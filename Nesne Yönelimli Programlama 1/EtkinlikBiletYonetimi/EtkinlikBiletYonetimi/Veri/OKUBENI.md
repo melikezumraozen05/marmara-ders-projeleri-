@@ -1,9 +1,5 @@
 # Veri klasörü
 
-Hafta 2'de `VeriTabani.cs` sınıfı bu klasöre eklenecek (bağlantı ve parametreli sorgular).
+`VeriTabani.cs`, etkinlik ve mekân formlarının SQL Server LocalDB ile iletişimini sağlar. Her işlemde bağlantı açılır ve işlem sonunda kapatılır.
 
-Bağlantı cümlesi taslağı:
-
-```
-Server=(localdb)\MSSQLLocalDB;Database=EtkinlikBiletDB;Trusted_Connection=True;TrustServerCertificate=True;
-```
+Form değerleri ekleme, güncelleme ve silme sorgularına `@Ad` ve `@EtkinlikId` gibi parametreler üzerinden aktarılır. Kurulum için [proje README'sini](../../README.md) izle.

@@ -1,14 +1,27 @@
-﻿namespace EtkinlikBiletYonetimi.Formlar
+﻿using EtkinlikBiletYonetimi.Veri;
+
+namespace EtkinlikBiletYonetimi.Formlar
 {
     /// <summary>
     /// Uygulamanın açılış ekranı. Diğer formlara buradan geçilecek.
-    /// Düğmeler, ilgili formlar yazıldıkça (Hafta 2-4) etkinleştirilecek.
     /// </summary>
     public partial class AnaForm : Form
     {
+        private readonly VeriTabani veriTabani = new();
+
         public AnaForm()
         {
             InitializeComponent();
+            btnEtkinlikler.Click += (_, _) =>
+            {
+                using var form = new EtkinlikForm(veriTabani);
+                form.ShowDialog(this);
+            };
+            btnMekanlar.Click += (_, _) =>
+            {
+                using var form = new MekanForm(veriTabani);
+                form.ShowDialog(this);
+            };
         }
     }
 }
