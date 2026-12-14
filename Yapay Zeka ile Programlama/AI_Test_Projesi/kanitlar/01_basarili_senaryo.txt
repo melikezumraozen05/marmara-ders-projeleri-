@@ -1,0 +1,83 @@
+Not: Yalnızca güvendiğiniz kaynak/test kodunu çalıştırın; alt süreç bir güvenlik sandbox'ı değildir.
+[AŞAMA] 1/7 Kaynak okunuyor
+[OK] hedef.py UTF-8 ile okundu.
+[AŞAMA] 2/7 Kaynak sözdizimi kontrolü
+[OK] hedef.py sözdizimi geçerli (ast.parse).
+[AŞAMA] 3/7 Test kodu üretimi
+[OK] hedef.py UTF-8 ile okundu.
+[OK] hedef.py sözdizimi geçerli (ast.parse).
+[UYARI] DEMO: Hazır yerel test şablonu kullanılıyor; API çağrısı yapılmıyor.
+[OK] Test kodu boş değil; AST ve en az 8 metot kontrolü başarılı.
+[AŞAMA] 4/7 Test dosyasını kaydetme
+[OK] test_uretilen.py kaydedildi.
+[AŞAMA] 5/7 Test çalıştırma ve sonuç analizi
+
+--- STDOUT ---
+(boş)
+--- STDERR ---
+test_buyuk_deger (test_uretilen.SiparisTestleri.test_buyuk_deger) ... ok
+test_gecersiz_tur (test_uretilen.SiparisTestleri.test_gecersiz_tur) ... ok
+test_kargo_esigi_alti (test_uretilen.SiparisTestleri.test_kargo_esigi_alti) ... ok
+test_kargo_esigi_tam (test_uretilen.SiparisTestleri.test_kargo_esigi_tam) ... ok
+test_kargo_esigi_ustu (test_uretilen.SiparisTestleri.test_kargo_esigi_ustu) ... ok
+test_negatif_adet (test_uretilen.SiparisTestleri.test_negatif_adet) ... ok
+test_negatif_fiyat (test_uretilen.SiparisTestleri.test_negatif_fiyat) ... ok
+test_negatif_indirim (test_uretilen.SiparisTestleri.test_negatif_indirim) ... ok
+test_normal_siparis (test_uretilen.SiparisTestleri.test_normal_siparis) ... ok
+test_ondalik_fiyat (test_uretilen.SiparisTestleri.test_ondalik_fiyat) ... ok
+test_sifir_adet (test_uretilen.SiparisTestleri.test_sifir_adet) ... ok
+test_sifir_indirim (test_uretilen.SiparisTestleri.test_sifir_indirim) ... ok
+test_yuzde_yuz_indirim (test_uretilen.SiparisTestleri.test_yuzde_yuz_indirim) ... ok
+test_yuzden_buyuk_indirim (test_uretilen.SiparisTestleri.test_yuzden_buyuk_indirim) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.001s
+
+OK
+
+[OK] Test süreci returncode=0
+[OK] BAŞARILI
+14 test: 14 başarılı, 0 başarısız, 0 hata.
+Atlanan: 0 | Beklenen hata: 0 | Beklenmeyen başarı: 0 | returncode: 0
+[AŞAMA] 6/7 Hata analizi
+[OK] Tüm testler başarılı. Hata analizi gerekmiyor; API isteği yapılmadı.
+[AŞAMA] 7/7 Rapor oluşturma
+[OK] rapor.txt güncellendi; önceki kayıtlar korundu.
+
+====================================================================
+ÇALIŞTIRMA TARİHİ: 14.12.2026 13:58:08 +0300
+Hedef: hedef.py
+Mod: DEMO - yerel test şablonu, canlı API kullanılmadı
+Sonuç: BAŞARILI
+14 test: 14 başarılı, 0 başarısız, 0 hata.
+Atlanan: 0 | Beklenen hata: 0 | Beklenmeyen başarı: 0 | returncode: 0
+
+STDOUT:
+(boş)
+
+STDERR:
+test_buyuk_deger (test_uretilen.SiparisTestleri.test_buyuk_deger) ... ok
+test_gecersiz_tur (test_uretilen.SiparisTestleri.test_gecersiz_tur) ... ok
+test_kargo_esigi_alti (test_uretilen.SiparisTestleri.test_kargo_esigi_alti) ... ok
+test_kargo_esigi_tam (test_uretilen.SiparisTestleri.test_kargo_esigi_tam) ... ok
+test_kargo_esigi_ustu (test_uretilen.SiparisTestleri.test_kargo_esigi_ustu) ... ok
+test_negatif_adet (test_uretilen.SiparisTestleri.test_negatif_adet) ... ok
+test_negatif_fiyat (test_uretilen.SiparisTestleri.test_negatif_fiyat) ... ok
+test_negatif_indirim (test_uretilen.SiparisTestleri.test_negatif_indirim) ... ok
+test_normal_siparis (test_uretilen.SiparisTestleri.test_normal_siparis) ... ok
+test_ondalik_fiyat (test_uretilen.SiparisTestleri.test_ondalik_fiyat) ... ok
+test_sifir_adet (test_uretilen.SiparisTestleri.test_sifir_adet) ... ok
+test_sifir_indirim (test_uretilen.SiparisTestleri.test_sifir_indirim) ... ok
+test_yuzde_yuz_indirim (test_uretilen.SiparisTestleri.test_yuzde_yuz_indirim) ... ok
+test_yuzden_buyuk_indirim (test_uretilen.SiparisTestleri.test_yuzden_buyuk_indirim) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.001s
+
+OK
+
+
+AI / HATA ANALİZİ:
+Tüm testler başarılı. Hata analizi gerekmiyor; API isteği yapılmadı.
+====================================================================
+

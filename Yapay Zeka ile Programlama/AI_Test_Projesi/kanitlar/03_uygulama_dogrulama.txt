@@ -1,0 +1,20 @@
+test_ai_hata_analizine_kaynak_ve_cikti_gonderilir (test_uygulama.UygulamaTestleri.test_ai_hata_analizine_kaynak_ve_cikti_gonderilir) ... ok
+test_anahtar_yoksa_durdur (test_uygulama.UygulamaTestleri.test_anahtar_yoksa_durdur) ... ok
+test_api_baglanti_hatasi_yakalanir (test_uygulama.UygulamaTestleri.test_api_baglanti_hatasi_yakalanir) ... ok
+test_api_istemcisi_ve_istem_mesajlari (test_uygulama.UygulamaTestleri.test_api_istemcisi_ve_istem_mesajlari) ... ok
+test_basarili_akıs (test_uygulama.UygulamaTestleri.test_basarili_akıs) ... ok
+test_basarisiz_akis_ve_rapor_ekleme (test_uygulama.UygulamaTestleri.test_basarisiz_akis_ve_rapor_ekleme) ... ok
+test_bos_test_kaydedilmez (test_uygulama.UygulamaTestleri.test_bos_test_kaydedilmez) ... ok
+test_bozuk_ai_yaniti_bir_kez_duzeltilir (test_uygulama.UygulamaTestleri.test_bozuk_ai_yaniti_bir_kez_duzeltilir) ... ok
+test_degisiklikten_sonra_eski_test_calistirilmaz (test_uygulama.UygulamaTestleri.test_degisiklikten_sonra_eski_test_calistirilmaz) ... ok
+test_dosya_secimi_onceki_durumu_temizler (test_uygulama.UygulamaTestleri.test_dosya_secimi_onceki_durumu_temizler) ... ok
+test_eksik_dosya (test_uygulama.UygulamaTestleri.test_eksik_dosya) ... ok
+test_hata_ve_basarisiz_sayilari_ayri (test_uygulama.UygulamaTestleri.test_hata_ve_basarisiz_sayilari_ayri) ... ok
+test_iki_bozuk_yanit_sonrasi_durur (test_uygulama.UygulamaTestleri.test_iki_bozuk_yanit_sonrasi_durur) ... ok
+test_mantiksiz_menu_sirasi_ve_gecersiz_secim (test_uygulama.UygulamaTestleri.test_mantiksiz_menu_sirasi_ve_gecersiz_secim) ... ok
+test_sozdizimi_hatasi_apiye_gonderilmez (test_uygulama.UygulamaTestleri.test_sozdizimi_hatasi_apiye_gonderilmez) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.138s
+
+OK

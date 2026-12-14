@@ -1,0 +1,500 @@
+Not: Yalnızca güvendiğiniz kaynak/test kodunu çalıştırın; alt süreç bir güvenlik sandbox'ı değildir.
+
+====================================================================
+  AI TEST PROJESİ | OTOMATİK BİRİM TEST VE HATA ANALİZİ
+====================================================================
+  Hedef: hedef.py | Mod: DEMO (API kullanılmaz)
+--------------------------------------------------------------------
+  1 - Kaynak kodu göster
+  2 - Sözdizimi kontrolü yap
+  3 - Yapay zekâ ile test üret
+  4 - Üretilen testleri göster
+  5 - Testleri çalıştır
+  6 - Test sonuçlarını analiz et
+  7 - Yapay zekâ ile hata analizi yap
+  8 - Rapor oluştur / göster
+  9 - Tüm işlemleri otomatik çalıştır
+  10 - Test edilecek Python dosyasını seç
+  0 - Çıkış
+====================================================================
+Seçiminiz: [UYARI] Geçersiz seçim. 0-10 arasındaki seçeneklerden birini girin.
+
+====================================================================
+  AI TEST PROJESİ | OTOMATİK BİRİM TEST VE HATA ANALİZİ
+====================================================================
+  Hedef: hedef.py | Mod: DEMO (API kullanılmaz)
+--------------------------------------------------------------------
+  1 - Kaynak kodu göster
+  2 - Sözdizimi kontrolü yap
+  3 - Yapay zekâ ile test üret
+  4 - Üretilen testleri göster
+  5 - Testleri çalıştır
+  6 - Test sonuçlarını analiz et
+  7 - Yapay zekâ ile hata analizi yap
+  8 - Rapor oluştur / göster
+  9 - Tüm işlemleri otomatik çalıştır
+  10 - Test edilecek Python dosyasını seç
+  0 - Çıkış
+====================================================================
+Seçiminiz: [UYARI] Bu oturumda hedef için test üretilmedi. Önce 3 numaralı işlemi yapın.
+
+====================================================================
+  AI TEST PROJESİ | OTOMATİK BİRİM TEST VE HATA ANALİZİ
+====================================================================
+  Hedef: hedef.py | Mod: DEMO (API kullanılmaz)
+--------------------------------------------------------------------
+  1 - Kaynak kodu göster
+  2 - Sözdizimi kontrolü yap
+  3 - Yapay zekâ ile test üret
+  4 - Üretilen testleri göster
+  5 - Testleri çalıştır
+  6 - Test sonuçlarını analiz et
+  7 - Yapay zekâ ile hata analizi yap
+  8 - Rapor oluştur / göster
+  9 - Tüm işlemleri otomatik çalıştır
+  10 - Test edilecek Python dosyasını seç
+  0 - Çıkış
+====================================================================
+Seçiminiz: [OK] hedef.py UTF-8 ile okundu.
+
+"""Sipariş tutarı ve kargo hesaplama kuralları."""
+
+
+def siparis_tutari(fiyat: float, adet: int, indirim: float = 0) -> float:
+    """İndirimli toplam 1000 TL ve üzerindeyse kargo ücretsiz, yoksa 50 TL.
+
+    Fiyat sonlu ve negatif olmayan bir sayı, adet pozitif tam sayı,
+    indirim ise 0-100 aralığında sonlu bir sayı olmalıdır.
+    Hatalı girdilerde ValueError oluşturulur. Sonuç 2 basamağa yuvarlanır.
+    """
+    import math
+
+    if isinstance(fiyat, bool) or not isinstance(fiyat, (int, float)) or not math.isfinite(fiyat) or fiyat < 0:
+        raise ValueError("Fiyat negatif olmayan sonlu bir sayı olmalıdır.")
+    if isinstance(adet, bool) or not isinstance(adet, int) or adet <= 0:
+        raise ValueError("Adet pozitif tam sayı olmalıdır.")
+    if isinstance(indirim, bool) or not isinstance(indirim, (int, float)) or not math.isfinite(indirim) or not 0 <= indirim <= 100:
+        raise ValueError("İndirim 0-100 aralığında olmalıdır.")
+
+    ara_toplam = round(fiyat * adet * (1 - indirim / 100), 2)
+    kargo = 0 if ara_toplam >= 1000 else 50
+    return round(ara_toplam + kargo, 2)
+
+
+====================================================================
+  AI TEST PROJESİ | OTOMATİK BİRİM TEST VE HATA ANALİZİ
+====================================================================
+  Hedef: hedef.py | Mod: DEMO (API kullanılmaz)
+--------------------------------------------------------------------
+  1 - Kaynak kodu göster
+  2 - Sözdizimi kontrolü yap
+  3 - Yapay zekâ ile test üret
+  4 - Üretilen testleri göster
+  5 - Testleri çalıştır
+  6 - Test sonuçlarını analiz et
+  7 - Yapay zekâ ile hata analizi yap
+  8 - Rapor oluştur / göster
+  9 - Tüm işlemleri otomatik çalıştır
+  10 - Test edilecek Python dosyasını seç
+  0 - Çıkış
+====================================================================
+Seçiminiz: [OK] hedef.py UTF-8 ile okundu.
+[OK] hedef.py sözdizimi geçerli (ast.parse).
+
+====================================================================
+  AI TEST PROJESİ | OTOMATİK BİRİM TEST VE HATA ANALİZİ
+====================================================================
+  Hedef: hedef.py | Mod: DEMO (API kullanılmaz)
+--------------------------------------------------------------------
+  1 - Kaynak kodu göster
+  2 - Sözdizimi kontrolü yap
+  3 - Yapay zekâ ile test üret
+  4 - Üretilen testleri göster
+  5 - Testleri çalıştır
+  6 - Test sonuçlarını analiz et
+  7 - Yapay zekâ ile hata analizi yap
+  8 - Rapor oluştur / göster
+  9 - Tüm işlemleri otomatik çalıştır
+  10 - Test edilecek Python dosyasını seç
+  0 - Çıkış
+====================================================================
+Seçiminiz: [OK] hedef.py UTF-8 ile okundu.
+[OK] hedef.py sözdizimi geçerli (ast.parse).
+[UYARI] DEMO: Hazır yerel test şablonu kullanılıyor; API çağrısı yapılmıyor.
+[OK] Test kodu boş değil; AST ve en az 8 metot kontrolü başarılı.
+[OK] test_uretilen.py kaydedildi.
+
+====================================================================
+  AI TEST PROJESİ | OTOMATİK BİRİM TEST VE HATA ANALİZİ
+====================================================================
+  Hedef: hedef.py | Mod: DEMO (API kullanılmaz)
+--------------------------------------------------------------------
+  1 - Kaynak kodu göster
+  2 - Sözdizimi kontrolü yap
+  3 - Yapay zekâ ile test üret
+  4 - Üretilen testleri göster
+  5 - Testleri çalıştır
+  6 - Test sonuçlarını analiz et
+  7 - Yapay zekâ ile hata analizi yap
+  8 - Rapor oluştur / göster
+  9 - Tüm işlemleri otomatik çalıştır
+  10 - Test edilecek Python dosyasını seç
+  0 - Çıkış
+====================================================================
+Seçiminiz: import unittest
+from hedef import siparis_tutari
+
+
+class SiparisTestleri(unittest.TestCase):
+    def test_normal_siparis(self):
+        self.assertAlmostEqual(siparis_tutari(200, 2, 10), 410.00, places=2)
+
+    def test_sifir_indirim(self):
+        self.assertAlmostEqual(siparis_tutari(100, 2, 0), 250.00, places=2)
+
+    def test_yuzde_yuz_indirim(self):
+        self.assertAlmostEqual(siparis_tutari(1000, 2, 100), 50.00, places=2)
+
+    def test_kargo_esigi_alti(self):
+        self.assertAlmostEqual(siparis_tutari(999, 1), 1049.00, places=2)
+
+    def test_kargo_esigi_tam(self):
+        self.assertAlmostEqual(siparis_tutari(1000, 1), 1000.00, places=2)
+
+    def test_kargo_esigi_ustu(self):
+        self.assertAlmostEqual(siparis_tutari(1001, 1), 1001.00, places=2)
+
+    def test_negatif_fiyat(self):
+        with self.assertRaises(ValueError):
+            siparis_tutari(-50, 1)
+
+    def test_sifir_adet(self):
+        with self.assertRaises(ValueError):
+            siparis_tutari(50, 0)
+
+    def test_negatif_adet(self):
+        with self.assertRaises(ValueError):
+            siparis_tutari(50, -2)
+
+    def test_negatif_indirim(self):
+        with self.assertRaises(ValueError):
+            siparis_tutari(50, 1, -10)
+
+    def test_yuzden_buyuk_indirim(self):
+        with self.assertRaises(ValueError):
+            siparis_tutari(50, 1, 101)
+
+    def test_ondalik_fiyat(self):
+        self.assertAlmostEqual(siparis_tutari(99.90, 3, 10), 319.73, places=2)
+
+    def test_buyuk_deger(self):
+        self.assertAlmostEqual(siparis_tutari(100000, 100, 20), 8000000.00, places=2)
+
+    def test_gecersiz_tur(self):
+        with self.assertRaises(ValueError):
+            siparis_tutari("100", 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+====================================================================
+  AI TEST PROJESİ | OTOMATİK BİRİM TEST VE HATA ANALİZİ
+====================================================================
+  Hedef: hedef.py | Mod: DEMO (API kullanılmaz)
+--------------------------------------------------------------------
+  1 - Kaynak kodu göster
+  2 - Sözdizimi kontrolü yap
+  3 - Yapay zekâ ile test üret
+  4 - Üretilen testleri göster
+  5 - Testleri çalıştır
+  6 - Test sonuçlarını analiz et
+  7 - Yapay zekâ ile hata analizi yap
+  8 - Rapor oluştur / göster
+  9 - Tüm işlemleri otomatik çalıştır
+  10 - Test edilecek Python dosyasını seç
+  0 - Çıkış
+====================================================================
+Seçiminiz: 
+--- STDOUT ---
+(boş)
+--- STDERR ---
+test_buyuk_deger (test_uretilen.SiparisTestleri.test_buyuk_deger) ... ok
+test_gecersiz_tur (test_uretilen.SiparisTestleri.test_gecersiz_tur) ... ok
+test_kargo_esigi_alti (test_uretilen.SiparisTestleri.test_kargo_esigi_alti) ... ok
+test_kargo_esigi_tam (test_uretilen.SiparisTestleri.test_kargo_esigi_tam) ... ok
+test_kargo_esigi_ustu (test_uretilen.SiparisTestleri.test_kargo_esigi_ustu) ... ok
+test_negatif_adet (test_uretilen.SiparisTestleri.test_negatif_adet) ... ok
+test_negatif_fiyat (test_uretilen.SiparisTestleri.test_negatif_fiyat) ... ok
+test_negatif_indirim (test_uretilen.SiparisTestleri.test_negatif_indirim) ... ok
+test_normal_siparis (test_uretilen.SiparisTestleri.test_normal_siparis) ... ok
+test_ondalik_fiyat (test_uretilen.SiparisTestleri.test_ondalik_fiyat) ... ok
+test_sifir_adet (test_uretilen.SiparisTestleri.test_sifir_adet) ... ok
+test_sifir_indirim (test_uretilen.SiparisTestleri.test_sifir_indirim) ... ok
+test_yuzde_yuz_indirim (test_uretilen.SiparisTestleri.test_yuzde_yuz_indirim) ... ok
+test_yuzden_buyuk_indirim (test_uretilen.SiparisTestleri.test_yuzden_buyuk_indirim) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.001s
+
+OK
+
+[OK] Test süreci returncode=0
+
+====================================================================
+  AI TEST PROJESİ | OTOMATİK BİRİM TEST VE HATA ANALİZİ
+====================================================================
+  Hedef: hedef.py | Mod: DEMO (API kullanılmaz)
+--------------------------------------------------------------------
+  1 - Kaynak kodu göster
+  2 - Sözdizimi kontrolü yap
+  3 - Yapay zekâ ile test üret
+  4 - Üretilen testleri göster
+  5 - Testleri çalıştır
+  6 - Test sonuçlarını analiz et
+  7 - Yapay zekâ ile hata analizi yap
+  8 - Rapor oluştur / göster
+  9 - Tüm işlemleri otomatik çalıştır
+  10 - Test edilecek Python dosyasını seç
+  0 - Çıkış
+====================================================================
+Seçiminiz: [OK] BAŞARILI
+14 test: 14 başarılı, 0 başarısız, 0 hata.
+Atlanan: 0 | Beklenen hata: 0 | Beklenmeyen başarı: 0 | returncode: 0
+
+====================================================================
+  AI TEST PROJESİ | OTOMATİK BİRİM TEST VE HATA ANALİZİ
+====================================================================
+  Hedef: hedef.py | Mod: DEMO (API kullanılmaz)
+--------------------------------------------------------------------
+  1 - Kaynak kodu göster
+  2 - Sözdizimi kontrolü yap
+  3 - Yapay zekâ ile test üret
+  4 - Üretilen testleri göster
+  5 - Testleri çalıştır
+  6 - Test sonuçlarını analiz et
+  7 - Yapay zekâ ile hata analizi yap
+  8 - Rapor oluştur / göster
+  9 - Tüm işlemleri otomatik çalıştır
+  10 - Test edilecek Python dosyasını seç
+  0 - Çıkış
+====================================================================
+Seçiminiz: [OK] Tüm testler başarılı. Hata analizi gerekmiyor; API isteği yapılmadı.
+
+====================================================================
+  AI TEST PROJESİ | OTOMATİK BİRİM TEST VE HATA ANALİZİ
+====================================================================
+  Hedef: hedef.py | Mod: DEMO (API kullanılmaz)
+--------------------------------------------------------------------
+  1 - Kaynak kodu göster
+  2 - Sözdizimi kontrolü yap
+  3 - Yapay zekâ ile test üret
+  4 - Üretilen testleri göster
+  5 - Testleri çalıştır
+  6 - Test sonuçlarını analiz et
+  7 - Yapay zekâ ile hata analizi yap
+  8 - Rapor oluştur / göster
+  9 - Tüm işlemleri otomatik çalıştır
+  10 - Test edilecek Python dosyasını seç
+  0 - Çıkış
+====================================================================
+Seçiminiz: [OK] rapor.txt güncellendi; önceki kayıtlar korundu.
+
+====================================================================
+ÇALIŞTIRMA TARİHİ: 14.12.2026 13:58:08 +0300
+Hedef: hedef.py
+Mod: DEMO - yerel test şablonu, canlı API kullanılmadı
+Sonuç: BAŞARILI
+14 test: 14 başarılı, 0 başarısız, 0 hata.
+Atlanan: 0 | Beklenen hata: 0 | Beklenmeyen başarı: 0 | returncode: 0
+
+STDOUT:
+(boş)
+
+STDERR:
+test_buyuk_deger (test_uretilen.SiparisTestleri.test_buyuk_deger) ... ok
+test_gecersiz_tur (test_uretilen.SiparisTestleri.test_gecersiz_tur) ... ok
+test_kargo_esigi_alti (test_uretilen.SiparisTestleri.test_kargo_esigi_alti) ... ok
+test_kargo_esigi_tam (test_uretilen.SiparisTestleri.test_kargo_esigi_tam) ... ok
+test_kargo_esigi_ustu (test_uretilen.SiparisTestleri.test_kargo_esigi_ustu) ... ok
+test_negatif_adet (test_uretilen.SiparisTestleri.test_negatif_adet) ... ok
+test_negatif_fiyat (test_uretilen.SiparisTestleri.test_negatif_fiyat) ... ok
+test_negatif_indirim (test_uretilen.SiparisTestleri.test_negatif_indirim) ... ok
+test_normal_siparis (test_uretilen.SiparisTestleri.test_normal_siparis) ... ok
+test_ondalik_fiyat (test_uretilen.SiparisTestleri.test_ondalik_fiyat) ... ok
+test_sifir_adet (test_uretilen.SiparisTestleri.test_sifir_adet) ... ok
+test_sifir_indirim (test_uretilen.SiparisTestleri.test_sifir_indirim) ... ok
+test_yuzde_yuz_indirim (test_uretilen.SiparisTestleri.test_yuzde_yuz_indirim) ... ok
+test_yuzden_buyuk_indirim (test_uretilen.SiparisTestleri.test_yuzden_buyuk_indirim) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.001s
+
+OK
+
+
+AI / HATA ANALİZİ:
+Tüm testler başarılı. Hata analizi gerekmiyor; API isteği yapılmadı.
+====================================================================
+
+
+====================================================================
+  AI TEST PROJESİ | OTOMATİK BİRİM TEST VE HATA ANALİZİ
+====================================================================
+  Hedef: hedef.py | Mod: DEMO (API kullanılmaz)
+--------------------------------------------------------------------
+  1 - Kaynak kodu göster
+  2 - Sözdizimi kontrolü yap
+  3 - Yapay zekâ ile test üret
+  4 - Üretilen testleri göster
+  5 - Testleri çalıştır
+  6 - Test sonuçlarını analiz et
+  7 - Yapay zekâ ile hata analizi yap
+  8 - Rapor oluştur / göster
+  9 - Tüm işlemleri otomatik çalıştır
+  10 - Test edilecek Python dosyasını seç
+  0 - Çıkış
+====================================================================
+Seçiminiz: 
+Seçilebilir kaynak dosyalar:
+  1 - hedef.py
+  2 - hedef_hatali.py
+Dosya numarası veya adı (iptal için Enter): [OK] Hedef değiştirildi: hedef_hatali.py. Önceki test durumu temizlendi.
+
+====================================================================
+  AI TEST PROJESİ | OTOMATİK BİRİM TEST VE HATA ANALİZİ
+====================================================================
+  Hedef: hedef_hatali.py | Mod: DEMO (API kullanılmaz)
+--------------------------------------------------------------------
+  1 - Kaynak kodu göster
+  2 - Sözdizimi kontrolü yap
+  3 - Yapay zekâ ile test üret
+  4 - Üretilen testleri göster
+  5 - Testleri çalıştır
+  6 - Test sonuçlarını analiz et
+  7 - Yapay zekâ ile hata analizi yap
+  8 - Rapor oluştur / göster
+  9 - Tüm işlemleri otomatik çalıştır
+  10 - Test edilecek Python dosyasını seç
+  0 - Çıkış
+====================================================================
+Seçiminiz: [AŞAMA] 1/7 Kaynak okunuyor
+[OK] hedef_hatali.py UTF-8 ile okundu.
+[AŞAMA] 2/7 Kaynak sözdizimi kontrolü
+[OK] hedef_hatali.py sözdizimi geçerli (ast.parse).
+[AŞAMA] 3/7 Test kodu üretimi
+[OK] hedef_hatali.py UTF-8 ile okundu.
+[OK] hedef_hatali.py sözdizimi geçerli (ast.parse).
+[UYARI] DEMO: Hazır yerel test şablonu kullanılıyor; API çağrısı yapılmıyor.
+[OK] Test kodu boş değil; AST ve en az 8 metot kontrolü başarılı.
+[AŞAMA] 4/7 Test dosyasını kaydetme
+[OK] test_uretilen.py kaydedildi.
+[AŞAMA] 5/7 Test çalıştırma ve sonuç analizi
+
+--- STDOUT ---
+(boş)
+--- STDERR ---
+test_buyuk_deger (test_uretilen.SiparisTestleri.test_buyuk_deger) ... ok
+test_gecersiz_tur (test_uretilen.SiparisTestleri.test_gecersiz_tur) ... ok
+test_kargo_esigi_alti (test_uretilen.SiparisTestleri.test_kargo_esigi_alti) ... ok
+test_kargo_esigi_tam (test_uretilen.SiparisTestleri.test_kargo_esigi_tam) ... FAIL
+test_kargo_esigi_ustu (test_uretilen.SiparisTestleri.test_kargo_esigi_ustu) ... ok
+test_negatif_adet (test_uretilen.SiparisTestleri.test_negatif_adet) ... ok
+test_negatif_fiyat (test_uretilen.SiparisTestleri.test_negatif_fiyat) ... ok
+test_negatif_indirim (test_uretilen.SiparisTestleri.test_negatif_indirim) ... ok
+test_normal_siparis (test_uretilen.SiparisTestleri.test_normal_siparis) ... ok
+test_ondalik_fiyat (test_uretilen.SiparisTestleri.test_ondalik_fiyat) ... ok
+test_sifir_adet (test_uretilen.SiparisTestleri.test_sifir_adet) ... ok
+test_sifir_indirim (test_uretilen.SiparisTestleri.test_sifir_indirim) ... ok
+test_yuzde_yuz_indirim (test_uretilen.SiparisTestleri.test_yuzde_yuz_indirim) ... ok
+test_yuzden_buyuk_indirim (test_uretilen.SiparisTestleri.test_yuzden_buyuk_indirim) ... ok
+
+======================================================================
+FAIL: test_kargo_esigi_tam (test_uretilen.SiparisTestleri.test_kargo_esigi_tam)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.aKZidU4Xiq/test_uretilen.py", line 19, in test_kargo_esigi_tam
+    self.assertAlmostEqual(siparis_tutari(1000, 1), 1000.00, places=2)
+AssertionError: 1050.0 != 1000.0 within 2 places (50.0 difference)
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.001s
+
+FAILED (failures=1)
+
+[UYARI] Test süreci returncode=1
+[UYARI] BAŞARISIZ / KONTROL GEREKİYOR
+14 test: 13 başarılı, 1 başarısız, 0 hata.
+Atlanan: 0 | Beklenen hata: 0 | Beklenmeyen başarı: 0 | returncode: 1
+[AŞAMA] 6/7 Hata analizi
+[DEMO - Yerel örnek açıklaması; AI API yanıtı değildir]
+Kaynak kod hatası: test_kargo_esigi_tam 1000 TL beklerken 1050 TL aldı. Ücretsiz kargo 1000 TL ve üzeri için geçerlidir. Ancak hedef_hatali.py 'ara_toplam > 1000' koşulunu kullanıyor. Düzeltme: 'ara_toplam >= 1000'. Testin beklediği değer iş kuralıyla uyumludur.
+[AŞAMA] 7/7 Rapor oluşturma
+[OK] rapor.txt güncellendi; önceki kayıtlar korundu.
+
+====================================================================
+ÇALIŞTIRMA TARİHİ: 14.12.2026 13:58:09 +0300
+Hedef: hedef_hatali.py
+Mod: DEMO - yerel test şablonu, canlı API kullanılmadı
+Sonuç: BAŞARISIZ / KONTROL GEREKİYOR
+14 test: 13 başarılı, 1 başarısız, 0 hata.
+Atlanan: 0 | Beklenen hata: 0 | Beklenmeyen başarı: 0 | returncode: 1
+
+STDOUT:
+(boş)
+
+STDERR:
+test_buyuk_deger (test_uretilen.SiparisTestleri.test_buyuk_deger) ... ok
+test_gecersiz_tur (test_uretilen.SiparisTestleri.test_gecersiz_tur) ... ok
+test_kargo_esigi_alti (test_uretilen.SiparisTestleri.test_kargo_esigi_alti) ... ok
+test_kargo_esigi_tam (test_uretilen.SiparisTestleri.test_kargo_esigi_tam) ... FAIL
+test_kargo_esigi_ustu (test_uretilen.SiparisTestleri.test_kargo_esigi_ustu) ... ok
+test_negatif_adet (test_uretilen.SiparisTestleri.test_negatif_adet) ... ok
+test_negatif_fiyat (test_uretilen.SiparisTestleri.test_negatif_fiyat) ... ok
+test_negatif_indirim (test_uretilen.SiparisTestleri.test_negatif_indirim) ... ok
+test_normal_siparis (test_uretilen.SiparisTestleri.test_normal_siparis) ... ok
+test_ondalik_fiyat (test_uretilen.SiparisTestleri.test_ondalik_fiyat) ... ok
+test_sifir_adet (test_uretilen.SiparisTestleri.test_sifir_adet) ... ok
+test_sifir_indirim (test_uretilen.SiparisTestleri.test_sifir_indirim) ... ok
+test_yuzde_yuz_indirim (test_uretilen.SiparisTestleri.test_yuzde_yuz_indirim) ... ok
+test_yuzden_buyuk_indirim (test_uretilen.SiparisTestleri.test_yuzden_buyuk_indirim) ... ok
+
+======================================================================
+FAIL: test_kargo_esigi_tam (test_uretilen.SiparisTestleri.test_kargo_esigi_tam)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.aKZidU4Xiq/test_uretilen.py", line 19, in test_kargo_esigi_tam
+    self.assertAlmostEqual(siparis_tutari(1000, 1), 1000.00, places=2)
+AssertionError: 1050.0 != 1000.0 within 2 places (50.0 difference)
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.001s
+
+FAILED (failures=1)
+
+
+AI / HATA ANALİZİ:
+[DEMO - Yerel örnek açıklaması; AI API yanıtı değildir]
+Kaynak kod hatası: test_kargo_esigi_tam 1000 TL beklerken 1050 TL aldı. Ücretsiz kargo 1000 TL ve üzeri için geçerlidir. Ancak hedef_hatali.py 'ara_toplam > 1000' koşulunu kullanıyor. Düzeltme: 'ara_toplam >= 1000'. Testin beklediği değer iş kuralıyla uyumludur.
+====================================================================
+
+
+====================================================================
+  AI TEST PROJESİ | OTOMATİK BİRİM TEST VE HATA ANALİZİ
+====================================================================
+  Hedef: hedef_hatali.py | Mod: DEMO (API kullanılmaz)
+--------------------------------------------------------------------
+  1 - Kaynak kodu göster
+  2 - Sözdizimi kontrolü yap
+  3 - Yapay zekâ ile test üret
+  4 - Üretilen testleri göster
+  5 - Testleri çalıştır
+  6 - Test sonuçlarını analiz et
+  7 - Yapay zekâ ile hata analizi yap
+  8 - Rapor oluştur / göster
+  9 - Tüm işlemleri otomatik çalıştır
+  10 - Test edilecek Python dosyasını seç
+  0 - Çıkış
+====================================================================
+Seçiminiz: [OK] Program kapatıldı.

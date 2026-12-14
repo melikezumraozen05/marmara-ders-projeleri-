@@ -1,0 +1,12 @@
+Not: Yalnızca güvendiğiniz kaynak/test kodunu çalıştırın; alt süreç bir güvenlik sandbox'ı değildir.
+API modu seçildi: 3, 7 ve 9 seçenekleri kaynak/test verisini OpenAI'ye gönderebilir.
+[AŞAMA] 1/7 Kaynak okunuyor
+[OK] hedef.py UTF-8 ile okundu.
+[AŞAMA] 2/7 Kaynak sözdizimi kontrolü
+[OK] hedef.py sözdizimi geçerli (ast.parse).
+[AŞAMA] 3/7 Test kodu üretimi
+[OK] hedef.py UTF-8 ile okundu.
+[OK] hedef.py sözdizimi geçerli (ast.parse).
+[AI] OpenAI ile unittest kodu üretiliyor...
+[HATA] OPENAI_API_KEY tanımlı değil. Ortam değişkenini ayarlayın veya --demo kullanın.
+[HATA] Test üretilemedi. Sonraki aşamalar durduruldu.
