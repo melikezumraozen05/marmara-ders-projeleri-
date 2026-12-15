@@ -64,12 +64,11 @@
             //
             // btnBiletSatis
             //
-            btnBiletSatis.Enabled = false;
             btnBiletSatis.Location = new Point(30, 175);
             btnBiletSatis.Name = "btnBiletSatis";
             btnBiletSatis.Size = new Size(190, 50);
             btnBiletSatis.TabIndex = 4;
-            btnBiletSatis.Text = "Bilet Satış (Hafta 3)";
+            btnBiletSatis.Text = "Bilet Satışı";
             btnBiletSatis.UseVisualStyleBackColor = true;
             //
             // btnGirisKontrol

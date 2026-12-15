@@ -7,6 +7,9 @@
     {
         public string Sanatci { get; set; }
 
-        // Hafta 3: BiletFiyatiHesapla() override edilecek (VIP = temel fiyat x 2).
+        public override decimal BiletFiyatiHesapla(string kategori)
+        {
+            return kategori == "VIP" ? TemelFiyat * 2 : base.BiletFiyatiHesapla(kategori);
+        }
     }
 }

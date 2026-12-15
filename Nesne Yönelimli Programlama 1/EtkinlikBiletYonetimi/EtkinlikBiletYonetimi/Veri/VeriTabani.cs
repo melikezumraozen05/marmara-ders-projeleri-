@@ -78,6 +78,112 @@ public sealed class VeriTabani
             """, new SqlParameter("@EtkinlikId", SqlDbType.Int) { Value = etkinlikId }) > 0;
     }
 
+    public List<Etkinlik> SatisEtkinlikleriniListele()
+    {
+        using var tablo = TabloGetir("""
+            SELECT EtkinlikId, Ad, Tur, Tarih, Kapasite, TemelFiyat
+            FROM dbo.Etkinlikler
+            ORDER BY Tarih, EtkinlikId;
+            """);
+        return tablo.Rows.Cast<DataRow>().Select(SatisEtkinligiOlustur).ToList();
+    }
+
+    public DataTable KatilimcilariListele()
+    {
+        return TabloGetir("""
+            SELECT KatilimciId, CONCAT(AdSoyad, N' · ', Eposta) AS Katilimci
+            FROM dbo.Katilimcilar
+            ORDER BY AdSoyad, KatilimciId;
+            """);
+    }
+
+    public Bilet BiletSat(int etkinlikId, int katilimciId, string kategori, string koltukNo)
+    {
+        using var baglanti = new SqlConnection(BaglantiCumlesi);
+        baglanti.Open();
+        // Aynı etkinlik için satışlar sırayla ilerler. Kapasite kontrolü ve kayıt birlikte tamamlanır.
+        using var islem = baglanti.BeginTransaction();
+        using var etkinlikKomutu = new SqlCommand("""
+            SELECT EtkinlikId, Ad, Tur, Tarih, Kapasite, TemelFiyat
+            FROM dbo.Etkinlikler WITH (UPDLOCK, HOLDLOCK)
+            WHERE EtkinlikId = @EtkinlikId;
+            """, baglanti, islem);
+        etkinlikKomutu.Parameters.Add("@EtkinlikId", SqlDbType.Int).Value = etkinlikId;
+        using var etkinlikTablosu = new DataTable();
+        using (var okuyucu = etkinlikKomutu.ExecuteReader())
+            etkinlikTablosu.Load(okuyucu);
+
+        if (etkinlikTablosu.Rows.Count == 0)
+            throw new InvalidOperationException("Etkinlik artık mevcut değil. Satış ekranını yeniden açın.");
+
+        Etkinlik etkinlik = SatisEtkinligiOlustur(etkinlikTablosu.Rows[0]);
+        using var sayim = new SqlCommand("""
+            SELECT COUNT(*) FROM dbo.Biletler WHERE EtkinlikId = @EtkinlikId;
+            """, baglanti, islem);
+        sayim.Parameters.Add("@EtkinlikId", SqlDbType.Int).Value = etkinlikId;
+        int satilanBilet = (int)sayim.ExecuteScalar();
+
+        if (satilanBilet >= etkinlik.Kapasite)
+            throw new KapasiteDoluException();
+
+        string koltuk = etkinlik is Tiyatro ? koltukNo?.Trim().ToUpperInvariant() : null;
+        if (!etkinlik.KapasiteKontrol(satilanBilet, koltuk))
+            throw new ArgumentException("Kapasiteye uygun bir koltuk girin. Örnek: A-01.");
+
+        decimal fiyat = etkinlik.BiletFiyatiHesapla(kategori);
+        if (fiyat > 99999999.99m)
+            throw new InvalidOperationException("Hesaplanan bilet fiyatı veritabanının üst sınırını aşıyor.");
+
+        var bilet = new Bilet
+        {
+            BiletNo = "TKT-" + Guid.NewGuid().ToString("N")[..16].ToUpperInvariant(),
+            EtkinlikId = etkinlikId,
+            KatilimciId = katilimciId,
+            Kategori = kategori,
+            KoltukNo = koltuk,
+            Fiyat = fiyat,
+            SatisTarihi = DateTime.Now
+        };
+
+        using var ekle = new SqlCommand("""
+            INSERT INTO dbo.Biletler
+                (BiletNo, EtkinlikId, KatilimciId, Kategori, KoltukNo, Fiyat, SatisTarihi)
+            VALUES (@BiletNo, @EtkinlikId, @KatilimciId, @Kategori, @KoltukNo, @Fiyat, @SatisTarihi);
+            """, baglanti, islem);
+        ekle.Parameters.AddRange(
+        [
+            Metin("@BiletNo", 20, bilet.BiletNo),
+            new SqlParameter("@EtkinlikId", SqlDbType.Int) { Value = bilet.EtkinlikId },
+            new SqlParameter("@KatilimciId", SqlDbType.Int) { Value = bilet.KatilimciId },
+            Metin("@Kategori", 20, bilet.Kategori),
+            Metin("@KoltukNo", 10, bilet.KoltukNo),
+            new SqlParameter("@Fiyat", SqlDbType.Decimal) { Precision = 10, Scale = 2, Value = bilet.Fiyat },
+            new SqlParameter("@SatisTarihi", SqlDbType.DateTime) { Value = bilet.SatisTarihi }
+        ]);
+        ekle.ExecuteNonQuery();
+        islem.Commit();
+        return bilet;
+    }
+
+    private static Etkinlik SatisEtkinligiOlustur(DataRow satir)
+    {
+        string tur = satir.Field<string>("Tur");
+        Etkinlik etkinlik = tur switch
+        {
+            "Konser" => new Konser(),
+            "Tiyatro" => new Tiyatro(),
+            "Seminer" => new Seminer(),
+            _ => throw new InvalidOperationException("Etkinlik türü tanınmadı.")
+        };
+        etkinlik.EtkinlikId = satir.Field<int>("EtkinlikId");
+        etkinlik.Ad = satir.Field<string>("Ad");
+        etkinlik.Tur = tur;
+        etkinlik.Tarih = satir.Field<DateTime>("Tarih");
+        etkinlik.Kapasite = satir.Field<int>("Kapasite");
+        etkinlik.TemelFiyat = satir.Field<decimal>("TemelFiyat");
+        return etkinlik;
+    }
+
     private static List<SqlParameter> EtkinlikParametreleri(Etkinlik etkinlik)
     {
         return

@@ -17,7 +17,7 @@ EtkinlikBiletYonetimi/
 ├── EtkinlikBiletYonetimi.sln        → Visual Studio çözüm dosyası
 ├── EtkinlikBiletYonetimi/           → C# projesi
 │   ├── Program.cs
-│   ├── Formlar/                     → AnaForm, EtkinlikForm ve MekanForm
+│   ├── Formlar/                     → AnaForm, EtkinlikForm, MekanForm ve BiletSatisForm
 │   ├── Modeller/                    → Etkinlik, Konser, Tiyatro, Seminer, Katilimci, Bilet, Mekan
 │   └── Veri/                        → VeriTabani ve parametreli sorgular
 ├── Veritabani/
@@ -39,6 +39,12 @@ EtkinlikBiletYonetimi/
 2. **Etkinlikler**'i aç. Yeni mekânı seç ve kapasiteyi aşmadan bir deneme etkinliği ekle.
 3. Etkinliği listeden seç, düzenle ve **Güncelle**'ye bas. Ardından deneme etkinliğini seçip sil. Satılmış bileti bulunan bir etkinlik silinemez.
 
+## Bilet satışını gösterme
+
+1. **Bilet Satışı** ekranını aç. Örnek verilerden **Kış Konseri - Akustik Gece** etkinliğini ve bir katılımcıyı seç. Standart fiyat 350 TL, VIP fiyat 700 TL görünür.
+2. Bir seminerde **Öğrenci** seçince temel fiyat yarıya iner. Tiyatroda standart fiyat kullanılır ve seçilen koltuk kapasitenin içinde olmalıdır. Bir sırada 20 koltuk vardır. Koltuk numarası `A-01` biçiminde girilir ve aynı etkinlikte ikinci defa satılamaz.
+3. **Bilet sat** ile kayıt oluşur ve bilet numarası görünür. Dolu kapasiteyi göstermek için yeni bir etkinliği 1 kişi kapasiteli tanımla. İlk satıştan sonra ikinci satış kapasite uyarısı verir.
+
 ## Haftalık ilerleme
 
 ### Hafta 1 – Analiz ve veritabanı tasarımı ✅
@@ -55,8 +61,10 @@ EtkinlikBiletYonetimi/
 - [x] Mekan tanımlama formu
 
 ### Hafta 3 – Kalıtım ve çok biçimlilik
-- [ ] `Konser`, `Tiyatro`, `Seminer` sınıflarında `override`
-- [ ] Bilet satış formu, `KapasiteDoluException`
+- [x] `Etkinlik` taban sınıfı ve `Konser`, `Tiyatro`, `Seminer` alt sınıfları
+- [x] `virtual` fiyat ve kapasite metotları, alt sınıflarda `override`
+- [x] Bilet satış formunda `List<Etkinlik>` ile çok biçimli fiyat hesabı
+- [x] Dolu etkinlikte `KapasiteDoluException`
 
 ### Hafta 4 – Operatörler ve kaynak temizliği
 - [ ] `Gelir` sınıfı ve operatörler

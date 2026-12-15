@@ -15,6 +15,17 @@
         public decimal TemelFiyat { get; set; }
         public string Aciklama { get; set; }
 
-        // Hafta 3: virtual BiletFiyatiHesapla() ve virtual KapasiteKontrol() eklenecek.
+        public virtual decimal BiletFiyatiHesapla(string kategori)
+        {
+            if (kategori != "Standart")
+                throw new ArgumentException("Bu etkinlikte yalnızca standart bilet satılır.");
+
+            return TemelFiyat;
+        }
+
+        public virtual bool KapasiteKontrol(int satilanBilet, string koltukNo = null)
+        {
+            return satilanBilet < Kapasite;
+        }
     }
 }

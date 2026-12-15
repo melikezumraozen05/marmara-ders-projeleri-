@@ -7,6 +7,11 @@
     {
         public string Konusmaci { get; set; }
 
-        // Hafta 3: BiletFiyatiHesapla() override edilecek (öğrenci %50 indirim).
+        public override decimal BiletFiyatiHesapla(string kategori)
+        {
+            return kategori == "Ogrenci"
+                ? Math.Round(TemelFiyat / 2, 2, MidpointRounding.AwayFromZero)
+                : base.BiletFiyatiHesapla(kategori);
+        }
     }
 }

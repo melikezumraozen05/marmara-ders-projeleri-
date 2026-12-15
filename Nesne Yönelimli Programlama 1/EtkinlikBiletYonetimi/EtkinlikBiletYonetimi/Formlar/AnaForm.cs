@@ -17,6 +17,11 @@ namespace EtkinlikBiletYonetimi.Formlar
                 using var form = new EtkinlikForm(veriTabani);
                 form.ShowDialog(this);
             };
+            btnBiletSatis.Click += (_, _) =>
+            {
+                using var form = new BiletSatisForm(veriTabani);
+                form.ShowDialog(this);
+            };
             btnMekanlar.Click += (_, _) =>
             {
                 using var form = new MekanForm(veriTabani);
