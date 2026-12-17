@@ -6,7 +6,7 @@ UCI 544 veri setindeki yedi kilo düzeyi, Karar Ağacı, K-En Yakın Komşu (KNN
 
 [Sonuçları ve grafikleri aç](Obezite_Siniflandirma.ipynb) · [Veri hazırlama adımlarını aç](Veri_Hazirlama.ipynb)
 
-**[Proje sunum videosunu aç](Proje_Sunum_Videosu.mp4)** · 2 dakika 4 saniye
+**[Anlatım Videosu](Anlat%C4%B1m%20Videosu.mp4)** · 2 dakika 4 saniye
 
 ## Veri kontrolleri
 
