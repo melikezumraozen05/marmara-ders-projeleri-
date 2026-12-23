@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <RootNamespace>TeknikServisTakip</RootNamespace>
+    <AssemblyName>TeknikServisTakip</AssemblyName>
+    <Platforms>AnyCPU</Platforms>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <PackageReference Include="System.Data.SQLite.Core" Version="1.0.119" />
+    <EmbeddedResource Include="DataAccess\Veritabani.sql" LogicalName="TeknikServisTakip.Veritabani.sql" />
+    <Compile Update="Forms\*.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+</Project>
