@@ -8,6 +8,8 @@ UCI 544 veri setindeki yedi kilo düzeyi, Karar Ağacı, K-En Yakın Komşu (KNN
 
 **[Anlatım Videosu](Anlat%C4%B1m%20Videosu.mp4)** · 2 dakika 4 saniye
 
+[Özet sonuç raporu](Sonuc_Raporu.md) · [Sınıf sunumu (PowerPoint)](Obezite_Seviyesi_Sunumu.pptx) · [Eğitilmiş model](modeller/obezite_modeli.joblib)
+
 ## Veri kontrolleri
 
 | Ölçüm | Ham CSV | Temiz CSV |
@@ -19,11 +21,13 @@ UCI 544 veri setindeki yedi kilo düzeyi, Karar Ağacı, K-En Yakın Komşu (KNN
 
 `data/obesity_raw.csv`, UCI ZIP arşivindeki ham CSV’nin kopyasıdır. `Veri_Hazirlama.ipynb` boş hücreler ve yaygın eksik değer işaretlerini tarar, 17 sütunun tamamı aynı olan kayıtların ilkini tutar ve `data/obesity_cleaned.csv` dosyasını yeniden üretir. Hedef sütun `NObeyesdad`, kalan 16 sütun model girdileridir.
 
+Boy, kilo ve yaş için 1,5×IQR ile uç değerler işaretlendi. Boy ve kilo pozitif, beslenme ve aktivite kodları veri setinin aralığında olduğu için bu işaretler otomatik silme nedeni olarak kullanılmadı. Notebook, sınıf bazında yaş, su tüketimi ve aktivite ortalamalarını ve histogram, boxplot, korelasyon ısı haritası ve saçılım grafiğini içerir.
+
 ## Eğitim ve test
 
 1. Yaklaşık %80 eğitim ve %20 test ayrıldı. Boy ve kilo dışındaki profili birebir aynı olan kayıtlar aynı bölümde tutuldu.
 2. Kategorik veriler one-hot kodlandı. KNN ve Gaussian Naive Bayes için sayısal veriler ölçeklendi. Ön işleme, her çapraz doğrulama katının eğitim bölümünde öğrenildi.
-3. Hiperparametreler, eğitim verisinde 5 katlı çapraz doğrulama ve **Macro F1** ile seçildi. Ayrılan test setinde accuracy, Macro F1, hata matrisi ve sınıf bazında sonuçlar hesaplandı. Macro F1 her sınıfa eşit ağırlık verir.
+3. Hiperparametreler, eğitim verisinde 5 katlı çapraz doğrulama ve **Macro F1** ile seçildi. Eğitim ve doğrulama F1 farkı, aşırı öğrenme kontrolü için karşılaştırıldı. Ayrılan test setinde accuracy, Macro F1, hata matrisi ve sınıf bazında sonuçlar hesaplandı. Macro F1 her sınıfa eşit ağırlık verir.
 
 ## Ölçülen sonuçlar
 
@@ -46,11 +50,10 @@ Python 3.12 ile doğrulandı. Terminali bu proje klasöründe açın.
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe model.py
 .\.venv\Scripts\python.exe -m uvicorn api:app
 ```
 
-macOS ve Linux’ta Python çalıştırıcısının yolu `.venv/bin/python`. Model eğitimi, seçilen Karar Ağacı’nı `modeller/obezite_modeli.joblib` dosyasına yazar.
+macOS ve Linux’ta Python çalıştırıcısının yolu `.venv/bin/python`. API, depoda bulunan `modeller/obezite_modeli.joblib` dosyasını yükler. Modeli yeniden eğitmek için `python model.py` komutunu kullanın.
 
 Tarayıcıda [yerel API ekranını](http://127.0.0.1:8000/docs) açın. `POST /predict` bölümünde **Try it out → Execute** ile hazır kurgusal girdiyi gönderin. Yanıtta veri setindeki sınıf adı, Türkçe karşılığı ve model adı görünür. `GET /health` servisin hazır olduğunu gösterir.
 

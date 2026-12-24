@@ -76,7 +76,10 @@ def model_ara(x_egitim, y_egitim, gruplar):
             sparse_threshold=0,
         )
         boru_hatti = Pipeline([("on_isleme", on_isleme), ("model", model)])
-        arama = GridSearchCV(boru_hatti, parametreler, scoring="f1_macro", cv=cv, error_score="raise")
+        arama = GridSearchCV(
+            boru_hatti, parametreler, scoring="f1_macro", cv=cv,
+            return_train_score=True, error_score="raise",
+        )
         aramalar[ad] = arama.fit(x_egitim, y_egitim, groups=gruplar)
     return aramalar
 
@@ -88,7 +91,10 @@ def degerlendir(x_egitim, x_test, y_egitim, y_test, gruplar):
     sonuclar = [{
         "Senaryo": "Taban çizgisi",
         "Model": "Çoğunluk sınıfı",
+        "Eğitim Macro F1": float("nan"),
         "CV Macro F1": float("nan"),
+        "CV Std": float("nan"),
+        "Eğitim−CV farkı": float("nan"),
         "Test Accuracy": accuracy_score(y_test, taban_tahmin),
         "Test Macro F1": f1_score(y_test, taban_tahmin, average="macro"),
         "Parametreler": {},
@@ -102,10 +108,15 @@ def degerlendir(x_egitim, x_test, y_egitim, y_test, gruplar):
         en_iyi_ad = max(aramalar, key=lambda ad: aramalar[ad].best_score_)
         for ad, arama in aramalar.items():
             tahmin = arama.predict(x_test[sutunlar])
+            sira = arama.best_index_
+            egitim_f1 = arama.cv_results_["mean_train_score"][sira]
             sonuclar.append({
                 "Senaryo": senaryo,
                 "Model": ad,
+                "Eğitim Macro F1": egitim_f1,
                 "CV Macro F1": arama.best_score_,
+                "CV Std": arama.cv_results_["std_test_score"][sira],
+                "Eğitim−CV farkı": egitim_f1 - arama.best_score_,
                 "Test Accuracy": accuracy_score(y_test, tahmin),
                 "Test Macro F1": f1_score(y_test, tahmin, average="macro"),
                 "Parametreler": {
