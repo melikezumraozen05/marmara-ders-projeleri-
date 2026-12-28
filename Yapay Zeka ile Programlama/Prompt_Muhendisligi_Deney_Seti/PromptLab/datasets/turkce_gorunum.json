@@ -1,0 +1,288 @@
+{
+  "dataset": {
+    "5726dcbddd62a815002e9324": {
+      "title": "Eczacılık",
+      "question": "Eczacının imparatorun kişisel hekimlerine göre konumu neydi?",
+      "reference": "Üst sıradaydı; imparatorun iki kişisel hekiminden daha üst konumdaydı.",
+      "context_summary": "Japonya'da Asuka ve Nara dönemlerinde eczacılar yüksek saygınlığa ve hekimlerin üzerinde bir konuma sahipti. İmparatorluk hanesinde eczacı, imparatorun iki kişisel hekiminden de üst sıradaydı."
+    },
+    "5a3e3752378766001a0024f8": {
+      "title": "Hükümetlerarası İklim Değişikliği Paneli",
+      "question": "Hangi kuruluşun delegeleri SPM ile görüş ayrılığı içindedir?",
+      "reference": "Metinde cevap yok",
+      "context_summary": "IPCC yazarı Richard Lindzen, Politika Yapıcılar İçin Özet'i (SPM) eleştirdi. John Houghton, özetin birçok ülkenin hükümet delegeleri tarafından kabul edildiğini ve değişikliklerin bilimsel kanıta dayanması gerektiğini vurguladı."
+    },
+    "572a1a5c6aef051400155286": {
+      "title": "Ekonomik eşitsizlik",
+      "question": "Eşitsizliğin yüksek olduğu bir ülkenin hangi hedefe ulaşması daha uzun sürer?",
+      "reference": "Yoksulluğu yarıya indirmek; azaltım",
+      "context_summary": "Ekonomik büyümenin yoksulluğu azaltmadaki etkisi mevcut eşitsizliğe bağlıdır. Düşük eşitsizlikli bir ülke örnekte yoksulluğu 10 yılda yarıya indirebilirken, yüksek eşitsizlikli bir ülke aynı hedefe yaklaşık 60 yılda ulaşabilir."
+    },
+    "5a67b94bf038b7001ab0c448": {
+      "title": "Özel okullar",
+      "question": "İsveç'te 2008 yılında kaç okul kuponu verildi?",
+      "reference": "Metinde cevap yok",
+      "context_summary": "İsveç'te öğrenciler özel okul seçebilir ve okullar belediye okullarıyla aynı miktarda ödeme alır. 2008'de özel okullara kayıt oranı %10'un üzerindeydi; verilen kuponların sayısı belirtilmemiştir."
+    },
+    "5727cebc2ca10214002d96f4": {
+      "title": "Harvard Üniversitesi",
+      "question": "Harvard'da koyu kırmızı rengin ilk izleri hangi yıla dayanır?",
+      "reference": "1858",
+      "context_summary": "Harvard'ın rengi koyu kırmızıdır. 1875'te öğrenciler tarafından gayriresmî olarak benimsenmiş olsa da kırmızıyla ilişki, Charles William Eliot'ın kürek takımı için kırmızı bandanalar aldığı 1858'e kadar gider."
+    },
+    "5ad0213377cf76001a686b0e": {
+      "title": "İskoçya Parlamentosu",
+      "question": "Hangi parlamentonun hiçbir alanda yasa çıkarma yetkisi yoktur?",
+      "reference": "Metinde cevap yok",
+      "context_summary": "1998 İskoçya Yasası, İskoçya Parlamentosu'nun yasama yetkilerini belirler. Westminster'a açıkça ayrılmamış tüm alanlarda İskoçya Parlamentosu yasa çıkarabilir."
+    },
+    "5730bd00069b5314008322da": {
+      "title": "Emperyalizm",
+      "question": "Günümüzde hangi ülke Osmanlı İmparatorluğu'nun bir kalıntısıdır?",
+      "reference": "Türkiye",
+      "context_summary": "Osmanlı İmparatorluğu doğu ve batı arasındaki ilişkilerin merkezinde yer aldı. Birinci Dünya Savaşı sonrasında dağılmasıyla Anadolu'da Türkiye ve Balkanlar ile Orta Doğu'da yeni devletler ortaya çıktı."
+    },
+    "5ad15d77645df0001a2d18c1": {
+      "title": "Avrupa Birliği hukuku",
+      "question": "İspanya gibi ülkelerde hangi eylem suç olarak kabul ediliyordu?",
+      "reference": "Metinde cevap yok",
+      "context_summary": "2006'da Fildişi Sahili açıklarında yaşanan zehirli atık olayı, AB'nin çevre suçlarına yönelik düzenlemeleri değerlendirmesine yol açtı. İspanya gibi ülkelerde zehirli atık taşımak suç olarak tanımlanmamıştı."
+    },
+    "5726d9935951b619008f7ff1": {
+      "title": "Eczacılık",
+      "question": "Eczacılar ne tür bir hazırlık sürecinden geçer?",
+      "reference": "Uzmanlık eğitimi ve öğretimi",
+      "context_summary": "Eczacılar özel eğitim almış sağlık profesyonelleridir. İlaçların etkisini, metabolizmasını ve fizyolojik sonuçlarını bilir, hastaya uygun tedavinin belirlenmesine katkı sağlarlar."
+    },
+    "5a0c9275f5590b0018dab46d": {
+      "title": "Amazon yağmur ormanları",
+      "question": "Amazon yağmur ormanlarından her yıl kaç metrik ton karbon salındığı düşünülmektedir?",
+      "reference": "Metinde cevap yok",
+      "context_summary": "Ormansızlaşma biyolojik çeşitlilik kaybına ve karbon salımına neden olabilir. Metinde Amazon ormanlarının depoladığı karbon ve yıllık hektar başına karbon birikimi tahminleri yer alır; yıllık toplam salım belirtilmez."
+    },
+    "57108073b654c5140001f927": {
+      "title": "Huguenotlar",
+      "question": "Bu ayaklanmalar ne zaman gerçekleşti?",
+      "reference": "1621 ile 1629 arasında",
+      "context_summary": "Huguenot ayaklanmaları, özellikle Fransa'nın güneybatısında 1621–1629 arasında meydana geldi. Kraliyet otoritesiyle yaşanan gerilimler sonucunda bastırıldı."
+    },
+    "5a8945a43b2508001a72a588": {
+      "title": "Asal sayılar",
+      "question": "Bir eleman hangi koşulda genel bir xy olur?",
+      "reference": "Metinde cevap yok",
+      "context_summary": "Asal ve indirgenemez eleman kavramları değişmeli halkalarda tanımlanır. Asal bir p elemanı xy çarpımını bölüyorsa x veya y'den en az birini böler."
+    },
+    "57106644b654c5140001f8e7": {
+      "title": "Huguenotlar",
+      "question": "Kutsal metinlerin bu sürümünü kim çevirdi?",
+      "reference": "Guyard de Moulin",
+      "context_summary": "Kutsal Kitap'ın yerel dillerde bulunması Protestan hareketinin yayılmasına katkıda bulundu. 1294 civarında Katolik rahip Guyard de Moulin Fransızca bir sürüm hazırladı."
+    },
+    "5ad2615ed7d075001a42901b": {
+      "title": "Huguenotlar",
+      "question": "Davenports Neck ile New Rochelle arasındaki mesafe ne kadardır?",
+      "reference": "Metinde cevap yok",
+      "context_summary": "Huguenotlar New York'ta Davenports Neck çevresine yerleşip Fransa'daki La Rochelle'e atfen New Rochelle adını kullandılar. Metin New Rochelle ile New York arasındaki yol mesafesini belirtir, sorulan iki yer arasını değil."
+    },
+    "572941273f37b319004781b1": {
+      "title": "Hükümetlerarası İklim Değişikliği Paneli",
+      "question": "İddia edilen diğer hatalar hakkında nasıl bir sonuca varıldı?",
+      "reference": "Genellikle temelsiz ve değerlendirme açısından önemsiz",
+      "context_summary": "IPCC'nin eski başkanı Robert Watson hatalardaki eğilimin incelenmesini istedi. Martin Parry, diğer iddiaların araştırıldığını ve genellikle temelsiz ve değerlendirme açısından önemsiz bulunduğunu belirtti."
+    },
+    "5ad404d4604f3c001a3ffde7": {
+      "title": "Yuan Hanedanı",
+      "question": "Dali, Yuan tarafından ne zaman savunuldu?",
+      "reference": "Metinde cevap yok",
+      "context_summary": "Dali 1253'te fethedildi ve eski Duan yöneticileri valiliğe atandı. Ardından Yuan hanedanının taht veraseti ve Temür Han dönemi anlatılır; Dali'nin savunulduğuna ilişkin tarih yoktur."
+    },
+    "57107932a58dae1900cd69ce": {
+      "title": "Huguenotlar",
+      "question": "Huguenotlar bugünkü New York'un hangi ilçesine yerleşen ilk Avrupalılardı?",
+      "reference": "Brooklyn",
+      "context_summary": "Jessé de Forest önderliğindeki Huguenotlar 1624'te Kuzey Amerika'ya ulaştı. Manhattan'ın karşısında Long Island'da yerleşerek bugünkü Brooklyn'de yaşayan ilk Avrupalılar oldular."
+    },
+    "5a7b456121c2de001afe9e2d": {
+      "title": "Fresno, Kaliforniya",
+      "question": "Birçok kişinin Interstate 5'e dahil edilmesini istediği şey nedir?",
+      "reference": "Metinde cevap yok",
+      "context_summary": "Fresno doğrudan eyaletler arası otoyola bağlanmayan büyük bir kenttir. State Route 99'un otoyol standartlarına yükseltilerek muhtemelen Interstate 9 olarak sisteme eklenmesi tartışılmıştır; Interstate 5'e katılması belirtilmemiştir."
+    },
+    "5726f48df1498d1400e8f0dc": {
+      "title": "Eczacılık",
+      "question": "Hangi kurum hekimlerin belirli şartlarda ilaç verebileceğini belirtmiştir?",
+      "reference": "Amerikan Tabipler Birliği (AMA)",
+      "context_summary": "Amerikan Tabipler Birliği'nin etik kuralları, hastanın istismar edilmemesi ve başka yerde doldurulabilecek reçete alma hakkının korunması koşuluyla hekimlerin muayenehanelerinde ilaç verebileceğini belirtir."
+    },
+    "5a38b07ca4b263001a8c189d": {
+      "title": "1973 petrol krizi",
+      "question": "İran, 6 Ekim 1973'te Yom Kippur gününde ne yaptı?",
+      "reference": "Metinde cevap yok",
+      "context_summary": "1973 Arap-İsrail çatışmasının petrol fiyatları üzerindeki etkisi anlatılır. İran o dönemde dünyanın ikinci büyük petrol ihracatçısıydı; Şah daha sonra petrol fiyatlarının yükselmesi gerektiğini savundu. İran'ın sorulan tarihteki eylemi belirtilmez."
+    },
+    "57337ddc4776f41900660bba": {
+      "title": "Varşova",
+      "question": "Varşova'da kaç doğal koruma alanı vardır?",
+      "reference": "13",
+      "context_summary": "Varşova'da Bielany Ormanı, Kabaty Ormanı ve Czerniaków Gölü dahil 13 doğal koruma alanı vardır. Vistül nehri çevresinde korunmuş ekosistemler ve çeşitli canlılar bulunur."
+    },
+    "5a550e6f134fea001a0e187e": {
+      "title": "Paket anahtarlama",
+      "question": "Frame Relay ne sağlar?",
+      "reference": "Metinde cevap yok",
+      "context_summary": "X.25 ve Frame Relay bağlantı yönelimli işlemler sağlar. X.25 ağ katmanında, Frame Relay veri bağlantı katmanında çalışır. Veri kümesi bu soruyu cevapsız etiketlemiştir; metinde bağlantı yönelimli işlemler ifadesi yer alsa da özgün etiket korunmuştur."
+    },
+    "5728e715ff5b5019007da914": {
+      "title": "Sivil itaatsizlik",
+      "question": "Federal hükümete karşı bir itaatsizlik türü nedir?",
+      "reference": "Vergi ödemeyi reddetmek; sivil itaatsizlik",
+      "context_summary": "Metin sivil itaatsizliğin bazı biçimlerini, örneğin boykotları, vergi ödemeyi reddetmeyi ve oturma eylemlerini açıklar. Bu yöntemlerin sistemin işlemesini zorlaştırabileceğini belirtir."
+    },
+    "5ad23eefd7d075001a4288da": {
+      "title": "Oksijen",
+      "question": "22 Mart 1883'te ilk kez hangi madde kararlı hâlde sıvılaştırıldı?",
+      "reference": "Metinde cevap yok",
+      "context_summary": "19. yüzyılın sonunda bilim insanları gazları soğutma ve sıkıştırmayla sıvılaştırdı. Oksijen ilk kez 29 Mart 1883'te kararlı hâlde sıvılaştırıldı; sorudaki 22 Mart tarihi metinle uyuşmaz."
+    },
+    "5728202c4b864d19001644ef": {
+      "title": "Sivil itaatsizlik",
+      "question": "Kültüre yönelik devrimci sivil itaatsizlik kimin örneğiyle açıklanır?",
+      "reference": "Gandhi",
+      "context_summary": "Devrimci sivil itaatsizlik hükümeti, kültürel gelenekleri veya toplumsal yapıyı değiştirmeyi hedefleyebilir. Gandhi'nin eylemleri bu tür sivil itaatsizliğe örnek gösterilmiştir."
+    },
+    "5a25e8d5ef59cd001a623d17": {
+      "title": "İnşaat",
+      "question": "Ortaklık içeren çatışmacı uygulamalara örnek nedir?",
+      "reference": "Metinde cevap yok",
+      "context_summary": "İnşaat sektöründe ortaklıklar ve iş birlikleri, rekabetçi ve çatışmacı uygulamalardan kaynaklanan sorunları azaltmayı amaçlar. Ortaklıklar çatışmacı uygulamalara örnek olarak gösterilmez."
+    },
+    "572ff4ca04bcaa1900d76f27": {
+      "title": "Ren Nehri",
+      "question": "Ren Nehri'nin Dordrecht yakınında ayrıldığı kolun adı nedir?",
+      "reference": "Oude Maas",
+      "context_summary": "Ren'in suyu Hollanda'da farklı kollara ayrılır. Oude Maas, Dordrecht yakınında ayrılır; daha sonra Nieuwe Maas ile birleşerek Het Scheur'u oluşturur."
+    },
+    "5ad4d4795b96ef001a10a234": {
+      "title": "Bağışıklık sistemi",
+      "question": "γδ T hücreleri hakkında ne tam olarak anlaşılmıştır?",
+      "reference": "Metinde cevap yok",
+      "context_summary": "γδ T hücrelerinin farklı bir T hücresi reseptörü vardır ve doğuştan gelen ile edinilmiş bağışıklık özelliklerini bir arada taşırlar. Yanıt üretmelerini sağlayan koşullar tam olarak anlaşılmamıştır."
+    },
+    "57266e72f1498d1400e8df8f": {
+      "title": "Jeoloji",
+      "question": "Radyoaktif izotop içermeyen tortul kaya birimlerinin mutlak yaşı nasıl bulunabilir?",
+      "reference": "Stratigrafik dizideki lav ve volkanik kül katmanlarının tarihlendirilmesi",
+      "context_summary": "Radyoaktif izotop oranları jeolojik yaş belirlemede kullanılır. Stratigrafik dizideki lav ve volkanik kül katmanlarının tarihlendirilmesi, radyoaktif izotop içermeyen tortul kayaların mutlak yaşı hakkında bilgi sağlar."
+    },
+    "5a55106f134fea001a0e18af": {
+      "title": "Paket anahtarlama",
+      "question": "1985'te geliştirilen protokol paketinin amacı neydi?",
+      "reference": "Metinde cevap yok",
+      "context_summary": "AppleTalk, 1985'te Macintosh bilgisayarlar için geliştirilen bir ağ protokolleri paketiydi. Merkezi yönlendirici veya sunucu gerektirmeyen ağlar oluşturma ve otomatik adres atama özellikleri anlatılmıştır; veri kümesi bu soruyu cevapsız etiketler."
+    },
+    "5726462b708984140094c118": {
+      "title": "Paket anahtarlama",
+      "question": "CSNET'in amacı neydi?",
+      "reference": "ARPANET'e bağlanamayan akademik ve araştırma kurumlarının bilgisayar bilimi bölümlerine ağ olanaklarını genişletmek",
+      "context_summary": "1981'de faaliyete geçen CSNET'in amacı, finansman veya yetki sınırlamaları nedeniyle ARPANET'e doğrudan bağlanamayan akademik araştırma kurumlarına ağ olanaklarını genişletmekti."
+    },
+    "5ad4d5e15b96ef001a10a298": {
+      "title": "Bağışıklık sistemi",
+      "question": "Modern çeneli omurgalılarda ne evrimleşmiştir?",
+      "reference": "Metinde cevap yok",
+      "context_summary": "Edinilmiş bağışıklık sistemi çeneli omurgalıların bir atasındaki evrimsel gelişmeyle ortaya çıktı. Çenesiz omurgalılarda farklı lenfosit reseptörleri keşfedilmiştir."
+    },
+    "571ce9bddd7acb1400e4c1a0": {
+      "title": "Oksijen",
+      "question": "Yoğunlaştırılmış oksijen hangi süreci büyük ölçüde hızlandırır?",
+      "reference": "Yanma",
+      "context_summary": "Yoğunlaştırılmış oksijen yanmanın hızlı ve enerjik ilerlemesini sağlar. Oksijen sistemlerinin tasarımında tutuşma kaynaklarının azaltılması önemlidir."
+    },
+    "5ad4ff375b96ef001a10a8d7": {
+      "title": "Varşova",
+      "question": "Leon Tiyatrosu nerede bulunuyordu?",
+      "reference": "Metinde cevap yok",
+      "context_summary": "Varşova'nın Sakson Bahçesi'ndeki Yaz Tiyatrosu, Momus ve Leon Schiller'in Melodram adlı müzik tiyatrosu anlatılır. Leon Tiyatrosu olarak adlandırılan bir yer belirtilmez."
+    },
+    "5729f06f1d04691400779676": {
+      "title": "Bağışıklık sistemi",
+      "question": "Normal vücut hücrelerindeki MHC antijenleri NK hücrelerinde hangi reseptör tarafından tanınır?",
+      "reference": "Öldürücü hücre immünoglobulin benzeri reseptörleri (KIR)",
+      "context_summary": "Doğal öldürücü (NK) hücreler, yüzey MHC işaretleyicileri değişmiş hücreleri tanır. Normal hücrelerdeki MHC antijenlerinin KIR reseptörleriyle tanınması NK hücrelerinin saldırısını engeller."
+    },
+    "5a25bb0bef59cd001a623cb2": {
+      "title": "İnşaat",
+      "question": "Yerel düzenlemeler neye uygun olmalıdır?",
+      "reference": "Metinde cevap yok",
+      "context_summary": "Konut inşaatı uygulamaları ve kullanılan teknolojiler yerel yapı otoritelerinin düzenleme ve standartlarına uygun olmalıdır. Soruda bunun tersi sorulmaktadır."
+    },
+    "571163172419e314009555e8": {
+      "title": "Buhar makinesi",
+      "question": "Bir model buhar makinesi üzerinde deneysel ölçümleri kim yaptı?",
+      "reference": "Watt",
+      "context_summary": "Watt'ın model buhar makinesindeki deneysel ölçümleri ayrı kondenserin geliştirilmesine yol açtı. Buhar makinesi termodinamiğin gelişimine önemli katkı sağladı."
+    },
+    "5a1c8753b4fb5d001871466a": {
+      "title": "Jacksonville, Florida",
+      "question": "Hollywood hangi adla biliniyordu?",
+      "reference": "Metinde cevap yok",
+      "context_summary": "1910'larda Jacksonville'de 30'dan fazla sessiz film stüdyosu kuruldu ve şehir dünyanın kış film başkenti olarak anıldı. Hollywood'un yükselişi Jacksonville'deki film endüstrisini sona erdirdi."
+    },
+    "56e1b754cd28a01900c67abf": {
+      "title": "Hesaplamalı karmaşıklık kuramı",
+      "question": "İletişim karmaşıklığı hangi tür ölçüye örnektir?",
+      "reference": "Karmaşıklık ölçüsü",
+      "context_summary": "Zaman ve bellek en bilinen karmaşıklık kaynaklarıdır. İletişim, devre ve karar ağacı karmaşıklığı diğer karmaşıklık ölçülerine örnektir."
+    },
+    "5a590de93e1742001a15cf58": {
+      "title": "Jeoloji",
+      "question": "Maria Fold ne kadar uzundur?",
+      "reference": "Metinde cevap yok",
+      "context_summary": "Kayaç birimleri uzama ve incelmeye uğrayabilir. Maria kıvrım ve bindirme kuşağında Grand Canyon'un tortul dizisinin bir metreden kısa bir aralıkta görülebildiği bir yer vardır; Maria Fold'un toplam uzunluğu belirtilmez."
+    }
+  },
+  "answers": {
+    "NO_ANSWER": "Metinde cevap yok",
+    "ranked above": "Üst sıradaydı",
+    "ranked above the two personal physicians of the Emperor": "İmparatorun iki kişisel hekiminden daha üst sıradaydı",
+    "connection-oriented operations": "Bağlantı yönelimli işlemler",
+    "reduction": "Azaltım",
+    "halve poverty": "Yoksulluğu yarıya indirmek",
+    "1858": "1858",
+    "Turkey": "Türkiye",
+    "specialised education and training": "Uzmanlaşmış eğitim ve öğretim",
+    "between 1621 and 1629": "1621 ile 1629 arasında",
+    "Guyard de Moulin": "Guyard de Moulin",
+    "\"generally unfounded and also marginal to the assessment\"": "Genellikle temelsiz ve değerlendirme açısından önemsiz",
+    "generally unfounded and also marginal to the assessment": "Genellikle temelsiz ve değerlendirme açısından önemsiz",
+    "Brooklyn": "Brooklyn",
+    "the American Medical Association (AMA)": "Amerikan Tabipler Birliği (AMA)",
+    "American Medical Association": "Amerikan Tabipler Birliği",
+    "American Medical Association (AMA)": "Amerikan Tabipler Birliği (AMA)",
+    "13": "13",
+    "refusals to pay taxes": "Vergi ödemeyi reddetmek",
+    "civil disobedience": "Sivil itaatsizlik",
+    "Gandhi's": "Gandhi'nin",
+    "Gandhi": "Gandhi",
+    "The Oude Maas": "Oude Maas",
+    "Oude Maas": "Oude Maas",
+    "Dating of lava and volcanic ash layers found within a stratigraphic sequence": "Stratigrafik dizideki lav ve volkanik kül katmanlarının tarihlendirilmesi",
+    "Dating of lava and volcanic ash layers": "Lav ve volkanik kül katmanlarının tarihlendirilmesi",
+    "stratigraphic sequence": "Stratigrafik dizi",
+    "to extend networking benefits, for computer science departments at academic and research institutions that could not be directly connected to ARPANET": "ARPANET'e doğrudan bağlanamayan akademik ve araştırma kurumlarının bilgisayar bilimi bölümlerine ağ olanaklarını genişletmek",
+    "to extend networking benefits": "Ağ olanaklarını genişletmek",
+    "extend networking benefits": "Ağ olanaklarını genişletmek",
+    "combustion": "Yanma",
+    "killer cell immunoglobulin receptors (KIR": "Öldürücü hücre immünoglobulin benzeri reseptörleri (KIR)",
+    "killer cell immunoglobulin": "Öldürücü hücre immünoglobulini",
+    "killer cell immunoglobulin receptors (KIR)": "Öldürücü hücre immünoglobulin benzeri reseptörleri (KIR)",
+    "Watt": "Watt",
+    "Complexity measures": "Karmaşıklık ölçüleri",
+    "complexity measures": "Karmaşıklık ölçüleri",
+    "complexity": "Karmaşıklık"
+  },
+  "prompts": {
+    "Answer the question using the passage. Return only the answer text. If no answer exists, return NO_ANSWER.": "Verilen metni kullanarak soruyu cevapla. Yalnızca cevap metnini döndür. Cevap yoksa NO_ANSWER yaz.",
+    "Extract the exact answer directly and exclusively from the passage as a continuous verbatim span that fully and precisely addresses the question. If the passage does not contain sufficient information to answer the question, return only NO_ANSWER. Do not add, omit, or modify words from the passage, and include no extraneous text or punctuation.": "Cevabı yalnızca verilen metinden, soruyu eksiksiz ve doğru şekilde karşılayan kesintisiz bir ifadeyi aynen alarak çıkar. Metin soruyu cevaplamak için yeterli bilgi içermiyorsa yalnızca NO_ANSWER yaz. Metindeki kelimelere ekleme yapma, kelimeleri çıkarma veya değiştirme; gereksiz metin ya da noktalama işareti ekleme."
+  }
+}
