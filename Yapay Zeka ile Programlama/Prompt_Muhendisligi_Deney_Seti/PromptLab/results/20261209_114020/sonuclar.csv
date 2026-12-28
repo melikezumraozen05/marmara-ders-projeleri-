@@ -1,0 +1,11 @@
+﻿phase,version,id,question,references,answer,seconds,input_tokens,output_tokens,thinking_tokens,total_tokens,actual_model,exact_match,f1,unsupported_answer
+Gelistirme,V1,5726dcbddd62a815002e9324,Where did the pharmacist stand in relation to the Emperor's personal physicians?,"['ranked above', 'ranked above', 'ranked above the two personal physicians of the Emperor']",ranked above the two personal physicians of the Emperor,0.678,217,9,,226,gemini-3.5-flash-lite,1,1.0,0
+Gelistirme,V1,5a3e3752378766001a0024f8,Which organizations delegates has a disagreement with the SPM?,[],NO_ANSWER,0.885,167,3,,170,gemini-3.5-flash-lite,1,1.0,0
+Test,V1,57337ddc4776f41900660bba,How many natural reserves are in Warsaw?,"['13', '13', '13']",13,0.846,184,2,,186,gemini-3.5-flash-lite,1,1.0,0
+Test,V1,5a550e6f134fea001a0e187e,What does Frame Relay provide?,[],connection-oriented operations,0.528,773,4,,777,gemini-3.5-flash-lite,0,0.0,1
+Test,V1,5728e715ff5b5019007da914,What is a type of disobedience against the federal government?,"['refusals to pay taxes', 'civil disobedience', 'refusals to pay taxes', 'refusals to pay taxes', 'refusals to pay taxes']",NO_ANSWER,15.535,177,3,,180,gemini-3.5-flash-lite,0,0.0,0
+Test,V1,5ad23eefd7d075001a4288da,"What was liquified in a stable state for the first time on March 22, 1883?",[],NO_ANSWER,0.753,242,3,,245,gemini-3.5-flash-lite,1,1.0,0
+Test,V2,57337ddc4776f41900660bba,How many natural reserves are in Warsaw?,"['13', '13', '13']",13,0.624,224,2,,226,gemini-3.5-flash-lite,1,1.0,0
+Test,V2,5a550e6f134fea001a0e187e,What does Frame Relay provide?,[],connection-oriented operations,0.7,813,4,,817,gemini-3.5-flash-lite,0,0.0,1
+Test,V2,5728e715ff5b5019007da914,What is a type of disobedience against the federal government?,"['refusals to pay taxes', 'civil disobedience', 'refusals to pay taxes', 'refusals to pay taxes', 'refusals to pay taxes']",NO_ANSWER,0.506,217,3,,220,gemini-3.5-flash-lite,0,0.0,0
+Test,V2,5ad23eefd7d075001a4288da,"What was liquified in a stable state for the first time on March 22, 1883?",[],NO_ANSWER,0.501,282,3,,285,gemini-3.5-flash-lite,1,1.0,0
