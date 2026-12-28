@@ -1,0 +1,4 @@
+{
+  "V1": "Answer the question using the passage. Return only the answer text. If no answer exists, return NO_ANSWER.",
+  "V2": "Extract the exact answer directly and exclusively from the passage as a continuous verbatim span that fully and precisely addresses the question. If the passage does not contain sufficient information to answer the question, return only NO_ANSWER. Do not add, omit, or modify words from the passage, and include no extraneous text or punctuation."
+}
