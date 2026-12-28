@@ -1,5 +1,5 @@
 import unittest
-from app import execute_experiment, dataset, list_runs
+from app import execute_experiment, dataset, list_runs, run_info
 
 class TestApp(unittest.TestCase):
     def test_archived_data(self):
@@ -9,6 +9,14 @@ class TestApp(unittest.TestCase):
         r = next(r for r in list_runs() if r["id"] == "20261209_114020")
         self.assertEqual(r["report"]["V1"]["total_tokens"], 1388)
         self.assertEqual(r["report"]["V2"]["total_tokens"], 1548)
+    def test_turkish_display(self):
+        info=run_info()
+        trans=info["translations"]
+        self.assertEqual(len(trans["dataset"]),40)
+        self.assertTrue(all(r["id"] in trans["dataset"] for rows in info["dataset"].values() for r in rows))
+        self.assertIn("metni kullanarak",info["base_prompt"])
+        self.assertEqual(trans["answers"]["connection-oriented operations"],"Bağlantı yönelimli işlemler")
+        self.assertEqual(info["runs"][0]["report"]["V1"]["total_tokens"],1388)
     def test_pipeline(self):
         calls=[]
         dev = [{"id":"dev","question":"DEV_QUESTION","context":"dev context","answers":["x"]}]
