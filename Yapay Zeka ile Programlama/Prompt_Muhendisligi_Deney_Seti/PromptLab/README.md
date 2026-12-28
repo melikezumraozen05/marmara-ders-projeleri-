@@ -8,6 +8,10 @@
 4. Kayıtlı gerçek sonuçları incelemek için API anahtarı veya internet gerekmez. Python 3.9+ gerekir; ek paket gerekmez.
 5. Alternatif: terminalde `python app.py`. Port meşgulse `python app.py --port 8766`. Çıkmak için terminalde Ctrl+C.
 
+## Türkçe arayüz
+
+Varsayılan görünümde 40 sorunun Türkçe çevirisi, referans cevapların Türkçe karşılıkları, bağlam özetleri ve ilk deneyin istem/yanıt çevirileri bulunur. Özgün İngilizceyi üstteki kutucukla açabilirsiniz. Bu çeviriler sadece sunum katmanıdır; özgün SQuAD verileri, CSV/JSON sonuçları ve İngilizce eşleşme ölçütü değiştirilmemiştir. Yeni deneyin varsayılan istemi Türkçedir; model özgün İngilizce metinden aynen cevap çıkarır. Önceden çevirisi bulunmayan yeni cevaplar özgün haliyle gösterilir.
+
 ## Uygulama
 - Genel bakış: doğruluk, F1, API yanıt süresi, test tokenları ve soru bazında çıktılar.
 - Yeni deney: başlangıç promptu ve geliştirme/test boyutlarını seçme, Gemini'ye canlı istekler, otomatik V2 üretme, ilerleme takibi. API anahtarını uygulamadaki gizli alana girin; anahtar kayıt edilmez. Model erişimi, kota ve ücret hesabınıza bağlıdır. Varsayılan model önceki gerçek deneyde kullanılan `gemini-3.5-flash-lite`.
