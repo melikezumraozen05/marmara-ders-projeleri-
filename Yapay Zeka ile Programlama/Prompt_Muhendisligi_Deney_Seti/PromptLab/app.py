@@ -54,7 +54,9 @@ def dataset():
 
 
 def run_info():
-    return {"runs": list_runs(), "dataset": dataset(), "base_prompt": V1}
+    return {"runs": list_runs(), "dataset": dataset(),
+            "translations": read_json(ROOT / "datasets" / "turkce_gorunum.json"),
+            "base_prompt": "Verilen metni kullanarak soruyu cevapla. Cevabı metindeki özgün dilde ve kelimeleri değiştirmeden, yalnızca cevap metni olarak ver. Metinde yeterli bilgi yoksa NO_ANSWER yaz."}
 
 
 def progress(**fields):
@@ -87,7 +89,7 @@ def execute_experiment(api, base, dev, test, notify=lambda *_: None):
     instruction = ("Improve these general instructions for extractive question answering. "
                    "Keep the output contract: return only a verbatim passage span or NO_ANSWER if unsupported. "
                    "Use the development feedback to fix weaknesses; do not include specific examples, answers or questions. "
-                   "Return only the revised general instruction, no markdown.\nOriginal: " + base +
+                   "Write the revised instruction in the same language as the original instruction. Return only the revised general instruction, no markdown.\nOriginal: " + base +
                    "\nDevelopment feedback: " + json.dumps(feedback, ensure_ascii=False))
     generated = api(instruction)
     v2 = generated["answer"]
