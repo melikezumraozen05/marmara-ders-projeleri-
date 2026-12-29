@@ -1,0 +1,10 @@
+<resources>
+    <style name="GiseTema" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">#241B32</item>
+        <item name="android:navigationBarColor">#241B32</item>
+        <item name="android:windowBackground">#F6F2ED</item>
+        <item name="android:colorAccent">#9C364D</item>
+    </style>
+</resources>

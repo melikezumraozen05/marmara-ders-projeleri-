@@ -1,9 +1,17 @@
-# Android giriş uygulaması
+# Etkinlik Gişe Android uygulaması
 
-## Bir sanal cihazla sunum
+## PC hesabını açma
+
+- Windows uygulamasını ve Android emülatörünü aynı bilgisayarda aç.
+- `EtkinlikGise.apk` dosyasını sanal telefona sürükle. Menüden **Etkinlik Gişe** uygulamasını aç.
+- İlk hesapta bilgisayardaki sekiz karakterli eşleştirme kodunu Android'de girip **Telefonu eşleştir** düğmesine bas.
+- Bilgisayarda şifreni doğrulayınca **Hesap kodu** ekranında altı haneli, iki dakika geçerli kod belirir. Telefon ekranı açıkken güncellenir. Android izin verirse ayrıca yerel bildirim gösterilir.
+- Telefon silinir veya değiştirilirse Windows'ta **Telefonu değiştir** seçeneğini kullan. Geçerli şifreyle ilk kurulumda verilen kurtarma kodu istenir.
+
+## Bir sanal cihazla bilet okutma
 
 1. Android Studio **Device Manager** ile API 31 veya üstü bir sanal cihaz aç. Proje kaynak kodunu incelemek için Android Studio'dan bu klasörü açabilirsin. Derlenmiş APK teslim ZIP'inde bulunur.
-2. `EtkinlikGiris.apk` dosyasını emülatöre sürükleyip yükle.
+2. `EtkinlikGise.apk` dosyasını emülatöre sürükleyip yükle. Uygulamada **QR ve Bluetooth okuyucu** düğmesine bas.
 3. Windows'ta **Giriş Kontrolü** ekranında doğru etkinliği seç. **Android bağlantısını başlat** düğmesine bas ve ekrandaki altı haneli gişe kodunu Android'de yaz.
 4. Satış ekranından aldığın PNG'yi emülatöre sürükle. Android'de **QR / barkod görseli seç** ile **İndirilenler** klasöründen bul. **Kameradan okut** seçeneği de vardır.
 5. **Emülatörden bilgisayara gönder** düğmesine bas. Bu yol, tek sanal cihazın Windows'a yerel HTTP bağlantısıdır. Onay hem Android'de hem gişede görünür. İkinci okutma reddedilir.
@@ -11,7 +19,7 @@
 ## İki sanal cihazla Bluetooth Classic
 
 1. Aynı bilgisayarda güncel Android Emulator ile API 31 veya üstü iki sanal cihaz aç. Her ikisine APK'yı yükle. Android Bluetooth ayarlarından cihazları eşleştir.
-2. Gişede **Android bağlantısını başlat**. İkinci sanal telefonda **Bluetooth aktarıcıyı başlat**. İlk cihazda bilet kodunu okut ve gişe kodunu gir.
+2. Gişede **Android bağlantısını başlat**. İki cihazda da **QR ve Bluetooth okuyucu** ekranını aç. İkinci sanal telefonda **Bluetooth aktarıcıyı başlat**. İlk cihazda bilet kodunu okut ve gişe kodunu gir.
 3. İlk cihazda **Bluetooth ile gönder** düğmesini kullan ve eşleşmiş ikinci cihazı seç. Veri iki sanal cihaz arasında RFCOMM ile taşınır. Aktarıcı Windows gişesine yerel HTTP ile iletir.
 
 Fiziksel kullanımda Windows'ta eşleşen Android için gelen SPP/COM bağlantı noktası hazırlanabilir. Gişede **Android bağlantısını başlat**, COM portunu seç ve **COM dinle** adımlarını izle. Telefonda **Bluetooth ile gönder** ile Windows cihazını seç.
@@ -24,4 +32,4 @@ Android'de **Cihaz biyometrisiyle onayla** kutusunu işaretle. Android, kayıtl�
 - [Android biyometrik doğrulama](https://developer.android.com/identity/sign-in/biometric-auth)
 - [Android Bluetooth bağlantısı](https://developer.android.com/develop/connectivity/bluetooth/connect-bluetooth-devices)
 
-APK derlenip imzası denetlendi. Kamera, fiziksel COM, iki emülatör arasında Bluetooth ve biyometrik cihaz denemeleri kullanıcı ortamında yapılmalıdır.
+APK derlenip imzası denetlendi. PC hesap köprüsü ve kod akışı otomatik HTTP testlerinden geçti. Kamera, fiziksel COM, iki emülatör arasında Bluetooth ve biyometrik cihaz denemeleri kullanıcı ortamında yapılmalıdır.

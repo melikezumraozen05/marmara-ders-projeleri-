@@ -22,7 +22,6 @@ import android.provider.MediaStore;
 import android.provider.Settings;
 import android.text.InputFilter;
 import android.text.InputType;
-import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -70,17 +69,15 @@ public final class MainActivity extends Activity {
 
         LinearLayout govde = new LinearLayout(this);
         govde.setOrientation(LinearLayout.VERTICAL);
+        govde.setBackgroundColor(GiseTasarimi.ZEMIN);
         int bosluk = Math.round(20 * getResources().getDisplayMetrics().density);
         govde.setPadding(bosluk, bosluk, bosluk, bosluk);
         ScrollView kaydir = new ScrollView(this);
         kaydir.addView(govde);
         setContentView(kaydir);
-        TextView baslik = new TextView(this);
-        baslik.setText("Etkinlik Giriş");
-        baslik.setTextSize(25);
-        govde.addView(baslik);
-        durum = new TextView(this);
-        durum.setText("QR'ı okutun veya bilet numarasını girin.");
+        govde.addView(GiseTasarimi.baslik(this, "Bilet okuyucu", "QR okut ve gişeye gönder."));
+        durum = GiseTasarimi.etiket(this, "QR'ı okutun veya bilet numarasını girin.", 14, GiseTasarimi.IKINCIL, false);
+        durum.setPadding(0, bosluk, 0, bosluk / 2);
         govde.addView(durum);
         bilet = kutu(govde, "Bilet numarası", InputType.TYPE_CLASS_TEXT, 20);
         pin = kutu(govde, "Gişe bağlantı kodu", InputType.TYPE_CLASS_NUMBER, 6);
@@ -94,6 +91,7 @@ public final class MainActivity extends Activity {
         dugme(govde, "Bluetooth ile gönder", () -> izinIste(this::cihazSec));
         dugme(govde, "Bluetooth aktarıcıyı başlat / durdur", () -> izinIste(this::aktariciDegistir));
         dugme(govde, "Bluetooth ayarları", () -> startActivity(new Intent(Settings.ACTION_BLUETOOTH_SETTINGS)));
+        dugme(govde, "Hesap kodu ekranına dön", this::finish);
     }
 
     @Override
@@ -113,10 +111,7 @@ public final class MainActivity extends Activity {
     }
 
     private void dugme(LinearLayout govde, String metin, Runnable eylem) {
-        Button b = new Button(this);
-        b.setText(metin);
-        b.setOnClickListener(v -> eylem.run());
-        govde.addView(b);
+        GiseTasarimi.dugme(govde, metin, metin.equals("Kameradan okut"), eylem);
     }
 
     private void galeriyiAc() {

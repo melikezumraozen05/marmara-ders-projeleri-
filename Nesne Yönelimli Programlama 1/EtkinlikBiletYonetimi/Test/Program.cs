@@ -177,7 +177,8 @@ await using (var mobil = new AndroidGirisKoprusu(girisHizmeti, konser.EtkinlikId
     });
 }
 
-Console.WriteLine($"TOPLAM: {gecen} senaryo geçti.");
+Console.WriteLine($"TOPLAM: {gecen} bilet yönetimi senaryosu geçti.");
+await HesapDenetimi.Calistir(yol);
 
 int EkleMekan()
 {

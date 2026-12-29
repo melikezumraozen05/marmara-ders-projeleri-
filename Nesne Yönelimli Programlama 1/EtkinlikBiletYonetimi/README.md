@@ -1,13 +1,22 @@
 # Etkinlik ve Bilet Yönetimi
 
-C# Windows Forms ile konser, tiyatro, seminer ve sinema etkinlikleri için gişe uygulaması. Android uygulaması bilet kodunu okur ve giriş sonucunu gösterir.
+C# Windows Forms ile konser, tiyatro, seminer ve sinema etkinlikleri için gişe uygulaması. Android uygulaması gişe hesabının tek kullanımlık kodunu alır, ayrıca bilet kodunu okur ve giriş sonucunu gösterir.
 
 ## Çalıştırma
 
-- **Windows demosu.** Teslim ZIP'ini tamamen ayıkla. `Windows/EtkinlikBiletYonetimi.exe` dosyasını aç. Örnek SQLite veritabanı ilk açılışta kurulur. Windows paketi 64 bit ve kendi .NET çalışma zamanını içerir.
+- **Windows demosu.** Teslim ZIP'ini tamamen ayıkla. `Windows/EtkinlikBiletYonetimi.exe` dosyasını aç. Örnek SQLite veritabanı ilk başarılı gişe girişinde kurulur. Windows paketi 64 bit ve kendi .NET çalışma zamanını içerir.
 - **Visual Studio.** `EtkinlikBiletYonetimi.sln` dosyasını aç ve F5'e bas. .NET 8 SDK, Windows Forms iş yükü ve ilk derleme için NuGet erişimi gerekir.
 - **SQL Server LocalDB.** Mevcut veritabanı için yalnızca [güncelleme betiğini](Veritabani/Hafta4_6_Guncelleme.sql) çalıştır. İlk kurulumda [tablo ve örnek veri betiğini](Veritabani/EtkinlikBiletDB.sql) kullan. Uygulamayı `--sqlserver` argümanıyla başlat. İlk kurulum betiği tekrar çalıştırılırsa aynı veritabanındaki tablolar sıfırlanır.
 - **Android.** APK'yı API 31 veya üstü bir Android Studio sanal cihazına sürükle. [QR, Bluetooth ve biyometri adımları](Android/README.md)
+
+## Gişe hesabı ve Android kodu
+
+1. Windows uygulamasını aç ve ilk kullanımda kullanıcı adı ile şifre oluştur.
+2. Aynı bilgisayarda Android Studio'dan API 31 veya üstü bir sanal telefon aç. Teslim ZIP'indeki `EtkinlikGise.apk` dosyasını çalışan telefona sürükle. Sanal telefondaki uygulamanın adı **Etkinlik Gişe**.
+3. Bilgisayarın verdiği sekiz karakterli eşleştirme kodunu Android'de **Hesap kodu** ekranına yaz. Bilgisayardaki kurtarma kodunu sakla.
+4. Hesap adı ve şifre doğrulanınca altı haneli kod Android uygulamasında görünür. O ekranı açık bırak. Kodu bilgisayarda girince gişe paneli açılır. Sonraki girişlerde hesapla telefon zaten eşleşmiş olur.
+
+Hesap dosyası yerel kullanıcı dizininde saklanır. Giriş köprüsü yalnızca yerel adresi dinler ve sanal telefon aynı bilgisayardan bağlanır. Kod iki dakika geçerli ve bir kez kullanılabilir. Bildirim izni açıksa uygulama ayrıca Android bildirimi gösterir. **QR ve Bluetooth okuyucu** ayrı bir ekrandan açılır.
 
 ## Altı haftalık kapsam
 
@@ -36,4 +45,4 @@ C# Windows Forms ile konser, tiyatro, seminer ve sinema etkinlikleri için gişe
 - [20 senaryo ve canlı demo](docs/05-test-ve-sunum.md)
 - [Android kurulumu ve Bluetooth bağlantısı](Android/README.md)
 
-Otomatik senaryoları çalıştırmak için `dotnet run --project Test/Etkinlik.Denetim.csproj` komutunu kullan. Test yeni bir geçici SQLite veritabanı açar. Fiziksel cihaz, emülatör kamerası ve biyometrik arayüz denemeleri ayrıca yapılır.
+20 bilet yönetimi senaryosu ve hesap doğrulama denetimlerini çalıştırmak için `dotnet run --project Test/Etkinlik.Denetim.csproj` komutunu kullan. Test yeni bir geçici SQLite veritabanı açar. Fiziksel cihaz, emülatör kamerası ve biyometrik arayüz denemeleri ayrıca yapılır.
