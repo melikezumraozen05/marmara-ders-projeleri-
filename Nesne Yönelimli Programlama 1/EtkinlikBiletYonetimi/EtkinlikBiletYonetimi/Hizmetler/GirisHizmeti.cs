@@ -4,14 +4,14 @@ using EtkinlikBiletYonetimi.Veri;
 
 namespace EtkinlikBiletYonetimi.Hizmetler;
 
-public sealed class GirisHizmeti(VeriTabani veriTabani)
+public sealed class GirisHizmeti(VeriTabani veriTabani, string gunlukDosyasi = null)
 {
     private static readonly object GunlukKilidi = new();
 
     public string Onayla(int etkinlikId, string metin, string kanal)
     {
         GirisSonucu sonuc = veriTabani.BiletGirisYap(etkinlikId, BiletKodu.Oku(metin));
-        GunlugeYaz(etkinlikId, kanal, sonuc);
+        GunlugeYaz(etkinlikId, kanal, sonuc.ToString());
         return sonuc switch
         {
             GirisSonucu.Onaylandi => "ONAY · Giriş kaydedildi.",
@@ -21,16 +21,21 @@ public sealed class GirisHizmeti(VeriTabani veriTabani)
         };
     }
 
-    private static void GunlugeYaz(int etkinlikId, string kanal, GirisSonucu sonuc)
+    public void OturumKapandi(int etkinlikId)
+    {
+        GunlugeYaz(etkinlikId, "Gişe", "OturumKapandi");
+    }
+
+    private void GunlugeYaz(int etkinlikId, string kanal, string sonuc)
     {
         try
         {
-            string dizin = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "EtkinlikBiletYonetimi");
-            Directory.CreateDirectory(dizin);
+            string yol = gunlukDosyasi ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "EtkinlikBiletYonetimi", "giris.log");
+            Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(yol))!);
             string zaman = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
             lock (GunlukKilidi)
-                File.AppendAllText(Path.Combine(dizin, "giris.log"),
+                File.AppendAllText(yol,
                     $"{zaman}\t{etkinlikId}\t{kanal}\t{sonuc}{Environment.NewLine}");
         }
         catch (IOException hata)

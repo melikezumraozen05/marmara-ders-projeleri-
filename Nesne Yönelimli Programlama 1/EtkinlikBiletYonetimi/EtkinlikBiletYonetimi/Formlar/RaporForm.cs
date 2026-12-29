@@ -21,10 +21,12 @@ public sealed class RaporForm : Form
     private readonly Label ozet = new() { Dock = DockStyle.Fill, Padding = new Padding(10, 4, 4, 4) };
     private readonly Button pdf = new() { Text = "PDF", AutoSize = true, Enabled = false };
     private readonly Button excel = new() { Text = "Excel", AutoSize = true, Enabled = false };
+    private readonly Button karsilastir = new() { Text = "Seçili iki etkinliği karşılaştır", AutoSize = true, Enabled = false };
     private readonly DataGridView liste = new()
     {
         Dock = DockStyle.Fill, ReadOnly = true, AllowUserToAddRows = false,
-        AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.DisplayedCells, RowHeadersVisible = false
+        AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.DisplayedCells, RowHeadersVisible = false,
+        SelectionMode = DataGridViewSelectionMode.FullRowSelect, MultiSelect = true
     };
     private DataTable tablo;
     private string sonBaslik;
@@ -51,7 +53,7 @@ public sealed class RaporForm : Form
         var kontroller = new FlowLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(7) };
         var getir = new Button { Text = "Raporu getir", AutoSize = true };
         var bugun = new Button { Text = "Bugün", AutoSize = true };
-        kontroller.Controls.AddRange([rapor, baslangic, bitis, tur, mekan, filtre, kisi, getir, bugun, pdf, excel]);
+        kontroller.Controls.AddRange([rapor, baslangic, bitis, tur, mekan, filtre, kisi, getir, bugun, pdf, excel, karsilastir]);
         duzen.Controls.Add(kontroller, 0, 0);
         duzen.Controls.Add(liste, 0, 1);
         duzen.Controls.Add(ozet, 0, 2);
@@ -65,6 +67,8 @@ public sealed class RaporForm : Form
             baslangic.Value = bitis.Value = DateTime.Today;
             Yenile();
         };
+        karsilastir.Click += (_, _) => GelirKarsilastir();
+        liste.SelectionChanged += (_, _) => KarsilastirmaDurumu();
         pdf.Click += (_, _) => DisaAktar(true);
         excel.Click += (_, _) => DisaAktar(false);
         Shown += (_, _) =>
@@ -95,7 +99,8 @@ public sealed class RaporForm : Form
         baslangic.Enabled = bitis.Enabled = !gecmis;
         kisi.Visible = gecmis;
         tur.Enabled = rapor.SelectedIndex is 0 or 2;
-        mekan.Visible = filtre.Visible = rapor.SelectedIndex == 2;
+        mekan.Visible = filtre.Visible = karsilastir.Visible = rapor.SelectedIndex == 2;
+        karsilastir.Enabled = false;
         if (rapor.SelectedIndex == 2)
             bitis.Value = baslangic.Value.AddDays(30);
         pdf.Enabled = excel.Enabled = false;
@@ -124,9 +129,9 @@ public sealed class RaporForm : Form
                             if (Turkce.CompareInfo.IndexOf(satir.Field<string>("Etkinlik"), aranan,
                                 CompareOptions.IgnoreCase) < 0)
                                 yeni.Rows.Remove(satir);
-                    yeni.Columns.Add("Doluluk", typeof(string));
+                    yeni.Columns.Add("Doluluk", typeof(decimal));
                     foreach (DataRow satir in yeni.Rows)
-                        satir["Doluluk"] = (satir.Field<int>("Satilan") / (decimal)satir.Field<int>("Kapasite")).ToString("P1", Turkce);
+                        satir["Doluluk"] = satir.Field<int>("Satilan") / (decimal)satir.Field<int>("Kapasite");
                     break;
                 case 3:
                     if (kisi.SelectedValue is not int katilimciId)
@@ -145,15 +150,6 @@ public sealed class RaporForm : Form
             int adet = yeni.Columns.Contains("Satilan")
                 ? yeni.Rows.Cast<DataRow>().Sum(satir => satir.Field<int>("Satilan")) : yeni.Rows.Count;
             string ekstra = rapor.SelectedIndex == 0 ? "\n" + SatisTahmini.BugunIcin(veri, DateTime.Today) : "";
-            if (rapor.SelectedIndex == 2 && yeni.Rows.Count >= 2)
-            {
-                var sirali = yeni.Rows.Cast<DataRow>().OrderByDescending(satir => satir.Field<decimal>("Tutar")).ToArray();
-                var birinci = new Gelir(sirali[0].Field<decimal>("Tutar"));
-                var ikinci = new Gelir(sirali[1].Field<decimal>("Tutar"));
-                if (birinci > ikinci)
-                    ekstra = $"\nEn çok gelir getiren etkinlik {sirali[0]["Etkinlik"]}, ikinciyle fark {(birinci - ikinci).Tutar.ToString("C2", Turkce)}.";
-            }
-
             foreach (var (ad, etiket) in new (string, string)[]
             {
                 ("BiletNo", "Bilet no"), ("Tur", "Tür"), ("Mekan", "Mekân"), ("Katilimci", "Katılımcı"),
@@ -163,10 +159,14 @@ public sealed class RaporForm : Form
                 if (yeni.Columns.Contains(ad))
                     yeni.Columns[ad].ColumnName = etiket;
 
+            karsilastir.Enabled = false;
             liste.DataSource = yeni;
+            if (liste.Columns.Contains("Doluluk"))
+                liste.Columns["Doluluk"].DefaultCellStyle.Format = "P1";
             tablo?.Dispose();
             tablo = yeni;
             sonBaslik = rapor.Text;
+            KarsilastirmaDurumu();
             sonDonem = rapor.SelectedIndex == 3 ? kisi.Text : $"{ilk:dd.MM.yyyy} – {son.AddDays(-1):dd.MM.yyyy}";
             sonDonem += $" | {adet} bilet · {toplam.Tutar.ToString("C2", Turkce)}";
             ozet.Text = sonDonem + ekstra;
@@ -176,6 +176,28 @@ public sealed class RaporForm : Form
         {
             ozet.Text = hata.Message;
         }
+    }
+
+    private void KarsilastirmaDurumu()
+    {
+        karsilastir.Enabled = rapor.SelectedIndex == 2 && sonBaslik == rapor.Text && tablo?.Columns.Contains("Tutar") == true
+            && Equals(tablo, liste.DataSource) && liste.SelectedRows.Count == 2;
+    }
+
+    private void GelirKarsilastir()
+    {
+        if (!karsilastir.Enabled)
+            return;
+        var secili = liste.SelectedRows.Cast<DataGridViewRow>().OrderBy(r => r.Index).ToArray();
+        var ilk = ((DataRowView)secili[0].DataBoundItem).Row;
+        var ikinci = ((DataRowView)secili[1].DataBoundItem).Row;
+        var a = new Gelir(ilk.Field<decimal>("Tutar"));
+        var b = new Gelir(ikinci.Field<decimal>("Tutar"));
+        string isaret = a > b ? ">" : a < b ? "<" : "=";
+        string fark = (a < b ? b - a : a - b).Tutar.ToString("C2", Turkce);
+        MessageBox.Show(this, $"{ilk["Etkinlik"]} ({a.Tutar.ToString("C2", Turkce)}) {isaret} "
+            + $"{ikinci["Etkinlik"]} ({b.Tutar.ToString("C2", Turkce)})\nFark {fark}.",
+            "Etkinlik gelir karşılaştırması");
     }
 
     private void DisaAktar(bool pdfMi)

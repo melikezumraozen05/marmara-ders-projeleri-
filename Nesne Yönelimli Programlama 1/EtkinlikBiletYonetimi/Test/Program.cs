@@ -129,6 +129,13 @@ Test("Doluluk, filtre ve gelir operatörleri", () =>
     Bekle(new Gelir(600m) - new Gelir(300m) == new Gelir(300m)
         && new Gelir(150m) + new Gelir(150m) < new Gelir(350m));
     Bekle(SatisTahmini.BugunIcin(db, bugun).Contains("regresyon"));
+    doluluk.Columns.Add("Doluluk", typeof(decimal));
+    doluluk.Rows[0]["Doluluk"] = 2m / 80m;
+    string dosya = Path.Combine(yol, "Doluluk.xlsx");
+    DisariAktar.RaporExcel("Doluluk", doluluk, dosya);
+    using var excel = new XLWorkbook(dosya);
+    var hucre = excel.Worksheet(1).Cell(2, doluluk.Columns.Count);
+    Bekle(Math.Abs(hucre.GetDouble() - 0.025) < 0.000001 && hucre.Style.NumberFormat.Format == "0.0%");
 });
 Test("Katılımcı geçmişi ve PDF/XLSX rapor çıktıları", () =>
 {
@@ -148,7 +155,9 @@ Test("Veritabanı yedeği tekrar açılır", () =>
     var geri = new VeriTabani(dosyaYolu: yedek);
     Bekle(geri.BiletDetayi(vip.BiletNo).Rows.Count == 1);
 });
-await using (var mobil = new AndroidGirisKoprusu(new GirisHizmeti(db), konser.EtkinlikId))
+string gunluk = Path.Combine(yol, "giris.log");
+var girisHizmeti = new GirisHizmeti(db, gunluk);
+await using (var mobil = new AndroidGirisKoprusu(girisHizmeti, konser.EtkinlikId))
 {
     await mobil.BaslatAsync();
     using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(6) };
@@ -160,8 +169,12 @@ await using (var mobil = new AndroidGirisKoprusu(new GirisHizmeti(db), konser.Et
     string ret = await Gonder(yanlisKod);
     string onay = await Gonder(mobil.EslesmeKodu);
     string tekrar = await Gonder(mobil.EslesmeKodu);
-    Test("Mobil köprü yanlış kodu ve tekrar girişi engeller", () =>
-        Bekle(ret.StartsWith("RET") && onay.StartsWith("ONAY") && tekrar.Contains("daha önce")));
+    Test("Mobil köprü, tekrar giriş ve oturum kapanış günlüğü", () =>
+    {
+        girisHizmeti.OturumKapandi(konser.EtkinlikId);
+        Bekle(ret.StartsWith("RET") && onay.StartsWith("ONAY") && tekrar.Contains("daha önce"));
+        Bekle(File.ReadLines(gunluk).Count(satir => satir.EndsWith("OturumKapandi")) == 1);
+    });
 }
 
 Console.WriteLine($"TOPLAM: {gecen} senaryo geçti.");

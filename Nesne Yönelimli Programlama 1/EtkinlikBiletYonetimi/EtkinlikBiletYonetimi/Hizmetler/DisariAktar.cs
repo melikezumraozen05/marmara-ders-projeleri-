@@ -61,8 +61,9 @@ public static class DisariAktar
                         basliklar.Cell().Background(Colors.Grey.Lighten3).Padding(5).Text(c.ColumnName).Bold();
                 });
                 foreach (DataRow satir in tablo.Rows)
-                    foreach (object deger in satir.ItemArray)
-                        t.Cell().BorderBottom(0.5f).BorderColor(Colors.Grey.Lighten2).Padding(5).Text(Gorunum(deger));
+                    foreach (DataColumn sutun in tablo.Columns)
+                        t.Cell().BorderBottom(0.5f).BorderColor(Colors.Grey.Lighten2).Padding(5)
+                            .Text(Gorunum(satir[sutun], sutun.ColumnName == "Doluluk"));
 
                 if (tablo.Rows.Count == 0)
                     t.Cell().ColumnSpan((uint)tablo.Columns.Count).Padding(5).Text("Kayıt bulunamadı.");
@@ -86,7 +87,10 @@ public static class DisariAktar
                 var hucre = sayfa.Cell(r + 2, c + 1);
                 switch (satir[c])
                 {
-                    case decimal tutar: hucre.Value = tutar; hucre.Style.NumberFormat.Format = "#,##0.00"; break;
+                    case decimal sayi:
+                        hucre.Value = sayi;
+                        hucre.Style.NumberFormat.Format = tablo.Columns[c].ColumnName == "Doluluk" ? "0.0%" : "#,##0.00";
+                        break;
                     case int adet: hucre.Value = adet; break;
                     case DateTime tarih: hucre.Value = tarih; hucre.Style.DateFormat.Format = "dd.mm.yyyy hh:mm"; break;
                     case bool giris: hucre.Value = giris ? "Evet" : "Hayır"; break;
@@ -102,10 +106,10 @@ public static class DisariAktar
         kitap.SaveAs(dosya);
     }
 
-    private static string Gorunum(object deger) => deger switch
+    private static string Gorunum(object deger, bool yuzde) => deger switch
     {
         DateTime tarih => tarih.ToString("dd.MM.yyyy HH:mm", Turkce),
-        decimal sayi => sayi.ToString("N2", Turkce),
+        decimal sayi => sayi.ToString(yuzde ? "P1" : "N2", Turkce),
         bool durum => durum ? "Evet" : "Hayır",
         _ => BosIseTire(deger)
     };

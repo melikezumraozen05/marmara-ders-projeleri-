@@ -22,6 +22,7 @@ public sealed class GirisKontrolForm : Form
     private AndroidGirisKoprusu kopru;
     private SerialPort seriPort;
     private bool kapanisBekliyor;
+    private bool baglantiDegisiyor;
 
     public GirisKontrolForm(VeriTabani veri)
     {
@@ -92,6 +93,7 @@ public sealed class GirisKontrolForm : Form
         if (etkinlik.SelectedItem is not Etkinlik secili)
             return;
 
+        baglantiDegisiyor = true;
         android.Enabled = false;
         try
         {
@@ -122,7 +124,11 @@ public sealed class GirisKontrolForm : Form
                 await kopru.DisposeAsync();
             kopru = null;
         }
-        finally { android.Enabled = true; }
+        finally
+        {
+            baglantiDegisiyor = false;
+            android.Enabled = true;
+        }
     }
 
     private void ComBaslat()
@@ -181,7 +187,7 @@ public sealed class GirisKontrolForm : Form
 
     private async void FormKapanirken(object sender, FormClosingEventArgs e)
     {
-        if (kapanisBekliyor)
+        if (kapanisBekliyor || baglantiDegisiyor)
         {
             e.Cancel = true;
             return;
@@ -199,5 +205,7 @@ public sealed class GirisKontrolForm : Form
             return;
         }
         zamanlayici.Dispose();
+        if (etkinlik.SelectedItem is Etkinlik secili)
+            servis.OturumKapandi(secili.EtkinlikId);
     }
 }

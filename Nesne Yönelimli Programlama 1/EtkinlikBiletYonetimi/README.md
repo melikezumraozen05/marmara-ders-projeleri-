@@ -26,7 +26,7 @@ C# Windows Forms ile konser, tiyatro, seminer ve sinema etkinlikleri için gişe
 1. **Bilet Satışı** ekranında **Kış Konseri - Akustik Gece** etkinliğini seç. **Standart 350 TL**, **VIP 700 TL**.
 2. Bir katılımcı seçip satış yap. **Son biletin çıktısı** üzerinden yazdırılabilir PDF bileti ve QR görselini kaydet.
 3. **Giriş Kontrolü** ekranında aynı etkinliği seç. QR görselini yükle ve onayla. Aynı bileti tekrar onaylayınca sistem ikinci girişi reddeder. Android akışını göstereceksen ilk okutmayı mobil uygulamadan yap.
-4. **Raporlar** ekranında **Bugün** ve **Sinema satışları** görünümlerini aç. **Etkinlik ve doluluk** raporu etkinlik tarihlerini esas alır. **PDF** ve **Excel** düğmeleri ekrandaki raporu dışarı aktarır.
+4. **Raporlar** ekranında **Bugün** ve **Sinema satışları** görünümlerini aç. **Etkinlik ve doluluk** raporu etkinlik tarihlerini esas alır. Ctrl ile iki satır seçerek gelirleri karşılaştırabilirsin. **PDF** ve **Excel** düğmeleri ekrandaki raporu dışarı aktarır.
 5. **Veritabanını Yedekle** seçeneğiyle SQLite veya SQL Server yedeği al. Satış tahmini son 14 tamamlanmış günün bilet adetleriyle basit doğrusal regresyon kullanır. En az beş ayrı satış günü gerekir.
 
 ## Proje belgeleri
