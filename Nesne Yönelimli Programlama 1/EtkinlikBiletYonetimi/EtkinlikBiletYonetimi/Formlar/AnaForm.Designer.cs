@@ -2,139 +2,436 @@ namespace EtkinlikBiletYonetimi.Formlar;
 
 partial class AnaForm
 {
-    private Button btnEtkinlikler;
-    private Button btnMekanlar;
-    private Button btnBiletSatis;
-    private Button btnGirisKontrol;
-    private Button btnRapor;
-    private Button btnKatilimci;
-    private Button btnCikti;
-    private Button btnYedek;
-    private Button btnCikis;
-    private Label satisAdet;
-    private Label satisGelir;
-    private Label etkinlikAdet;
-    private Label hesapEtiket;
-    private Label gostergeNotu;
-    private DataGridView etkinlikTablosu;
-
     private void InitializeComponent()
     {
-        Text = "Etkinlik ve Bilet Yönetimi";
-        ClientSize = new Size(1090, 690);
-        MinimumSize = new Size(870, 584);
-        StartPosition = FormStartPosition.CenterScreen;
-        AutoScaleMode = AutoScaleMode.Font;
-        Font = new Font("Segoe UI", 10);
-        BackColor = GiseTema.Zemin;
-        var iskelet = new TableLayoutPanel { ColumnCount = 2, RowCount = 1, Dock = DockStyle.Fill };
-        iskelet.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 223));
-        iskelet.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        iskelet.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        iskelet = new TableLayoutPanel();
+        yanMenu = new FlowLayoutPanel();
+        uygulamaAdi = new Label();
+        btnBiletSatis = new Button();
+        btnGirisKontrol = new Button();
+        btnCikti = new Button();
+        btnEtkinlikler = new Button();
+        btnMekanlar = new Button();
+        btnKatilimci = new Button();
+        btnRapor = new Button();
+        btnYedek = new Button();
+        btnCikis = new Button();
+        icerik = new TableLayoutPanel();
+        ust = new TableLayoutPanel();
+        baslik = new Label();
+        hesapEtiket = new Label();
+        ozet = new TableLayoutPanel();
+        satisKart = new FlowLayoutPanel();
+        satisBaslik = new Label();
+        satisAdet = new Label();
+        gelirKart = new FlowLayoutPanel();
+        gelirBaslik = new Label();
+        satisGelir = new Label();
+        etkinlikKart = new FlowLayoutPanel();
+        etkinlikBaslik = new Label();
+        etkinlikAdet = new Label();
+        icerikBaslik = new Label();
+        etkinlikTablosu = new DataGridView();
+        gostergeNotu = new Label();
 
-        var yan = new FlowLayoutPanel
-        {
-            Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false,
-            BackColor = GiseTema.Gece, Padding = new Padding(16, 22, 15, 10), Margin = Padding.Empty,
-            AutoScroll = true
-        };
-        var ad = GiseTema.Etiket("Etkinlik ve\nBilet Yönetimi", 15, true, Color.White);
-        ad.Margin = new Padding(6, 0, 0, 20);
-        yan.Controls.Add(ad);
+        iskelet.SuspendLayout();
+        yanMenu.SuspendLayout();
+        icerik.SuspendLayout();
+        ust.SuspendLayout();
+        ozet.SuspendLayout();
+        satisKart.SuspendLayout();
+        gelirKart.SuspendLayout();
+        etkinlikKart.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)etkinlikTablosu).BeginInit();
+        SuspendLayout();
 
-        btnBiletSatis = YanDugme("Bilet satışı", true);
-        btnGirisKontrol = YanDugme("Giriş kontrolü");
-        btnCikti = YanDugme("Bilet çıktısı");
-        btnEtkinlikler = YanDugme("Etkinlikler");
-        btnMekanlar = YanDugme("Mekânlar");
-        btnKatilimci = YanDugme("Katılımcılar");
-        btnRapor = YanDugme("Raporlar");
-        btnYedek = YanDugme("Veritabanını yedekle");
-        btnCikis = YanDugme("Oturumu kapat");
+        iskelet.Name = "iskelet";
+        iskelet.ColumnCount = 2;
+        iskelet.RowCount = 1;
+        iskelet.Dock = DockStyle.Fill;
+        iskelet.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 223F));
+        iskelet.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        iskelet.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        yanMenu.Name = "yanMenu";
+        yanMenu.Dock = DockStyle.Fill;
+        yanMenu.FlowDirection = FlowDirection.TopDown;
+        yanMenu.WrapContents = false;
+        yanMenu.BackColor = Color.FromArgb(36, 27, 50);
+        yanMenu.Padding = new Padding(16, 22, 15, 10);
+        yanMenu.Margin = Padding.Empty;
+        yanMenu.AutoScroll = true;
+        uygulamaAdi.Name = "uygulamaAdi";
+        uygulamaAdi.AutoSize = true;
+        uygulamaAdi.Text = "Etkinlik ve\nBilet Yönetimi";
+        uygulamaAdi.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+        uygulamaAdi.ForeColor = Color.White;
+        uygulamaAdi.Margin = new Padding(6, 0, 0, 20);
+        yanMenu.Controls.Add(uygulamaAdi);
+        btnBiletSatis.Name = "btnBiletSatis";
+        btnBiletSatis.Click += BiletSatisiniAc;
+        btnBiletSatis.Text = "Bilet satışı";
+        btnBiletSatis.BackColor = Color.FromArgb(156, 54, 77);
+        btnBiletSatis.ForeColor = Color.White;
+        btnBiletSatis.Cursor = Cursors.Hand;
+        btnBiletSatis.FlatStyle = FlatStyle.Flat;
+        btnBiletSatis.FlatAppearance.BorderSize = 0;
+        btnBiletSatis.FlatAppearance.BorderColor = Color.FromArgb(226, 217, 224);
+        btnBiletSatis.FlatAppearance.MouseOverBackColor = Color.FromArgb(124, 42, 63);
+        btnBiletSatis.UseVisualStyleBackColor = false;
+        btnBiletSatis.Size = new Size(178, 39);
+        btnBiletSatis.TextAlign = ContentAlignment.MiddleLeft;
+        btnBiletSatis.Padding = new Padding(10, 0, 0, 0);
+        btnBiletSatis.TabIndex = 0;
+        btnBiletSatis.Margin = new Padding(0, 0, 0, 4);
+        yanMenu.Controls.Add(btnBiletSatis);
+        btnGirisKontrol.Name = "btnGirisKontrol";
+        btnGirisKontrol.Click += GirisKontrolunuAc;
+        btnGirisKontrol.Text = "Giriş kontrolü";
+        btnGirisKontrol.BackColor = Color.FromArgb(36, 27, 50);
+        btnGirisKontrol.ForeColor = Color.White;
+        btnGirisKontrol.Cursor = Cursors.Hand;
+        btnGirisKontrol.FlatStyle = FlatStyle.Flat;
+        btnGirisKontrol.FlatAppearance.BorderSize = 0;
+        btnGirisKontrol.FlatAppearance.BorderColor = Color.FromArgb(226, 217, 224);
+        btnGirisKontrol.FlatAppearance.MouseOverBackColor = Color.FromArgb(62, 45, 73);
+        btnGirisKontrol.UseVisualStyleBackColor = false;
+        btnGirisKontrol.Size = new Size(178, 39);
+        btnGirisKontrol.TextAlign = ContentAlignment.MiddleLeft;
+        btnGirisKontrol.Padding = new Padding(10, 0, 0, 0);
+        btnGirisKontrol.TabIndex = 1;
+        btnGirisKontrol.Margin = new Padding(0, 0, 0, 4);
+        yanMenu.Controls.Add(btnGirisKontrol);
+        btnCikti.Name = "btnCikti";
+        btnCikti.Click += BiletCiktisiniAc;
+        btnCikti.Text = "Bilet çıktısı";
+        btnCikti.BackColor = Color.FromArgb(36, 27, 50);
+        btnCikti.ForeColor = Color.White;
+        btnCikti.Cursor = Cursors.Hand;
+        btnCikti.FlatStyle = FlatStyle.Flat;
+        btnCikti.FlatAppearance.BorderSize = 0;
+        btnCikti.FlatAppearance.BorderColor = Color.FromArgb(226, 217, 224);
+        btnCikti.FlatAppearance.MouseOverBackColor = Color.FromArgb(62, 45, 73);
+        btnCikti.UseVisualStyleBackColor = false;
+        btnCikti.Size = new Size(178, 39);
+        btnCikti.TextAlign = ContentAlignment.MiddleLeft;
+        btnCikti.Padding = new Padding(10, 0, 0, 0);
+        btnCikti.TabIndex = 2;
+        btnCikti.Margin = new Padding(0, 0, 0, 4);
+        yanMenu.Controls.Add(btnCikti);
+        btnEtkinlikler.Name = "btnEtkinlikler";
+        btnEtkinlikler.Click += EtkinlikleriAc;
+        btnEtkinlikler.Text = "Etkinlikler";
+        btnEtkinlikler.BackColor = Color.FromArgb(36, 27, 50);
+        btnEtkinlikler.ForeColor = Color.White;
+        btnEtkinlikler.Cursor = Cursors.Hand;
+        btnEtkinlikler.FlatStyle = FlatStyle.Flat;
+        btnEtkinlikler.FlatAppearance.BorderSize = 0;
+        btnEtkinlikler.FlatAppearance.BorderColor = Color.FromArgb(226, 217, 224);
+        btnEtkinlikler.FlatAppearance.MouseOverBackColor = Color.FromArgb(62, 45, 73);
+        btnEtkinlikler.UseVisualStyleBackColor = false;
+        btnEtkinlikler.Size = new Size(178, 39);
+        btnEtkinlikler.TextAlign = ContentAlignment.MiddleLeft;
+        btnEtkinlikler.Padding = new Padding(10, 0, 0, 0);
+        btnEtkinlikler.TabIndex = 3;
+        btnEtkinlikler.Margin = new Padding(0, 0, 0, 4);
+        yanMenu.Controls.Add(btnEtkinlikler);
+        btnMekanlar.Name = "btnMekanlar";
+        btnMekanlar.Click += MekanlariAc;
+        btnMekanlar.Text = "Mekânlar";
+        btnMekanlar.BackColor = Color.FromArgb(36, 27, 50);
+        btnMekanlar.ForeColor = Color.White;
+        btnMekanlar.Cursor = Cursors.Hand;
+        btnMekanlar.FlatStyle = FlatStyle.Flat;
+        btnMekanlar.FlatAppearance.BorderSize = 0;
+        btnMekanlar.FlatAppearance.BorderColor = Color.FromArgb(226, 217, 224);
+        btnMekanlar.FlatAppearance.MouseOverBackColor = Color.FromArgb(62, 45, 73);
+        btnMekanlar.UseVisualStyleBackColor = false;
+        btnMekanlar.Size = new Size(178, 39);
+        btnMekanlar.TextAlign = ContentAlignment.MiddleLeft;
+        btnMekanlar.Padding = new Padding(10, 0, 0, 0);
+        btnMekanlar.TabIndex = 4;
+        btnMekanlar.Margin = new Padding(0, 0, 0, 4);
+        yanMenu.Controls.Add(btnMekanlar);
+        btnKatilimci.Name = "btnKatilimci";
+        btnKatilimci.Click += KatilimcilariAc;
+        btnKatilimci.Text = "Katılımcılar";
+        btnKatilimci.BackColor = Color.FromArgb(36, 27, 50);
+        btnKatilimci.ForeColor = Color.White;
+        btnKatilimci.Cursor = Cursors.Hand;
+        btnKatilimci.FlatStyle = FlatStyle.Flat;
+        btnKatilimci.FlatAppearance.BorderSize = 0;
+        btnKatilimci.FlatAppearance.BorderColor = Color.FromArgb(226, 217, 224);
+        btnKatilimci.FlatAppearance.MouseOverBackColor = Color.FromArgb(62, 45, 73);
+        btnKatilimci.UseVisualStyleBackColor = false;
+        btnKatilimci.Size = new Size(178, 39);
+        btnKatilimci.TextAlign = ContentAlignment.MiddleLeft;
+        btnKatilimci.Padding = new Padding(10, 0, 0, 0);
+        btnKatilimci.TabIndex = 5;
+        btnKatilimci.Margin = new Padding(0, 0, 0, 4);
+        yanMenu.Controls.Add(btnKatilimci);
+        btnRapor.Name = "btnRapor";
+        btnRapor.Click += RaporlariAc;
+        btnRapor.Text = "Raporlar";
+        btnRapor.BackColor = Color.FromArgb(36, 27, 50);
+        btnRapor.ForeColor = Color.White;
+        btnRapor.Cursor = Cursors.Hand;
+        btnRapor.FlatStyle = FlatStyle.Flat;
+        btnRapor.FlatAppearance.BorderSize = 0;
+        btnRapor.FlatAppearance.BorderColor = Color.FromArgb(226, 217, 224);
+        btnRapor.FlatAppearance.MouseOverBackColor = Color.FromArgb(62, 45, 73);
+        btnRapor.UseVisualStyleBackColor = false;
+        btnRapor.Size = new Size(178, 39);
+        btnRapor.TextAlign = ContentAlignment.MiddleLeft;
+        btnRapor.Padding = new Padding(10, 0, 0, 0);
+        btnRapor.TabIndex = 6;
+        btnRapor.Margin = new Padding(0, 0, 0, 4);
+        yanMenu.Controls.Add(btnRapor);
+        btnYedek.Name = "btnYedek";
+        btnYedek.Click += YedekAlTiklandi;
+        btnYedek.Text = "Veritabanını yedekle";
+        btnYedek.BackColor = Color.FromArgb(36, 27, 50);
+        btnYedek.ForeColor = Color.White;
+        btnYedek.Cursor = Cursors.Hand;
+        btnYedek.FlatStyle = FlatStyle.Flat;
+        btnYedek.FlatAppearance.BorderSize = 0;
+        btnYedek.FlatAppearance.BorderColor = Color.FromArgb(226, 217, 224);
+        btnYedek.FlatAppearance.MouseOverBackColor = Color.FromArgb(62, 45, 73);
+        btnYedek.UseVisualStyleBackColor = false;
+        btnYedek.Size = new Size(178, 39);
+        btnYedek.TextAlign = ContentAlignment.MiddleLeft;
+        btnYedek.Padding = new Padding(10, 0, 0, 0);
+        btnYedek.TabIndex = 7;
+        btnYedek.Margin = new Padding(0, 0, 0, 4);
+        yanMenu.Controls.Add(btnYedek);
+        btnCikis.Name = "btnCikis";
+        btnCikis.Click += OturumuKapat;
+        btnCikis.Text = "Oturumu kapat";
+        btnCikis.BackColor = Color.FromArgb(36, 27, 50);
+        btnCikis.ForeColor = Color.White;
+        btnCikis.Cursor = Cursors.Hand;
+        btnCikis.FlatStyle = FlatStyle.Flat;
+        btnCikis.FlatAppearance.BorderSize = 0;
+        btnCikis.FlatAppearance.BorderColor = Color.FromArgb(226, 217, 224);
+        btnCikis.FlatAppearance.MouseOverBackColor = Color.FromArgb(62, 45, 73);
+        btnCikis.UseVisualStyleBackColor = false;
+        btnCikis.Size = new Size(178, 39);
+        btnCikis.TextAlign = ContentAlignment.MiddleLeft;
+        btnCikis.Padding = new Padding(10, 0, 0, 0);
+        btnCikis.TabIndex = 8;
         btnCikis.Margin = new Padding(0, 13, 0, 3);
-        yan.Controls.AddRange([
-            btnBiletSatis, btnGirisKontrol, btnCikti, btnEtkinlikler,
-            btnMekanlar, btnKatilimci, btnRapor, btnYedek, btnCikis
-        ]);
-        iskelet.Controls.Add(yan, 0, 0);
+        yanMenu.Controls.Add(btnCikis);
+        iskelet.Controls.Add(yanMenu, 0, 0);
 
-        var icerik = new TableLayoutPanel
-        {
-            ColumnCount = 1, RowCount = 5, Dock = DockStyle.Fill,
-            Padding = new Padding(25, 18, 25, 12), Margin = Padding.Empty
-        };
-        icerik.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        icerik.RowStyles.Add(new RowStyle(SizeType.Absolute, 76));
-        icerik.RowStyles.Add(new RowStyle(SizeType.Absolute, 113));
-        icerik.RowStyles.Add(new RowStyle(SizeType.Absolute, 42));
-        icerik.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        icerik.RowStyles.Add(new RowStyle(SizeType.Absolute, 35));
-
-        var ust = new TableLayoutPanel { ColumnCount = 2, RowCount = 1, Dock = DockStyle.Fill };
-        ust.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        icerik.Name = "icerik";
+        icerik.ColumnCount = 1;
+        icerik.RowCount = 5;
+        icerik.Dock = DockStyle.Fill;
+        icerik.Padding = new Padding(25, 18, 25, 12);
+        icerik.Margin = Padding.Empty;
+        icerik.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        icerik.RowStyles.Add(new RowStyle(SizeType.Absolute, 76F));
+        icerik.RowStyles.Add(new RowStyle(SizeType.Absolute, 113F));
+        icerik.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
+        icerik.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        icerik.RowStyles.Add(new RowStyle(SizeType.Absolute, 35F));
+        ust.Name = "ust";
+        ust.ColumnCount = 2;
+        ust.RowCount = 1;
+        ust.Dock = DockStyle.Fill;
+        ust.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         ust.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-        var baslik = GiseTema.Etiket("Gişe paneli", 25, true);
+        ust.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        baslik.Name = "baslik";
+        baslik.AutoSize = true;
+        baslik.Text = "Gişe paneli";
+        baslik.Font = new Font("Segoe UI", 25F, FontStyle.Bold);
+        baslik.ForeColor = Color.FromArgb(37, 28, 46);
         baslik.Anchor = AnchorStyles.Left;
-        hesapEtiket = GiseTema.Etiket("", 10, true, GiseTema.Ikincil);
+        hesapEtiket.Name = "hesapEtiket";
+        hesapEtiket.AutoSize = true;
+        hesapEtiket.Text = "";
+        hesapEtiket.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        hesapEtiket.ForeColor = Color.FromArgb(97, 81, 105);
         hesapEtiket.Anchor = AnchorStyles.Right;
         hesapEtiket.MaximumSize = new Size(260, 0);
         ust.Controls.Add(baslik, 0, 0);
         ust.Controls.Add(hesapEtiket, 1, 0);
         icerik.Controls.Add(ust, 0, 0);
 
-        var ozet = new TableLayoutPanel { ColumnCount = 3, RowCount = 1, Dock = DockStyle.Fill };
-        for (int i = 0; i < 3; i++)
-            ozet.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f / 3));
-        ozet.Controls.Add(Kart("Bugünkü bilet adedi", out satisAdet), 0, 0);
-        ozet.Controls.Add(Kart("Bugünkü gelir", out satisGelir), 1, 0);
-        ozet.Controls.Add(Kart("Yaklaşan etkinlikler", out etkinlikAdet), 2, 0);
+        ozet.Name = "ozet";
+        ozet.ColumnCount = 3;
+        ozet.RowCount = 1;
+        ozet.Dock = DockStyle.Fill;
+        ozet.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33333F));
+        ozet.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33333F));
+        ozet.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33333F));
+        ozet.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        satisKart.Name = "satisKart";
+        satisKart.BackColor = Color.White;
+        satisKart.Dock = DockStyle.Fill;
+        satisKart.FlowDirection = FlowDirection.TopDown;
+        satisKart.WrapContents = false;
+        satisKart.Padding = new Padding(13, 12, 13, 9);
+        satisKart.Margin = new Padding(0, 0, 10, 10);
+        satisBaslik.Name = "satisBaslik";
+        satisBaslik.AutoSize = true;
+        satisBaslik.Text = "Bugünkü bilet adedi";
+        satisBaslik.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        satisBaslik.ForeColor = Color.FromArgb(97, 81, 105);
+        satisAdet.Name = "satisAdet";
+        satisAdet.AutoSize = true;
+        satisAdet.Text = "—";
+        satisAdet.Font = new Font("Segoe UI", 23F, FontStyle.Bold);
+        satisAdet.ForeColor = Color.FromArgb(37, 28, 46);
+        satisKart.Controls.Add(satisBaslik);
+        satisKart.Controls.Add(satisAdet);
+        ozet.Controls.Add(satisKart, 0, 0);
+        gelirKart.Name = "gelirKart";
+        gelirKart.BackColor = Color.White;
+        gelirKart.Dock = DockStyle.Fill;
+        gelirKart.FlowDirection = FlowDirection.TopDown;
+        gelirKart.WrapContents = false;
+        gelirKart.Padding = new Padding(13, 12, 13, 9);
+        gelirKart.Margin = new Padding(0, 0, 10, 10);
+        gelirBaslik.Name = "gelirBaslik";
+        gelirBaslik.AutoSize = true;
+        gelirBaslik.Text = "Bugünkü gelir";
+        gelirBaslik.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        gelirBaslik.ForeColor = Color.FromArgb(97, 81, 105);
+        satisGelir.Name = "satisGelir";
+        satisGelir.AutoSize = true;
+        satisGelir.Text = "—";
+        satisGelir.Font = new Font("Segoe UI", 23F, FontStyle.Bold);
+        satisGelir.ForeColor = Color.FromArgb(37, 28, 46);
+        gelirKart.Controls.Add(gelirBaslik);
+        gelirKart.Controls.Add(satisGelir);
+        ozet.Controls.Add(gelirKart, 1, 0);
+        etkinlikKart.Name = "etkinlikKart";
+        etkinlikKart.BackColor = Color.White;
+        etkinlikKart.Dock = DockStyle.Fill;
+        etkinlikKart.FlowDirection = FlowDirection.TopDown;
+        etkinlikKart.WrapContents = false;
+        etkinlikKart.Padding = new Padding(13, 12, 13, 9);
+        etkinlikKart.Margin = new Padding(0, 0, 10, 10);
+        etkinlikBaslik.Name = "etkinlikBaslik";
+        etkinlikBaslik.AutoSize = true;
+        etkinlikBaslik.Text = "Yaklaşan etkinlikler";
+        etkinlikBaslik.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        etkinlikBaslik.ForeColor = Color.FromArgb(97, 81, 105);
+        etkinlikAdet.Name = "etkinlikAdet";
+        etkinlikAdet.AutoSize = true;
+        etkinlikAdet.Text = "—";
+        etkinlikAdet.Font = new Font("Segoe UI", 23F, FontStyle.Bold);
+        etkinlikAdet.ForeColor = Color.FromArgb(37, 28, 46);
+        etkinlikKart.Controls.Add(etkinlikBaslik);
+        etkinlikKart.Controls.Add(etkinlikAdet);
+        ozet.Controls.Add(etkinlikKart, 2, 0);
         icerik.Controls.Add(ozet, 0, 1);
-        var icerikBaslik = GiseTema.Etiket("Yaklaşan etkinlikler", 14, true);
+        icerikBaslik.Name = "icerikBaslik";
+        icerikBaslik.AutoSize = true;
+        icerikBaslik.Text = "Yaklaşan etkinlikler";
+        icerikBaslik.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+        icerikBaslik.ForeColor = Color.FromArgb(37, 28, 46);
         icerikBaslik.Anchor = AnchorStyles.Left;
         icerik.Controls.Add(icerikBaslik, 0, 2);
 
-        etkinlikTablosu = new DataGridView
-        {
-            Dock = DockStyle.Fill, ReadOnly = true, AllowUserToAddRows = false,
-            RowHeadersVisible = false, AllowUserToResizeRows = false, AutoGenerateColumns = true,
-            AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill, SelectionMode = DataGridViewSelectionMode.FullRowSelect,
-            MultiSelect = false
-        };
-        GiseTema.Tablo(etkinlikTablosu);
+        etkinlikTablosu.Name = "etkinlikTablosu";
+        etkinlikTablosu.Dock = DockStyle.Fill;
+        etkinlikTablosu.ReadOnly = true;
+        etkinlikTablosu.AllowUserToAddRows = false;
+        etkinlikTablosu.RowHeadersVisible = false;
+        etkinlikTablosu.AllowUserToResizeRows = false;
+        etkinlikTablosu.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        etkinlikTablosu.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+        etkinlikTablosu.MultiSelect = false;
+        etkinlikTablosu.BackgroundColor = Color.White;
+        etkinlikTablosu.BorderStyle = BorderStyle.None;
+        etkinlikTablosu.GridColor = Color.FromArgb(226, 217, 224);
+        etkinlikTablosu.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+        etkinlikTablosu.EnableHeadersVisualStyles = false;
+        etkinlikTablosu.ColumnHeadersHeight = 37;
+        etkinlikTablosu.RowTemplate.Height = 33;
+        DataGridViewCellStyle baslikStili = new DataGridViewCellStyle();
+        baslikStili.BackColor = Color.FromArgb(36, 27, 50);
+        baslikStili.ForeColor = Color.White;
+        DataGridViewCellStyle hucreStili = new DataGridViewCellStyle();
+        hucreStili.BackColor = Color.White;
+        hucreStili.ForeColor = Color.FromArgb(37, 28, 46);
+        hucreStili.SelectionBackColor = Color.FromArgb(245, 218, 226);
+        hucreStili.SelectionForeColor = Color.FromArgb(37, 28, 46);
+        DataGridViewCellStyle tekSatirStili = new DataGridViewCellStyle();
+        tekSatirStili.BackColor = Color.FromArgb(252, 249, 248);
+        etkinlikTablosu.ColumnHeadersDefaultCellStyle = baslikStili;
+        etkinlikTablosu.DefaultCellStyle = hucreStili;
+        etkinlikTablosu.AlternatingRowsDefaultCellStyle = tekSatirStili;
         icerik.Controls.Add(etkinlikTablosu, 0, 3);
-        gostergeNotu = GiseTema.Etiket("", 9, renk: GiseTema.Ikincil);
+        gostergeNotu.Name = "gostergeNotu";
+        gostergeNotu.AutoSize = true;
+        gostergeNotu.Text = "";
+        gostergeNotu.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+        gostergeNotu.ForeColor = Color.FromArgb(97, 81, 105);
         gostergeNotu.Anchor = AnchorStyles.Left;
         icerik.Controls.Add(gostergeNotu, 0, 4);
         iskelet.Controls.Add(icerik, 1, 0);
+
+        Name = "AnaForm";
+        AutoScaleDimensions = new SizeF(8F, 19F);
+        AutoScaleMode = AutoScaleMode.Font;
+        ClientSize = new Size(1090, 690);
+        MinimumSize = new Size(870, 584);
+        Font = new Font("Segoe UI", 10F);
+        StartPosition = FormStartPosition.CenterScreen;
+        BackColor = Color.FromArgb(246, 242, 237);
+        Text = "Etkinlik ve Bilet Yönetimi";
         Controls.Add(iskelet);
+
+        ((System.ComponentModel.ISupportInitialize)etkinlikTablosu).EndInit();
+        etkinlikKart.ResumeLayout(false);
+        etkinlikKart.PerformLayout();
+        gelirKart.ResumeLayout(false);
+        gelirKart.PerformLayout();
+        satisKart.ResumeLayout(false);
+        satisKart.PerformLayout();
+        ozet.ResumeLayout(false);
+        ozet.PerformLayout();
+        ust.ResumeLayout(false);
+        ust.PerformLayout();
+        icerik.ResumeLayout(false);
+        icerik.PerformLayout();
+        yanMenu.ResumeLayout(false);
+        yanMenu.PerformLayout();
+        iskelet.ResumeLayout(false);
+        iskelet.PerformLayout();
+        ResumeLayout(false);
     }
 
-    private static Button YanDugme(string ad, bool birincil = false)
-    {
-        var dugme = new Button
-        {
-            Text = ad, Size = new Size(178, 39), FlatStyle = FlatStyle.Flat,
-            BackColor = birincil ? GiseTema.Vurgu : GiseTema.Gece,
-            ForeColor = Color.White, TextAlign = ContentAlignment.MiddleLeft, Padding = new Padding(10, 0, 0, 0),
-            Cursor = Cursors.Hand, UseVisualStyleBackColor = false, Margin = new Padding(0, 0, 0, 4)
-        };
-        dugme.FlatAppearance.BorderSize = 0;
-        dugme.FlatAppearance.MouseOverBackColor = birincil ? Color.FromArgb(124, 42, 63) : GiseTema.GeceAcik;
-        return dugme;
-    }
-
-    private static Control Kart(string ad, out Label deger)
-    {
-        var kart = new FlowLayoutPanel
-        {
-            BackColor = GiseTema.Yuzey, Dock = DockStyle.Fill,
-            FlowDirection = FlowDirection.TopDown, WrapContents = false,
-            Padding = new Padding(13, 12, 13, 9), Margin = new Padding(0, 0, 10, 10)
-        };
-        kart.Controls.Add(GiseTema.Etiket(ad, 9, true, GiseTema.Ikincil));
-        deger = GiseTema.Etiket("—", 20, true);
-        deger.Margin = new Padding(3, 6, 0, 0);
-        kart.Controls.Add(deger);
-        return kart;
-    }
+    private TableLayoutPanel iskelet;
+    private FlowLayoutPanel yanMenu;
+    private Label uygulamaAdi;
+    private Button btnBiletSatis;
+    private Button btnGirisKontrol;
+    private Button btnCikti;
+    private Button btnEtkinlikler;
+    private Button btnMekanlar;
+    private Button btnKatilimci;
+    private Button btnRapor;
+    private Button btnYedek;
+    private Button btnCikis;
+    private TableLayoutPanel icerik;
+    private TableLayoutPanel ust;
+    private Label baslik;
+    private Label hesapEtiket;
+    private TableLayoutPanel ozet;
+    private FlowLayoutPanel satisKart;
+    private Label satisBaslik;
+    private Label satisAdet;
+    private FlowLayoutPanel gelirKart;
+    private Label gelirBaslik;
+    private Label satisGelir;
+    private FlowLayoutPanel etkinlikKart;
+    private Label etkinlikBaslik;
+    private Label etkinlikAdet;
+    private Label icerikBaslik;
+    private DataGridView etkinlikTablosu;
+    private Label gostergeNotu;
 }

@@ -11,30 +11,41 @@ public partial class AnaForm : Form
     private DataTable gosterilenEtkinlikler;
     internal bool OturumKapatildi { get; private set; }
 
-    public AnaForm() : this(new VeriTabani(), "")
+    public AnaForm()
     {
+        InitializeComponent();
     }
 
-    public AnaForm(VeriTabani veri, string kullanici)
+    public AnaForm(VeriTabani veri, string kullanici) : this()
     {
         veriTabani = veri;
-        InitializeComponent();
         hesapEtiket.Text = kullanici;
-        btnGirisKontrol.Click += (_, _) => FormAc(new GirisKontrolForm(veriTabani));
-        btnRapor.Click += (_, _) => FormAc(new RaporForm(veriTabani));
-        btnKatilimci.Click += (_, _) => FormAc(new KatilimciForm(veriTabani));
-        btnCikti.Click += (_, _) => FormAc(new BiletCiktiForm(veriTabani));
-        btnEtkinlikler.Click += (_, _) => FormAc(new EtkinlikForm(veriTabani));
-        btnBiletSatis.Click += (_, _) => FormAc(new BiletSatisForm(veriTabani));
-        btnMekanlar.Click += (_, _) => FormAc(new MekanForm(veriTabani));
-        btnYedek.Click += (_, _) => YedekAl();
-        btnCikis.Click += (_, _) =>
-        {
-            OturumKapatildi = true;
-            Close();
-        };
         Shown += (_, _) => PaneliYenile();
         FormClosed += (_, _) => gosterilenEtkinlikler?.Dispose();
+    }
+
+    private void GirisKontrolunuAc(object sender, EventArgs e) =>
+        FormAc(new GirisKontrolForm(veriTabani), temayiUygula: false);
+
+    private void RaporlariAc(object sender, EventArgs e) => FormAc(new RaporForm(veriTabani));
+
+    private void KatilimcilariAc(object sender, EventArgs e) => FormAc(new KatilimciForm(veriTabani));
+
+    private void BiletCiktisiniAc(object sender, EventArgs e) => FormAc(new BiletCiktiForm(veriTabani));
+
+    private void EtkinlikleriAc(object sender, EventArgs e) => FormAc(new EtkinlikForm(veriTabani));
+
+    private void BiletSatisiniAc(object sender, EventArgs e) =>
+        FormAc(new BiletSatisForm(veriTabani), temayiUygula: false);
+
+    private void MekanlariAc(object sender, EventArgs e) => FormAc(new MekanForm(veriTabani));
+
+    private void YedekAlTiklandi(object sender, EventArgs e) => YedekAl();
+
+    private void OturumuKapat(object sender, EventArgs e)
+    {
+        OturumKapatildi = true;
+        Close();
     }
 
     private void PaneliYenile()
@@ -92,11 +103,12 @@ public partial class AnaForm : Form
         }
     }
 
-    private void FormAc(Form form)
+    private void FormAc(Form form, bool temayiUygula = true)
     {
         using (form)
         {
-            GiseTema.FormuBicimlendir(form);
+            if (temayiUygula)
+                GiseTema.FormuBicimlendir(form);
             form.ShowDialog(this);
         }
         PaneliYenile();

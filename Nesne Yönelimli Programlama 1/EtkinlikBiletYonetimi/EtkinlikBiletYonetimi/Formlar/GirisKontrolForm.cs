@@ -7,16 +7,9 @@ using EtkinlikBiletYonetimi.Veri;
 
 namespace EtkinlikBiletYonetimi.Formlar;
 
-public sealed class GirisKontrolForm : Form
+public sealed partial class GirisKontrolForm : Form
 {
     private readonly GirisHizmeti servis;
-    private readonly ComboBox etkinlik = new() { Width = 330, DropDownStyle = ComboBoxStyle.DropDownList };
-    private readonly TextBox bilet = new() { Width = 220, MaxLength = 20 };
-    private readonly Label durum = new() { Width = 560, Height = 45 };
-    private readonly Label eslesme = new() { Width = 560, Height = 38 };
-    private readonly Button android = new() { Text = "Android bağlantısını başlat", AutoSize = true };
-    private readonly Button bluetooth = new() { Text = "COM dinle", AutoSize = true, Enabled = false };
-    private readonly ComboBox portlar = new() { Width = 80, DropDownStyle = ComboBoxStyle.DropDownList };
     private readonly System.Windows.Forms.Timer zamanlayici = new() { Interval = 250 };
     private readonly StringBuilder gelen = new();
     private AndroidGirisKoprusu kopru;
@@ -24,23 +17,14 @@ public sealed class GirisKontrolForm : Form
     private bool kapanisBekliyor;
     private bool baglantiDegisiyor;
 
-    public GirisKontrolForm(VeriTabani veri)
+    public GirisKontrolForm()
+    {
+        InitializeComponent();
+    }
+
+    public GirisKontrolForm(VeriTabani veri) : this()
     {
         servis = new GirisHizmeti(veri);
-        Text = "Giriş Kontrolü";
-        ClientSize = new Size(600, 300);
-        StartPosition = FormStartPosition.CenterParent;
-        var panel = new FlowLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(14), AutoScroll = true };
-        var islet = new Button { Text = "Girişi onayla", AutoSize = true };
-        var qr = new Button { Text = "QR / barkod görseli aç", AutoSize = true };
-        panel.Controls.AddRange([
-            new Label { Text = "Etkinlik", AutoSize = true }, etkinlik,
-            new Label { Text = "Bilet no", AutoSize = true }, bilet, islet, qr, durum,
-            android, portlar, bluetooth, eslesme]);
-        foreach (Control c in new Control[] { etkinlik, qr, durum, bluetooth, eslesme })
-            panel.SetFlowBreak(c, true);
-        Controls.Add(panel);
-
         etkinlik.DisplayMember = nameof(Etkinlik.Ad);
         Shown += (_, _) =>
         {
@@ -48,11 +32,6 @@ public sealed class GirisKontrolForm : Form
             catch (DbException hata) { durum.Text = hata.Message; }
         };
 
-        AcceptButton = islet;
-        islet.Click += (_, _) => YerelOnay();
-        qr.Click += (_, _) => GorselOku();
-        android.Click += async (_, _) => await AndroidDegistirAsync();
-        bluetooth.Click += (_, _) => ComBaslat();
         zamanlayici.Tick += (_, _) => SeriOku();
         portlar.Items.AddRange(SerialPort.GetPortNames());
         if (portlar.Items.Count > 0)
@@ -60,6 +39,14 @@ public sealed class GirisKontrolForm : Form
 
         FormClosing += FormKapanirken;
     }
+
+    private void GirisiOnaylaTiklandi(object sender, EventArgs e) => YerelOnay();
+
+    private void GorselSecTiklandi(object sender, EventArgs e) => GorselOku();
+
+    private async void AndroidBaglantisiTiklandi(object sender, EventArgs e) => await AndroidDegistirAsync();
+
+    private void BluetoothDinleTiklandi(object sender, EventArgs e) => ComBaslat();
 
     private void YerelOnay()
     {

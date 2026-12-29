@@ -21,4 +21,31 @@
     <EmbeddedResource Include="../Veritabani/OrnekVeri.sqlite.sql" LogicalName="OrnekVeri.sqlite.sql" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Update="Formlar/AnaForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formlar/AnaForm.Designer.cs">
+      <DependentUpon>AnaForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Formlar/HesapGirisForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formlar/HesapGirisForm.Designer.cs">
+      <DependentUpon>HesapGirisForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Formlar/BiletSatisForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formlar/BiletSatisForm.Designer.cs">
+      <DependentUpon>BiletSatisForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Formlar/GirisKontrolForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formlar/GirisKontrolForm.Designer.cs">
+      <DependentUpon>GirisKontrolForm.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
 </Project>

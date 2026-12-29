@@ -9,6 +9,12 @@ C# Windows Forms ile konser, tiyatro, seminer ve sinema etkinlikleri için gişe
 - **SQL Server LocalDB.** Mevcut veritabanı için yalnızca [güncelleme betiğini](Veritabani/Hafta4_6_Guncelleme.sql) çalıştır. İlk kurulumda [tablo ve örnek veri betiğini](Veritabani/EtkinlikBiletDB.sql) kullan. Uygulamayı `--sqlserver` argümanıyla başlat. İlk kurulum betiği tekrar çalıştırılırsa aynı veritabanındaki tablolar sıfırlanır.
 - **Android.** APK'yı API 31 veya üstü bir Android Studio sanal cihazına sürükle. [QR, Bluetooth ve biyometri adımları](Android/README.md)
 
+## Visual Studio Form Tasarımcısı
+
+Çözüm Gezgini’nde **EtkinlikBiletYonetimi → Formlar** klasörünü aç. `AnaForm.cs`, `HesapGirisForm.cs`, `BiletSatisForm.cs` veya `GirisKontrolForm.cs` üzerinde **Shift+F7** ile tasarımı, **F7** ile C# kodunu aç. Bir düğmeyi seçip **F4** ile yazısını veya rengini düzenleyebilirsin. Düğmeye çift tıklamak bağlı tıklama metodunu açar.
+
+Formların yerleşimi ilgili `.Designer.cs` dosyalarında tutulur. Formlar tasarımda veritabanı veya telefon bağlantısı açmaz. Veri erişimi ve bağlantılar F5 ile uygulama başlatıldığında çalışır.
+
 ## Gişe hesabı ve Android kodu
 
 1. Windows uygulamasını aç ve ilk kullanımda kullanıcı adı ile şifre oluştur.

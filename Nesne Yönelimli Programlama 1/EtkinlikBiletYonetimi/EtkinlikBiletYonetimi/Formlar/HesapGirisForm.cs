@@ -3,113 +3,39 @@ using EtkinlikBiletYonetimi.Hizmetler;
 
 namespace EtkinlikBiletYonetimi.Formlar;
 
-internal sealed class HesapGirisForm : Form
+internal sealed partial class HesapGirisForm : Form
 {
     private readonly HesapHizmeti hesap;
-    private readonly TextBox ad = new() { MaxLength = 32 };
-    private readonly TextBox sifre = new() { UseSystemPasswordChar = true, MaxLength = 128 };
-    private readonly TextBox tekrar = new() { UseSystemPasswordChar = true, MaxLength = 128 };
-    private readonly TextBox kod = new() { MaxLength = 6 };
-    private readonly Label baslik = GiseTema.Etiket("", 22, true);
-    private readonly Label aciklama = GiseTema.Etiket("", 10, renk: GiseTema.Ikincil);
-    private readonly Label durum = GiseTema.Etiket("", 10, renk: GiseTema.Vurgu);
-    private readonly Button ileri = new() { Height = 42, Dock = DockStyle.Top };
-    private readonly Button degistir = new() { Text = "Telefonu değiştir", AutoSize = true };
-    private readonly Button geri = new() { Text = "Şifre ekranına dön", AutoSize = true };
-    private readonly TableLayoutPanel girisAlanlari = new() { ColumnCount = 1, Dock = DockStyle.Top, AutoSize = true };
     private bool kodBekleniyor;
 
-    public HesapGirisForm(HesapHizmeti hesap)
+    public HesapGirisForm()
+    {
+        InitializeComponent();
+    }
+
+    public HesapGirisForm(HesapHizmeti hesap) : this()
     {
         this.hesap = hesap;
-        Text = "Etkinlik Bilet Yönetimi · Gişe girişi";
-        StartPosition = FormStartPosition.CenterScreen;
-        MinimumSize = new Size(740, 550);
-        ClientSize = new Size(850, 555);
-        Font = new Font("Segoe UI", 11);
-        AutoScaleMode = AutoScaleMode.Font;
-        BackColor = GiseTema.Zemin;
-
-        var sayfa = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1 };
-        sayfa.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 38));
-        sayfa.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 62));
-        var marka = new FlowLayoutPanel
-        {
-            FlowDirection = FlowDirection.TopDown, WrapContents = false, Dock = DockStyle.Fill,
-            BackColor = GiseTema.Gece, Padding = new Padding(26, 54, 24, 20), Margin = Padding.Empty
-        };
-        var markaBaslik = GiseTema.Etiket("Etkinlik ve\nBilet Yönetimi", 26, true, Color.White);
-        marka.Controls.Add(markaBaslik);
-        var markaIcerik = GiseTema.Etiket("Satış, giriş kontrolü ve raporlar", 11, renk: Color.FromArgb(230, 216, 231));
-        markaIcerik.MaximumSize = new Size(218, 0);
-        markaIcerik.Margin = new Padding(4, 16, 0, 0);
-        marka.Controls.Add(markaIcerik);
-        sayfa.Controls.Add(marka, 0, 0);
-
-        var ana = new TableLayoutPanel
-        {
-            ColumnCount = 1, RowCount = 6, Dock = DockStyle.Fill,
-            Padding = new Padding(44, 40, 44, 18), Margin = Padding.Empty, AutoScroll = true
-        };
-        ana.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        for (int i = 0; i < 6; i++)
-            ana.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        aciklama.MaximumSize = durum.MaximumSize = new Size(405, 0);
-        aciklama.Margin = new Padding(3, 8, 3, 10);
-        durum.Margin = new Padding(3, 12, 3, 0);
-        girisAlanlari.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        ana.Controls.Add(baslik, 0, 0);
-        ana.Controls.Add(aciklama, 0, 1);
-        ana.Controls.Add(girisAlanlari, 0, 2);
-        ana.Controls.Add(ileri, 0, 3);
-        var yardim = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Top };
-        yardim.Controls.AddRange([degistir, geri]);
-        ana.Controls.Add(yardim, 0, 4);
-        ana.Controls.Add(durum, 0, 5);
-        sayfa.Controls.Add(ana, 1, 0);
-        Controls.Add(sayfa);
-
-        GiseTema.Dugme(ileri, true);
-        GiseTema.Dugme(degistir);
-        GiseTema.Dugme(geri);
-        ileri.Click += async (_, _) => await IlerleAsync();
-        degistir.Click += async (_, _) => await TelefonDegistirAsync();
-        geri.Click += (_, _) => ParolaEkrani();
-        AcceptButton = ileri;
         ad.Text = hesap.KullaniciAdi;
-        ParolaEkrani();
         FormClosing += (_, e) => { if (!ileri.Enabled) e.Cancel = true; };
         FormClosed += (_, _) => hesap.KoduIptalEt();
-        Disposed += (_, _) =>
-        {
-            foreach (var alan in new[] { ad, sifre, tekrar, kod })
-                if (!alan.IsDisposed)
-                    alan.Dispose();
-        };
+        ParolaEkrani();
     }
 
-    private void AlanlariTemizle()
-    {
-        foreach (var kontrol in girisAlanlari.Controls.Cast<Control>().ToArray())
-        {
-            girisAlanlari.Controls.Remove(kontrol);
-            if (kontrol is Label)
-                kontrol.Dispose();
-        }
-        girisAlanlari.RowStyles.Clear();
-        girisAlanlari.RowCount = 0;
-    }
+    private async void IleriTiklandi(object sender, EventArgs e) => await IlerleAsync();
 
-    private void AlanEkle(string metin, TextBox alan)
+    private async void TelefonuDegistirTiklandi(object sender, EventArgs e) => await TelefonDegistirAsync();
+
+    private void GeriTiklandi(object sender, EventArgs e) => ParolaEkrani();
+
+    private void AlanlariGoster(bool telefonKodu, bool yeniHesap)
     {
-        var etiket = GiseTema.Etiket(metin, 10, true);
-        etiket.Margin = new Padding(3, 8, 3, 1);
-        alan.Dock = DockStyle.Top;
-        alan.Margin = new Padding(3, 3, 3, 8);
-        girisAlanlari.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        girisAlanlari.Controls.Add(etiket, 0, girisAlanlari.RowCount++);
-        girisAlanlari.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        girisAlanlari.Controls.Add(alan, 0, girisAlanlari.RowCount++);
+        girisAlanlari.SuspendLayout();
+        adEtiketi.Visible = ad.Visible = !telefonKodu;
+        sifreEtiketi.Visible = sifre.Visible = !telefonKodu;
+        tekrarEtiketi.Visible = tekrar.Visible = yeniHesap;
+        kodEtiketi.Visible = kod.Visible = telefonKodu;
+        girisAlanlari.ResumeLayout(true);
     }
 
     private void ParolaEkrani()
@@ -119,16 +45,12 @@ internal sealed class HesapGirisForm : Form
         kod.Clear();
         sifre.Clear();
         tekrar.Clear();
-        AlanlariTemizle();
         bool ilk = !hesap.HesapVar;
+        AlanlariGoster(telefonKodu: false, yeniHesap: ilk);
         baslik.Text = ilk ? "Gişe hesabını oluştur" : "Gişeye giriş";
         aciklama.Text = ilk ? "Bir kullanıcı adı seç ve en az 8 karakterli şifre belirle."
             : "Kullanıcı adın ve şifrenle başla. Giriş kodu eşleşmiş Android cihazında açılır.";
         ileri.Text = ilk ? "Hesabı oluştur" : "Telefona kod gönder";
-        AlanEkle("Kullanıcı adı", ad);
-        AlanEkle("Şifre", sifre);
-        if (ilk)
-            AlanEkle("Şifreyi tekrar yaz", tekrar);
         degistir.Visible = hesap.TelefonVar;
         geri.Visible = false;
         durum.Text = "";
@@ -197,8 +119,7 @@ internal sealed class HesapGirisForm : Form
             kodBekleniyor = true;
             sifre.Clear();
             tekrar.Clear();
-            AlanlariTemizle();
-            AlanEkle("Telefondaki altı haneli kod", kod);
+            AlanlariGoster(telefonKodu: true, yeniHesap: false);
             baslik.Text = "Giriş kodunu yaz";
             aciklama.Text = "Emülatörde Etkinlik Gişe uygulamasının Hesap kodu ekranını açık tut. Kod iki dakika geçerli.";
             ileri.Text = "Doğrula ve aç";
