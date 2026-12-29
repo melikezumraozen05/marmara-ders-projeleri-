@@ -1,5 +1,5 @@
-# Veri klasörü
+# Veri erişimi
 
-`VeriTabani.cs`, etkinlik ve mekân formlarının SQL Server LocalDB ile iletişimini sağlar. Her işlemde bağlantı açılır ve işlem sonunda kapatılır.
+`VeriTabani`, varsayılan olarak yerel kullanıcı klasöründe örnek SQLite veritabanını kurar. `--sqlserver` seçilirse SQL Server LocalDB kullanır. SQL'e form değerleri parametre olarak aktarılır. Bağlantı, komut ve işlem nesneleri kullanımdan sonra kapatılır.
 
-Form değerleri ekleme, güncelleme ve silme sorgularına `@Ad` ve `@EtkinlikId` gibi parametreler üzerinden aktarılır. Kurulum için [proje README'sini](../../README.md) izle.
+Gişe aynı bilet için eşzamanlı iki onay aldığında durum yalnızca bir kez güncellenir. Aynı etkinliğin son koltuğu üzerindeki satışlar aynı işlem içinde kapasite denetimiyle birlikte sıraya alınır.

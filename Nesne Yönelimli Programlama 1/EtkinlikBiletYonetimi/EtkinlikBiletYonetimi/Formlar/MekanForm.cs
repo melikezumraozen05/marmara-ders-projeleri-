@@ -1,6 +1,6 @@
 using EtkinlikBiletYonetimi.Modeller;
 using EtkinlikBiletYonetimi.Veri;
-using Microsoft.Data.SqlClient;
+using System.Data.Common;
 
 namespace EtkinlikBiletYonetimi.Formlar;
 
@@ -114,9 +114,9 @@ public sealed class MekanForm : Form
         {
             islem();
         }
-        catch (SqlException hata)
+        catch (DbException hata)
         {
-            bilgi.Text = $"Veritabanı işlemi başarısız ({hata.Number}). LocalDB kurulumunu ve bağlantıyı kontrol edin.";
+            bilgi.Text = $"Veritabanı işlemi başarısız ({hata.ErrorCode}). Veritabanı ayarlarını kontrol edin.";
         }
     }
 }

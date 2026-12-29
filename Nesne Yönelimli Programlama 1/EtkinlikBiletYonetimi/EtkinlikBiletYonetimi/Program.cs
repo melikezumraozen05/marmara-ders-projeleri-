@@ -1,15 +1,15 @@
-﻿namespace EtkinlikBiletYonetimi
+using EtkinlikBiletYonetimi.Formlar;
+using EtkinlikBiletYonetimi.Veri;
+
+namespace EtkinlikBiletYonetimi;
+
+internal static class Program
 {
-    internal static class Program
+    [STAThread]
+    private static void Main(string[] args)
     {
-        /// <summary>
-        /// Uygulamanın giriş noktası. Ana formu açar.
-        /// </summary>
-        [STAThread]
-        static void Main()
-        {
-            ApplicationConfiguration.Initialize();
-            Application.Run(new Formlar.AnaForm());
-        }
+        ApplicationConfiguration.Initialize();
+        var veri = new VeriTabani(sqlServer: args.Contains("--sqlserver", StringComparer.OrdinalIgnoreCase));
+        Application.Run(new AnaForm(veri));
     }
 }

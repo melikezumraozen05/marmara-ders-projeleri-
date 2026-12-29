@@ -1,7 +1,7 @@
 using System.Data;
 using EtkinlikBiletYonetimi.Modeller;
 using EtkinlikBiletYonetimi.Veri;
-using Microsoft.Data.SqlClient;
+using System.Data.Common;
 
 namespace EtkinlikBiletYonetimi.Formlar;
 
@@ -95,11 +95,11 @@ public sealed class EtkinlikForm : Form
         ekran.SetColumnSpan(bilgi, 2);
         Controls.Add(ekran);
 
-        tur.Items.AddRange(["Konser", "Tiyatro", "Seminer"]);
+        tur.Items.AddRange(["Konser", "Tiyatro", "Seminer", "Sinema"]);
         tur.SelectedIndexChanged += (_, _) => kisiEtiketi.Text = tur.SelectedIndex switch
         {
             0 => "Sanatçı",
-            1 => "Yönetmen",
+            1 or 3 => "Yönetmen",
             _ => "Konuşmacı"
         };
         tur.SelectedIndex = 0;
@@ -168,7 +168,7 @@ public sealed class EtkinlikForm : Form
         kisi.Text = tur.SelectedIndex switch
         {
             0 => satir["Sanatci"].ToString(),
-            1 => satir["Yonetmen"].ToString(),
+            1 or 3 => satir["Yonetmen"].ToString(),
             _ => satir["Konusmaci"].ToString()
         };
         guncelle.Enabled = sil.Enabled = true;
@@ -219,6 +219,7 @@ public sealed class EtkinlikForm : Form
         {
             0 => new Konser { Sanatci = kisi.Text },
             1 => new Tiyatro { Yonetmen = kisi.Text },
+            3 => new Sinema { Yonetmen = kisi.Text },
             _ => new Seminer { Konusmaci = kisi.Text }
         };
         etkinlik.EtkinlikId = seciliEtkinlikId.GetValueOrDefault();
@@ -263,13 +264,13 @@ public sealed class EtkinlikForm : Form
         {
             islem();
         }
-        catch (SqlException hata) when (hata.Number == 547)
+        catch (DbException hata) when (VeriTabani.IliskiEngeli(hata))
         {
             bilgi.Text = "İşlem tamamlanamadı. Bileti bulunan etkinlikler silinemez.";
         }
-        catch (SqlException hata)
+        catch (DbException hata)
         {
-            bilgi.Text = $"Veritabanı işlemi başarısız ({hata.Number}). LocalDB kurulumunu ve bağlantıyı kontrol edin.";
+            bilgi.Text = $"Veritabanı işlemi başarısız ({hata.ErrorCode}). Veritabanı ayarlarını kontrol edin.";
         }
     }
 }

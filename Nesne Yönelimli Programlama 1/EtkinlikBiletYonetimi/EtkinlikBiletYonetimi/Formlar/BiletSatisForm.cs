@@ -2,7 +2,7 @@ using System.Data;
 using System.Globalization;
 using EtkinlikBiletYonetimi.Modeller;
 using EtkinlikBiletYonetimi.Veri;
-using Microsoft.Data.SqlClient;
+using System.Data.Common;
 
 namespace EtkinlikBiletYonetimi.Formlar;
 
@@ -18,6 +18,9 @@ public sealed class BiletSatisForm : Form
     private readonly Label fiyat = new() { AutoSize = true };
     private readonly Label sonuc = new() { AutoSize = true, Dock = DockStyle.Fill };
     private readonly Button sat = new() { Text = "Bilet sat", AutoSize = true, Enabled = false };
+
+    private readonly Button cikti = new() { Text = "Son biletin çıktısı", AutoSize = true, Enabled = false };
+    private string sonBiletNo;
 
     public BiletSatisForm(VeriTabani veriTabani)
     {
@@ -41,7 +44,14 @@ public sealed class BiletSatisForm : Form
         Satir(duzen, new Label { Text = "Bilet türü", AutoSize = true }, kategori);
         Satir(duzen, koltukEtiketi, koltuk);
         Satir(duzen, new Label { Text = "Tutar", AutoSize = true }, fiyat);
-        duzen.Controls.Add(sat, 1, duzen.RowCount++);
+        var islemler = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill };
+        islemler.Controls.AddRange([sat, cikti]);
+        duzen.Controls.Add(islemler, 1, duzen.RowCount++);
+        cikti.Click += (_, _) =>
+        {
+            using var form = new BiletCiktiForm(veriTabani, sonBiletNo);
+            form.ShowDialog(this);
+        };
         duzen.Controls.Add(sonuc, 0, duzen.RowCount++);
         duzen.SetColumnSpan(sonuc, 2);
         Controls.Add(duzen);
@@ -78,15 +88,16 @@ public sealed class BiletSatisForm : Form
         {
             List<Etkinlik> etkinlikler = veriTabani.SatisEtkinlikleriniListele();
             katilimci.DataSource = veriTabani.KatilimcilariListele();
+            etkinlikler = etkinlikler.Where(e => e.Tarih > DateTime.Now).ToList();
             etkinlik.DataSource = etkinlikler;
             sat.Enabled = etkinlikler.Count > 0 && katilimci.Items.Count > 0;
 
             if (!sat.Enabled)
                 sonuc.Text = "Satış için veritabanında etkinlik ve katılımcı kaydı bulunmalıdır.";
         }
-        catch (SqlException hata)
+        catch (DbException hata)
         {
-            sonuc.Text = $"Veritabanı okunamadı ({hata.Number}). LocalDB bağlantısını kontrol edin.";
+            sonuc.Text = $"Veritabanı okunamadı ({hata.ErrorCode}). veritabanı ayarlarını kontrol edin.";
         }
     }
 
@@ -121,6 +132,8 @@ public sealed class BiletSatisForm : Form
         try
         {
             Bilet bilet = veriTabani.BiletSat(secili.EtkinlikId, (int)kisi["KatilimciId"], SeciliKategori, koltuk.Text);
+            sonBiletNo = bilet.BiletNo;
+            cikti.Enabled = true;
             sonuc.Text = $"Bilet satıldı. {bilet.BiletNo} · {bilet.Fiyat.ToString("C2", Turkce)}";
             koltuk.Clear();
         }
@@ -136,14 +149,13 @@ public sealed class BiletSatisForm : Form
         {
             sonuc.Text = hata.Message;
         }
-        catch (SqlException hata) when ((hata.Number is 2601 or 2627) &&
-                                        hata.Message.Contains("UX_Biletler_EtkinlikKoltuk", StringComparison.Ordinal))
+        catch (DbException hata) when (VeriTabani.KoltukSatilmis(hata))
         {
             sonuc.Text = "Bu koltuk daha önce satılmış. Başka bir koltuk girin.";
         }
-        catch (SqlException hata)
+        catch (DbException hata)
         {
-            sonuc.Text = $"Bilet kaydedilemedi ({hata.Number}). Kayıtları ve veritabanı bağlantısını kontrol edin.";
+            sonuc.Text = $"Bilet kaydedilemedi ({hata.ErrorCode}). Kayıtları ve veritabanı bağlantısını kontrol edin.";
         }
     }
 }

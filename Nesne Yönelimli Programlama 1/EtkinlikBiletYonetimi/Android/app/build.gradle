@@ -1,0 +1,20 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'tr.etkinlik.giris'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'tr.etkinlik.giris'
+        minSdk 31
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+}
+
+dependencies {
+    implementation 'com.google.zxing:core:3.5.3'
+}

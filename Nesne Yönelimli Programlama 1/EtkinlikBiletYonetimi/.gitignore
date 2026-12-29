@@ -25,3 +25,11 @@ packages/
 # İşletim sistemi
 Thumbs.db
 .DS_Store
+
+# Android
+.gradle/
+**/build/
+local.properties
+*.apk
+*.idsig
+*.jks

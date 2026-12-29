@@ -1,0 +1,114 @@
+using System.Data;
+using System.Globalization;
+using ClosedXML.Excel;
+using QuestPDF.Fluent;
+using QuestPDF.Helpers;
+using QuestPDF.Infrastructure;
+
+namespace EtkinlikBiletYonetimi.Hizmetler;
+
+public static class DisariAktar
+{
+    private static readonly CultureInfo Turkce = CultureInfo.GetCultureInfo("tr-TR");
+
+    public static void BiletPdf(DataRow bilet, string dosya)
+    {
+        QuestPDF.Settings.License = LicenseType.Community;
+        string no = bilet.Field<string>("BiletNo")!;
+        byte[] qr = BiletKodu.QrOlustur(no);
+        Document.Create(doc => doc.Page(sayfa =>
+        {
+            sayfa.Size(PageSizes.A6);
+            sayfa.Margin(18);
+            sayfa.DefaultTextStyle(x => x.FontSize(10));
+            sayfa.Content().Column(col =>
+            {
+                col.Spacing(6);
+                col.Item().Text(bilet.Field<string>("Etkinlik")).Bold().FontSize(17);
+                col.Item().Text($"{bilet.Field<DateTime>("Tarih"):dd.MM.yyyy HH:mm}  |  {bilet["Mekan"]}");
+                col.Item().Text($"{bilet["Kategori"]}  |  Koltuk {BosIseTire(bilet["KoltukNo"])}");
+                col.Item().Text(bilet.Field<decimal>("Fiyat").ToString("C2", Turkce));
+                col.Item().PaddingTop(8).AlignCenter().Width(115).Height(115).Image(qr).FitArea();
+                col.Item().AlignCenter().Text(no).Bold();
+                col.Item().AlignCenter().Text("QR kodunu etkinlik girişinde okutun.").FontSize(9);
+            });
+        })).GeneratePdf(dosya);
+    }
+
+    public static void RaporPdf(string baslik, string donem, DataTable tablo, string dosya)
+    {
+        QuestPDF.Settings.License = LicenseType.Community;
+        Document.Create(doc => doc.Page(sayfa =>
+        {
+            sayfa.Size(PageSizes.A4.Landscape());
+            sayfa.Margin(24);
+            sayfa.DefaultTextStyle(x => x.FontSize(9));
+            sayfa.Header().PaddingBottom(10).Column(col =>
+            {
+                col.Item().Text(baslik).Bold().FontSize(18);
+                col.Item().Text(donem);
+            });
+            sayfa.Content().Table(t =>
+            {
+                t.ColumnsDefinition(sutun =>
+                {
+                    foreach (DataColumn c in tablo.Columns)
+                        sutun.RelativeColumn(c.ColumnName is "Etkinlik" or "Katılımcı" or "Bilet no" ? 1.65f : 1);
+                });
+                t.Header(basliklar =>
+                {
+                    foreach (DataColumn c in tablo.Columns)
+                        basliklar.Cell().Background(Colors.Grey.Lighten3).Padding(5).Text(c.ColumnName).Bold();
+                });
+                foreach (DataRow satir in tablo.Rows)
+                    foreach (object deger in satir.ItemArray)
+                        t.Cell().BorderBottom(0.5f).BorderColor(Colors.Grey.Lighten2).Padding(5).Text(Gorunum(deger));
+
+                if (tablo.Rows.Count == 0)
+                    t.Cell().ColumnSpan((uint)tablo.Columns.Count).Padding(5).Text("Kayıt bulunamadı.");
+            });
+            sayfa.Footer().AlignRight().Text(x => x.CurrentPageNumber());
+        })).GeneratePdf(dosya);
+    }
+
+    public static void RaporExcel(string ad, DataTable tablo, string dosya)
+    {
+        using var kitap = new XLWorkbook();
+        var sayfa = kitap.Worksheets.Add(ad);
+        for (int c = 0; c < tablo.Columns.Count; c++)
+            sayfa.Cell(1, c + 1).Value = tablo.Columns[c].ColumnName;
+
+        for (int r = 0; r < tablo.Rows.Count; r++)
+        {
+            var satir = tablo.Rows[r];
+            for (int c = 0; c < tablo.Columns.Count; c++)
+            {
+                var hucre = sayfa.Cell(r + 2, c + 1);
+                switch (satir[c])
+                {
+                    case decimal tutar: hucre.Value = tutar; hucre.Style.NumberFormat.Format = "#,##0.00"; break;
+                    case int adet: hucre.Value = adet; break;
+                    case DateTime tarih: hucre.Value = tarih; hucre.Style.DateFormat.Format = "dd.mm.yyyy hh:mm"; break;
+                    case bool giris: hucre.Value = giris ? "Evet" : "Hayır"; break;
+                    case string metin: hucre.Value = metin; break;
+                }
+            }
+        }
+
+        sayfa.Row(1).Style.Font.Bold = true;
+        sayfa.SheetView.FreezeRows(1);
+        sayfa.RangeUsed()?.SetAutoFilter();
+        sayfa.Columns().AdjustToContents(8, 48);
+        kitap.SaveAs(dosya);
+    }
+
+    private static string Gorunum(object deger) => deger switch
+    {
+        DateTime tarih => tarih.ToString("dd.MM.yyyy HH:mm", Turkce),
+        decimal sayi => sayi.ToString("N2", Turkce),
+        bool durum => durum ? "Evet" : "Hayır",
+        _ => BosIseTire(deger)
+    };
+
+    private static string BosIseTire(object deger) => deger is null or DBNull ? "–" : Convert.ToString(deger, Turkce)!;
+}

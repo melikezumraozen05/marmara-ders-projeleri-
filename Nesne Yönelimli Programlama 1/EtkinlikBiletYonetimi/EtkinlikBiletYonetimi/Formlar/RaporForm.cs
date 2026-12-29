@@ -1,0 +1,205 @@
+using System.Data;
+using System.Data.Common;
+using System.Globalization;
+using EtkinlikBiletYonetimi.Hizmetler;
+using EtkinlikBiletYonetimi.Modeller;
+using EtkinlikBiletYonetimi.Veri;
+
+namespace EtkinlikBiletYonetimi.Formlar;
+
+public sealed class RaporForm : Form
+{
+    private static readonly CultureInfo Turkce = CultureInfo.GetCultureInfo("tr-TR");
+    private readonly VeriTabani veri;
+    private readonly ComboBox rapor = new() { Width = 180, DropDownStyle = ComboBoxStyle.DropDownList };
+    private readonly ComboBox tur = new() { Width = 90, DropDownStyle = ComboBoxStyle.DropDownList };
+    private readonly ComboBox mekan = new() { Width = 140, DropDownStyle = ComboBoxStyle.DropDownList };
+    private readonly ComboBox kisi = new() { Width = 250, DropDownStyle = ComboBoxStyle.DropDownList };
+    private readonly TextBox filtre = new() { Width = 140, PlaceholderText = "Etkinlik adı ara" };
+    private readonly DateTimePicker baslangic = new() { Format = DateTimePickerFormat.Short, Width = 105 };
+    private readonly DateTimePicker bitis = new() { Format = DateTimePickerFormat.Short, Width = 105 };
+    private readonly Label ozet = new() { Dock = DockStyle.Fill, Padding = new Padding(10, 4, 4, 4) };
+    private readonly Button pdf = new() { Text = "PDF", AutoSize = true, Enabled = false };
+    private readonly Button excel = new() { Text = "Excel", AutoSize = true, Enabled = false };
+    private readonly DataGridView liste = new()
+    {
+        Dock = DockStyle.Fill, ReadOnly = true, AllowUserToAddRows = false,
+        AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.DisplayedCells, RowHeadersVisible = false
+    };
+    private DataTable tablo;
+    private string sonBaslik;
+    private string sonDonem;
+
+    public RaporForm(VeriTabani veri)
+    {
+        this.veri = veri;
+        Text = "Satış ve doluluk raporları";
+        ClientSize = new Size(1040, 570);
+        StartPosition = FormStartPosition.CenterParent;
+        baslangic.Value = DateTime.Today;
+        bitis.Value = DateTime.Today;
+        rapor.Items.AddRange(["Satışlar", "Sinema satışları", "Etkinlik ve doluluk", "Katılımcı bilet geçmişi"]);
+        tur.Items.AddRange(["Tüm türler", "Konser", "Tiyatro", "Seminer", "Sinema"]);
+        tur.SelectedIndex = 0;
+        kisi.DisplayMember = "Katilimci";
+        kisi.ValueMember = "KatilimciId";
+
+        var duzen = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 3 };
+        duzen.RowStyles.Add(new RowStyle(SizeType.Absolute, 96));
+        duzen.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        duzen.RowStyles.Add(new RowStyle(SizeType.Absolute, 54));
+        var kontroller = new FlowLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(7) };
+        var getir = new Button { Text = "Raporu getir", AutoSize = true };
+        var bugun = new Button { Text = "Bugün", AutoSize = true };
+        kontroller.Controls.AddRange([rapor, baslangic, bitis, tur, mekan, filtre, kisi, getir, bugun, pdf, excel]);
+        duzen.Controls.Add(kontroller, 0, 0);
+        duzen.Controls.Add(liste, 0, 1);
+        duzen.Controls.Add(ozet, 0, 2);
+        Controls.Add(duzen);
+
+        rapor.SelectedIndexChanged += (_, _) => RaporTuruDegisti();
+        rapor.SelectedIndex = 0;
+        getir.Click += (_, _) => Yenile();
+        bugun.Click += (_, _) =>
+        {
+            baslangic.Value = bitis.Value = DateTime.Today;
+            Yenile();
+        };
+        pdf.Click += (_, _) => DisaAktar(true);
+        excel.Click += (_, _) => DisaAktar(false);
+        Shown += (_, _) =>
+        {
+            try
+            {
+                using var mekanlar = veri.MekanlariListele();
+                mekan.Items.Add(new MekanSecimi(null, "Tüm mekânlar"));
+                foreach (DataRow satir in mekanlar.Rows)
+                    mekan.Items.Add(new MekanSecimi(satir.Field<int>("MekanId"), satir.Field<string>("Ad")));
+                mekan.SelectedIndex = 0;
+                kisi.DataSource = veri.KatilimcilariListele();
+                Yenile();
+            }
+            catch (DbException hata) { ozet.Text = hata.Message; }
+        };
+        FormClosed += (_, _) => tablo?.Dispose();
+    }
+
+    private sealed record MekanSecimi(int? Id, string Ad)
+    {
+        public override string ToString() => Ad;
+    }
+
+    private void RaporTuruDegisti()
+    {
+        bool gecmis = rapor.SelectedIndex == 3;
+        baslangic.Enabled = bitis.Enabled = !gecmis;
+        kisi.Visible = gecmis;
+        tur.Enabled = rapor.SelectedIndex is 0 or 2;
+        mekan.Visible = filtre.Visible = rapor.SelectedIndex == 2;
+        if (rapor.SelectedIndex == 2)
+            bitis.Value = baslangic.Value.AddDays(30);
+        pdf.Enabled = excel.Enabled = false;
+    }
+
+    private void Yenile()
+    {
+        try
+        {
+            DateTime ilk = baslangic.Value.Date;
+            DateTime son = bitis.Value.Date.AddDays(1);
+            if (rapor.SelectedIndex != 3 && son <= ilk)
+                throw new InvalidOperationException("Bitiş tarihi başlangıçtan önce olamaz.");
+            string seciliTur = tur.SelectedIndex > 0 ? tur.SelectedItem?.ToString() : null;
+            DataTable yeni;
+            switch (rapor.SelectedIndex)
+            {
+                case 1:
+                    yeni = veri.SatisRaporu(ilk, son, "Sinema");
+                    break;
+                case 2:
+                    yeni = veri.DolulukRaporu(ilk, son, seciliTur, (mekan.SelectedItem as MekanSecimi)?.Id);
+                    string aranan = filtre.Text.Trim();
+                    if (aranan.Length != 0)
+                        foreach (DataRow satir in yeni.Rows.Cast<DataRow>().ToList())
+                            if (Turkce.CompareInfo.IndexOf(satir.Field<string>("Etkinlik"), aranan,
+                                CompareOptions.IgnoreCase) < 0)
+                                yeni.Rows.Remove(satir);
+                    yeni.Columns.Add("Doluluk", typeof(string));
+                    foreach (DataRow satir in yeni.Rows)
+                        satir["Doluluk"] = (satir.Field<int>("Satilan") / (decimal)satir.Field<int>("Kapasite")).ToString("P1", Turkce);
+                    break;
+                case 3:
+                    if (kisi.SelectedValue is not int katilimciId)
+                        throw new InvalidOperationException("Bir katılımcı seçin.");
+                    yeni = veri.KatilimciBiletGecmisi(katilimciId);
+                    break;
+                default:
+                    yeni = veri.SatisRaporu(ilk, son, seciliTur);
+                    break;
+            }
+
+            string gelirSutunu = yeni.Columns.Contains("Tutar") ? "Tutar" : "Fiyat";
+            var toplam = new Gelir(0);
+            foreach (DataRow satir in yeni.Rows)
+                toplam += new Gelir(satir.Field<decimal>(gelirSutunu));
+            int adet = yeni.Columns.Contains("Satilan")
+                ? yeni.Rows.Cast<DataRow>().Sum(satir => satir.Field<int>("Satilan")) : yeni.Rows.Count;
+            string ekstra = rapor.SelectedIndex == 0 ? "\n" + SatisTahmini.BugunIcin(veri, DateTime.Today) : "";
+            if (rapor.SelectedIndex == 2 && yeni.Rows.Count >= 2)
+            {
+                var sirali = yeni.Rows.Cast<DataRow>().OrderByDescending(satir => satir.Field<decimal>("Tutar")).ToArray();
+                var birinci = new Gelir(sirali[0].Field<decimal>("Tutar"));
+                var ikinci = new Gelir(sirali[1].Field<decimal>("Tutar"));
+                if (birinci > ikinci)
+                    ekstra = $"\nEn çok gelir getiren etkinlik {sirali[0]["Etkinlik"]}, ikinciyle fark {(birinci - ikinci).Tutar.ToString("C2", Turkce)}.";
+            }
+
+            foreach (var (ad, etiket) in new (string, string)[]
+            {
+                ("BiletNo", "Bilet no"), ("Tur", "Tür"), ("Mekan", "Mekân"), ("Katilimci", "Katılımcı"),
+                ("SatisTarihi", "Satış tarihi"), ("KoltukNo", "Koltuk"), ("Satilan", "Satılan"),
+                ("Girisler", "Girişler"), ("GirisYapildi", "Giriş yapıldı"), ("GirisZamani", "Giriş zamanı")
+            })
+                if (yeni.Columns.Contains(ad))
+                    yeni.Columns[ad].ColumnName = etiket;
+
+            liste.DataSource = yeni;
+            tablo?.Dispose();
+            tablo = yeni;
+            sonBaslik = rapor.Text;
+            sonDonem = rapor.SelectedIndex == 3 ? kisi.Text : $"{ilk:dd.MM.yyyy} – {son.AddDays(-1):dd.MM.yyyy}";
+            sonDonem += $" | {adet} bilet · {toplam.Tutar.ToString("C2", Turkce)}";
+            ozet.Text = sonDonem + ekstra;
+            pdf.Enabled = excel.Enabled = true;
+        }
+        catch (Exception hata) when (hata is DbException or InvalidOperationException)
+        {
+            ozet.Text = hata.Message;
+        }
+    }
+
+    private void DisaAktar(bool pdfMi)
+    {
+        if (tablo is null)
+            return;
+        using var sec = new SaveFileDialog
+        {
+            Filter = pdfMi ? "PDF|*.pdf" : "Excel çalışma kitabı|*.xlsx",
+            FileName = pdfMi ? "EtkinlikRaporu.pdf" : "EtkinlikRaporu.xlsx"
+        };
+        if (sec.ShowDialog(this) != DialogResult.OK)
+            return;
+        try
+        {
+            if (pdfMi)
+                DisariAktar.RaporPdf(sonBaslik, sonDonem, tablo, sec.FileName);
+            else
+                DisariAktar.RaporExcel(sonBaslik, tablo, sec.FileName);
+            ozet.Text = $"Rapor kaydedildi. {sec.FileName}";
+        }
+        catch (Exception hata) when (hata is not (OutOfMemoryException or StackOverflowException))
+        {
+            ozet.Text = $"Rapor kaydedilemedi. {hata.Message}";
+        }
+    }
+}

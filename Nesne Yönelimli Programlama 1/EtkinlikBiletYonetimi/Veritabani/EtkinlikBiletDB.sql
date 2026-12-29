@@ -37,7 +37,7 @@ CREATE TABLE dbo.Etkinlikler
     EtkinlikId  INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Etkinlikler PRIMARY KEY,
     Ad          NVARCHAR(150) NOT NULL,
     Tur         NVARCHAR(20)  NOT NULL
-                CONSTRAINT CK_Etkinlikler_Tur CHECK (Tur IN (N'Konser', N'Tiyatro', N'Seminer')),
+                CONSTRAINT CK_Etkinlikler_Tur CHECK (Tur IN (N'Konser', N'Tiyatro', N'Seminer', N'Sinema')),
     Tarih       DATETIME      NOT NULL,
     MekanId     INT           NOT NULL
                 CONSTRAINT FK_Etkinlikler_Mekanlar REFERENCES dbo.Mekanlar (MekanId),

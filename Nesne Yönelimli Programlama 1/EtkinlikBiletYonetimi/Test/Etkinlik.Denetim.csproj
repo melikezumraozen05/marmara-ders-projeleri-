@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../EtkinlikBiletYonetimi/Modeller/*.cs" />
+    <Compile Include="../EtkinlikBiletYonetimi/Veri/VeriTabani*.cs" />
+    <Compile Include="../EtkinlikBiletYonetimi/Hizmetler/*.cs" />
+    <EmbeddedResource Include="../Veritabani/OrnekVeri.sqlite.sql" LogicalName="OrnekVeri.sqlite.sql" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.5" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.22" />
+    <PackageReference Include="QRCoder" Version="1.6.0" />
+    <PackageReference Include="QuestPDF" Version="2026.9.2" />
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+</Project>
