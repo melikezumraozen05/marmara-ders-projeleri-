@@ -25,7 +25,7 @@
 | 19 | Yedek alma | SQLite yedeği yeniden açılır |
 | 20 | Mobil giriş köprüsü | Doğru kodla bir onay, yanlış kod ve tekrar okutma ret, oturum kapanış kaydı |
 
-Windows hedefi derlendi, APK imzası doğrulandı ve 20 otomatik senaryo geçti. Windows arayüzü, Android kamera/biyometri, iki Android ortamı arasındaki Bluetooth ve fiziksel COM bağlantısı canlı deneme gerektirir.
+Windows hedefi derlendi, APK imzası doğrulandı ve 20 otomatik senaryo geçti. Windows arayüzü, Android biyometrisi, iki Android ortamı arasındaki Bluetooth ve fiziksel COM bağlantısı canlı deneme gerektirir.
 
 ## 5–7 dakikalık anlatım
 

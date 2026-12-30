@@ -13,7 +13,7 @@
 1. Android Studio **Device Manager** ile API 31 veya üstü bir sanal cihaz aç. Proje kaynak kodunu incelemek için Android Studio'dan bu klasörü açabilirsin. Derlenmiş APK teslim ZIP'inde bulunur.
 2. `EtkinlikGise.apk` dosyasını emülatöre sürükleyip yükle. Uygulamada **Bilet okut** düğmesine bas.
 3. Windows'ta **Giriş Kontrolü** ekranında doğru etkinliği seç. **Android bağlantısını başlat** düğmesine bas ve ekrandaki altı haneli gişe kodunu Android'de yaz.
-4. Satış ekranından aldığın PNG'yi emülatöre sürükle. Android'de **QR / barkod görseli seç** ile **İndirilenler** klasöründen bul. **Kameradan okut** seçeneği de vardır.
+4. Satış ekranından aldığın PNG'yi emülatöre sürükle. Android'de **QR / barkod görseli seç** ile **İndirilenler** klasöründen bul.
 5. **Gişeye gönder** düğmesine bas. Bu yol, tek sanal cihazın Windows'a yerel HTTP bağlantısıdır. Onay hem Android'de hem gişede görünür. İkinci okutma reddedilir.
 
 ## İki sanal cihazla Bluetooth Classic
@@ -32,4 +32,4 @@ Android'de **Elle giriş ve Bluetooth seçenekleri** bölümündeki **Cihaz biyo
 - [Android biyometrik doğrulama](https://developer.android.com/identity/sign-in/biometric-auth)
 - [Android Bluetooth bağlantısı](https://developer.android.com/develop/connectivity/bluetooth/connect-bluetooth-devices)
 
-APK derlenip imzası denetlendi. PC hesap köprüsü ve kod akışı otomatik HTTP testlerinden geçti. Kamera, fiziksel COM, iki emülatör arasında Bluetooth ve biyometrik cihaz denemeleri kullanıcı ortamında yapılmalıdır.
+APK derlenip imzası denetlendi. PC hesap köprüsü ve kod akışı otomatik HTTP testlerinden geçti. Fiziksel COM, iki emülatör arasında Bluetooth ve biyometrik cihaz denemeleri kullanıcı ortamında yapılmalıdır.

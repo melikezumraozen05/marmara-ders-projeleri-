@@ -53,4 +53,4 @@ Hesap dosyası yerel kullanıcı dizininde saklanır. Giriş köprüsü yalnızc
 - [20 senaryo ve canlı demo](docs/05-test-ve-sunum.md)
 - [Android kurulumu ve Bluetooth bağlantısı](Android/README.md)
 
-20 bilet yönetimi senaryosu ve hesap doğrulama denetimlerini çalıştırmak için `dotnet run --project Test/Etkinlik.Denetim.csproj` komutunu kullan. Test yeni bir geçici SQLite veritabanı açar. Fiziksel cihaz, emülatör kamerası ve biyometrik arayüz denemeleri ayrıca yapılır.
+20 bilet yönetimi senaryosu ve hesap doğrulama denetimlerini çalıştırmak için `dotnet run --project Test/Etkinlik.Denetim.csproj` komutunu kullan. Test yeni bir geçici SQLite veritabanı açar. Fiziksel cihaz ve biyometrik arayüz denemeleri ayrıca yapılır.

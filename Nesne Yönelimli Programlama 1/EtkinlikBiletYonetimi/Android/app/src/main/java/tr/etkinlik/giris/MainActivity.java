@@ -8,7 +8,6 @@ import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothManager;
 import android.bluetooth.BluetoothServerSocket;
 import android.bluetooth.BluetoothSocket;
-import android.content.ContentValues;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
@@ -18,7 +17,6 @@ import android.hardware.biometrics.BiometricPrompt;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.CancellationSignal;
-import android.provider.MediaStore;
 import android.provider.Settings;
 import android.text.InputFilter;
 import android.text.InputType;
@@ -50,7 +48,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 public final class MainActivity extends Activity {
-    private static final int GALERI = 11, KAMERA = 12, BT_IZIN = 13;
+    private static final int GALERI = 11, BT_IZIN = 13;
     private static final UUID SPP = UUID.fromString("00001101-0000-1000-8000-00805f9b34fb");
     private static final String GIŞE = "http://10.0.2.2:5086/giris";
     private final ScheduledExecutorService ag = Executors.newScheduledThreadPool(3);
@@ -58,7 +56,6 @@ public final class MainActivity extends Activity {
     private CheckBox biyometri;
     private TextView durum;
     private LinearLayout secenekler;
-    private Uri fotograf;
     private volatile BluetoothServerSocket dinleyici;
     private Runnable izinSonrasi;
     private CancellationSignal biyometriIptal;
@@ -66,9 +63,6 @@ public final class MainActivity extends Activity {
     @Override
     public void onCreate(Bundle state) {
         super.onCreate(state);
-        if (state != null)
-            fotograf = state.getParcelable("fotograf");
-
         LinearLayout govde = new LinearLayout(this);
         govde.setOrientation(LinearLayout.VERTICAL);
         govde.setBackgroundColor(GiseTasarimi.ZEMIN);
@@ -82,7 +76,6 @@ public final class MainActivity extends Activity {
         durum.setPadding(0, bosluk, 0, bosluk / 2);
         govde.addView(durum);
         GiseTasarimi.dugme(govde, "QR / barkod görseli seç", true, this::galeriyiAc);
-        GiseTasarimi.dugme(govde, "Kameradan okut", false, this::kameraAc);
         pin = kutu(govde, "PC’deki 6 haneli gişe kodu", InputType.TYPE_CLASS_NUMBER, 6);
         GiseTasarimi.dugme(govde, "Gişeye gönder", true, () -> gonder(null));
 
@@ -108,7 +101,6 @@ public final class MainActivity extends Activity {
     @Override
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
-        out.putParcelable("fotograf", fotograf);
         out.putBoolean("secenekler", secenekler.getVisibility() == View.VISIBLE);
         out.putString("bilet", bilet.getText().toString());
         out.putString("pin", pin.getText().toString());
@@ -132,37 +124,17 @@ public final class MainActivity extends Activity {
         startActivityForResult(sec, GALERI);
     }
 
-    private void kameraAc() {
-        try {
-            ContentValues meta = new ContentValues();
-            meta.put(MediaStore.Images.Media.DISPLAY_NAME, "Etkinlik-QR-" + System.currentTimeMillis() + ".jpg");
-            meta.put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
-            fotograf = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, meta);
-            if (fotograf == null)
-                throw new IOException("Kamera dosyası açılamadı.");
-            Intent cek = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-            cek.putExtra(MediaStore.EXTRA_OUTPUT, fotograf);
-            cek.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
-            startActivityForResult(cek, KAMERA);
-        } catch (Exception hata) {
-            fotografiSil();
-            durum.setText("Kamera açılamadı. QR görselini dosyadan seçebilirsiniz.");
-        }
-    }
-
     @Override
     protected void onActivityResult(int kod, int sonuc, Intent veri) {
         super.onActivityResult(kod, sonuc, veri);
-        if (kod == KAMERA && sonuc != RESULT_OK)
-            fotografiSil();
-        if (sonuc != RESULT_OK)
+        if (kod != GALERI || sonuc != RESULT_OK || veri == null)
             return;
-        Uri uri = kod == KAMERA ? fotograf : veri == null ? null : veri.getData();
-        if ((kod == KAMERA || kod == GALERI) && uri != null)
-            ag.execute(() -> qrOku(uri, kod == KAMERA));
+        Uri uri = veri.getData();
+        if (uri != null)
+            ag.execute(() -> qrOku(uri));
     }
 
-    private void qrOku(Uri uri, boolean gecici) {
+    private void qrOku(Uri uri) {
         try {
             Bitmap bitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(getContentResolver(), uri),
                 (decoder, info, src) -> {
@@ -185,16 +157,6 @@ public final class MainActivity extends Activity {
             });
         } catch (Exception hata) {
             yaz("Geçerli bilet kodu okunamadı. QR görselini kontrol edin.");
-        } finally {
-            if (gecici)
-                runOnUiThread(this::fotografiSil);
-        }
-    }
-
-    private void fotografiSil() {
-        if (fotograf != null) {
-            getContentResolver().delete(fotograf, null, null);
-            fotograf = null;
         }
     }
 
