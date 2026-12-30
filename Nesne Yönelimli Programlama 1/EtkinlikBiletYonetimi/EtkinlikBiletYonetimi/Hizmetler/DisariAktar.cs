@@ -35,56 +35,87 @@ public static class DisariAktar
         })).GeneratePdf(dosya);
     }
 
-    public static void RaporPdf(string baslik, string donem, DataTable tablo, string dosya)
+    public static void RaporPdf(string baslik, string donem, DataTable tablo, string dosya) =>
+        RaporPdf([new RaporBolumu(baslik, donem, tablo)], dosya);
+
+    public static void RaporPdf(IReadOnlyList<RaporBolumu> bolumler, string dosya)
     {
         QuestPDF.Settings.License = LicenseType.Community;
-        Document.Create(doc => doc.Page(sayfa =>
+        Document.Create(doc =>
         {
-            sayfa.Size(PageSizes.A4.Landscape());
-            sayfa.Margin(24);
-            sayfa.DefaultTextStyle(x => x.FontSize(9));
-            sayfa.Header().PaddingBottom(10).Column(col =>
-            {
-                col.Item().Text(baslik).Bold().FontSize(18);
-                col.Item().Text(donem);
-            });
-            sayfa.Content().Table(t =>
-            {
-                t.ColumnsDefinition(sutun =>
-                {
-                    foreach (DataColumn c in tablo.Columns)
-                        sutun.RelativeColumn(c.ColumnName is "Etkinlik" or "Katılımcı" or "Bilet no" ? 1.65f : 1);
-                });
-                t.Header(basliklar =>
-                {
-                    foreach (DataColumn c in tablo.Columns)
-                        basliklar.Cell().Background(Colors.Grey.Lighten3).Padding(5).Text(c.ColumnName).Bold();
-                });
-                foreach (DataRow satir in tablo.Rows)
-                    foreach (DataColumn sutun in tablo.Columns)
-                        t.Cell().BorderBottom(0.5f).BorderColor(Colors.Grey.Lighten2).Padding(5)
-                            .Text(Gorunum(satir[sutun], sutun.ColumnName == "Doluluk"));
-
-                if (tablo.Rows.Count == 0)
-                    t.Cell().ColumnSpan((uint)tablo.Columns.Count).Padding(5).Text("Kayıt bulunamadı.");
-            });
-            sayfa.Footer().AlignRight().Text(x => x.CurrentPageNumber());
-        })).GeneratePdf(dosya);
+            foreach (RaporBolumu bolum in bolumler)
+                doc.Page(sayfa => RaporSayfasiniYaz(sayfa, bolum));
+        }).GeneratePdf(dosya);
     }
 
-    public static void RaporExcel(string ad, DataTable tablo, string dosya)
+    private static void RaporSayfasiniYaz(PageDescriptor sayfa, RaporBolumu bolum)
+    {
+        DataTable tablo = bolum.Tablo;
+        sayfa.Size(PageSizes.A4.Landscape());
+        sayfa.Margin(24);
+        sayfa.DefaultTextStyle(x => x.FontSize(9));
+        sayfa.Header().PaddingBottom(10).Column(col =>
+        {
+            col.Item().Text(bolum.Baslik).Bold().FontSize(18);
+            col.Item().Text(bolum.Donem);
+        });
+        sayfa.Content().Table(t =>
+        {
+            t.ColumnsDefinition(sutun =>
+            {
+                foreach (DataColumn c in tablo.Columns)
+                    sutun.RelativeColumn(c.ColumnName is "Etkinlik" or "Katılımcı" or "Bilet no" ? 1.65f : 1);
+            });
+            t.Header(basliklar =>
+            {
+                foreach (DataColumn c in tablo.Columns)
+                    basliklar.Cell().Background(Colors.Grey.Lighten3).Padding(5).Text(c.ColumnName).Bold();
+            });
+            foreach (DataRow satir in tablo.Rows)
+                foreach (DataColumn sutun in tablo.Columns)
+                    t.Cell().BorderBottom(0.5f).BorderColor(Colors.Grey.Lighten2).Padding(5)
+                        .Text(Gorunum(satir[sutun], sutun.ColumnName == "Doluluk"));
+
+            if (tablo.Rows.Count == 0)
+                t.Cell().ColumnSpan((uint)tablo.Columns.Count).Padding(5).Text("Kayıt bulunamadı.");
+        });
+        sayfa.Footer().AlignRight().Text(x => x.CurrentPageNumber());
+    }
+
+    public static void RaporExcel(string ad, DataTable tablo, string dosya) =>
+        RaporExcel([new RaporBolumu(ad, "", tablo)], dosya);
+
+    public static void RaporExcel(IReadOnlyList<RaporBolumu> bolumler, string dosya)
     {
         using var kitap = new XLWorkbook();
-        var sayfa = kitap.Worksheets.Add(ad);
+        foreach (RaporBolumu bolum in bolumler)
+            ExcelSayfasiniYaz(kitap.Worksheets.Add(bolum.Baslik), bolum);
+        kitap.SaveAs(dosya);
+    }
+
+    private static void ExcelSayfasiniYaz(IXLWorksheet sayfa, RaporBolumu bolum)
+    {
+        DataTable tablo = bolum.Tablo;
+        int baslikSatiri = 1;
+        if (bolum.Donem.Length != 0)
+        {
+            sayfa.Range(1, 1, 1, tablo.Columns.Count).Merge();
+            sayfa.Range(2, 1, 2, tablo.Columns.Count).Merge();
+            sayfa.Cell(1, 1).Value = bolum.Baslik;
+            sayfa.Cell(1, 1).Style.Font.Bold = true;
+            sayfa.Cell(2, 1).Value = bolum.Donem;
+            baslikSatiri = 3;
+        }
+
         for (int c = 0; c < tablo.Columns.Count; c++)
-            sayfa.Cell(1, c + 1).Value = tablo.Columns[c].ColumnName;
+            sayfa.Cell(baslikSatiri, c + 1).Value = tablo.Columns[c].ColumnName;
 
         for (int r = 0; r < tablo.Rows.Count; r++)
         {
             var satir = tablo.Rows[r];
             for (int c = 0; c < tablo.Columns.Count; c++)
             {
-                var hucre = sayfa.Cell(r + 2, c + 1);
+                var hucre = sayfa.Cell(baslikSatiri + 1 + r, c + 1);
                 switch (satir[c])
                 {
                     case decimal sayi:
@@ -99,11 +130,10 @@ public static class DisariAktar
             }
         }
 
-        sayfa.Row(1).Style.Font.Bold = true;
-        sayfa.SheetView.FreezeRows(1);
-        sayfa.RangeUsed()?.SetAutoFilter();
+        sayfa.Row(baslikSatiri).Style.Font.Bold = true;
+        sayfa.SheetView.FreezeRows(baslikSatiri);
+        sayfa.Range(baslikSatiri, 1, baslikSatiri + tablo.Rows.Count, tablo.Columns.Count).SetAutoFilter();
         sayfa.Columns().AdjustToContents(8, 48);
-        kitap.SaveAs(dosya);
     }
 
     private static string Gorunum(object deger, bool yuzde) => deger switch

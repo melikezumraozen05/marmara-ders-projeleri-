@@ -30,8 +30,10 @@ public sealed class RaporForm : Form
         SelectionMode = DataGridViewSelectionMode.FullRowSelect, MultiSelect = true
     };
     private DataTable tablo;
+    private GiseRaporu topluRapor;
     private string sonBaslik;
     private string sonDonem;
+    private bool TopluRaporSecili => rapor.SelectedIndex == 4;
 
     public RaporForm(VeriTabani veri)
     {
@@ -41,7 +43,7 @@ public sealed class RaporForm : Form
         StartPosition = FormStartPosition.CenterParent;
         baslangic.Value = DateTime.Today;
         bitis.Value = DateTime.Today;
-        rapor.Items.AddRange(["Satışlar", "Sinema satışları", "Etkinlik ve doluluk", "Katılımcı bilet geçmişi"]);
+        rapor.Items.AddRange(["Satışlar", "Sinema satışları", "Etkinlik ve doluluk", "Katılımcı bilet geçmişi", "Toplu rapor"]);
         tur.Items.AddRange(["Tüm türler", "Konser", "Tiyatro", "Seminer", "Sinema"]);
         tur.SelectedIndex = 0;
         kisi.DisplayMember = "Katilimci";
@@ -94,7 +96,11 @@ public sealed class RaporForm : Form
             }
             catch (DbException hata) { ozet.Text = hata.Message; }
         };
-        FormClosed += (_, _) => tablo?.Dispose();
+        FormClosed += (_, _) =>
+        {
+            tablo?.Dispose();
+            topluRapor?.Dispose();
+        };
     }
 
     private sealed record MekanSecimi(int? Id, string Ad)
@@ -106,21 +112,32 @@ public sealed class RaporForm : Form
     {
         bool gecmis = rapor.SelectedIndex == 3;
         baslangic.Enabled = bitis.Enabled = !gecmis;
+        bitis.Visible = tur.Visible = !TopluRaporSecili;
         kisi.Visible = gecmis;
         tur.Enabled = rapor.SelectedIndex is 0 or 2;
         mekan.Visible = filtre.Visible = karsilastir.Visible = rapor.SelectedIndex == 2;
-        biletCiktisi.Visible = rapor.SelectedIndex != 2;
+        biletCiktisi.Visible = rapor.SelectedIndex != 2 && !TopluRaporSecili;
         karsilastir.Enabled = biletCiktisi.Enabled = false;
         if (rapor.SelectedIndex == 2)
             bitis.Value = baslangic.Value.AddDays(30);
         pdf.Enabled = excel.Enabled = false;
+        liste.DataSource = null;
+        ozet.Text = TopluRaporSecili
+            ? "Bir gün seçip Raporu getir’e bas. Doluluk bölümü seçili gün dahil 30 günü gösterir."
+            : "";
     }
 
     private void Yenile()
     {
+        pdf.Enabled = excel.Enabled = false;
         try
         {
             DateTime ilk = baslangic.Value.Date;
+            if (TopluRaporSecili)
+            {
+                TopluRaporuYenile(ilk);
+                return;
+            }
             DateTime son = bitis.Value.Date.AddDays(1);
             if (rapor.SelectedIndex != 3 && son <= ilk)
                 throw new InvalidOperationException("Bitiş tarihi başlangıçtan önce olamaz.");
@@ -139,9 +156,7 @@ public sealed class RaporForm : Form
                             if (Turkce.CompareInfo.IndexOf(satir.Field<string>("Etkinlik"), aranan,
                                 CompareOptions.IgnoreCase) < 0)
                                 yeni.Rows.Remove(satir);
-                    yeni.Columns.Add("Doluluk", typeof(decimal));
-                    foreach (DataRow satir in yeni.Rows)
-                        satir["Doluluk"] = satir.Field<int>("Satilan") / (decimal)satir.Field<int>("Kapasite");
+                    GiseRaporu.DolulukOraniniEkle(yeni);
                     break;
                 case 3:
                     if (kisi.SelectedValue is not int katilimciId)
@@ -160,23 +175,8 @@ public sealed class RaporForm : Form
             int adet = yeni.Columns.Contains("Satilan")
                 ? yeni.Rows.Cast<DataRow>().Sum(satir => satir.Field<int>("Satilan")) : yeni.Rows.Count;
             string ekstra = rapor.SelectedIndex == 0 ? "\n" + SatisTahmini.BugunIcin(veri, DateTime.Today) : "";
-            foreach (var (ad, etiket) in new (string, string)[]
-            {
-                ("BiletNo", "Bilet no"), ("Tur", "Tür"), ("Mekan", "Mekân"), ("Katilimci", "Katılımcı"),
-                ("SatisTarihi", "Satış tarihi"), ("KoltukNo", "Koltuk"), ("Satilan", "Satılan"),
-                ("Girisler", "Girişler"), ("GirisYapildi", "Giriş yapıldı"), ("GirisZamani", "Giriş zamanı")
-            })
-                if (yeni.Columns.Contains(ad))
-                    yeni.Columns[ad].ColumnName = etiket;
-
-            karsilastir.Enabled = biletCiktisi.Enabled = false;
-            liste.DataSource = yeni;
-            if (liste.Columns.Contains("Doluluk"))
-                liste.Columns["Doluluk"].DefaultCellStyle.Format = "P1";
-            tablo?.Dispose();
-            tablo = yeni;
-            sonBaslik = rapor.Text;
-            SecimDurumu();
+            GiseRaporu.SutunlariAdlandir(yeni);
+            TabloyuGoster(yeni);
             sonDonem = rapor.SelectedIndex == 3 ? kisi.Text : $"{ilk:dd.MM.yyyy} – {son.AddDays(-1):dd.MM.yyyy}";
             sonDonem += $" | {adet} bilet · {toplam.Tutar.ToString("C2", Turkce)}";
             ozet.Text = sonDonem + ekstra;
@@ -186,6 +186,30 @@ public sealed class RaporForm : Form
         {
             ozet.Text = hata.Message;
         }
+    }
+
+    private void TopluRaporuYenile(DateTime gun)
+    {
+        GiseRaporu raporHesabi = GiseRaporu.Hazirla(veri, gun);
+        DataTable onizleme = raporHesabi.Onizleme();
+        TabloyuGoster(onizleme);
+        topluRapor = raporHesabi;
+        ozet.Text = "Üç bölüm hazır. PDF veya Excel ile tamamını tek dosyaya kaydet.";
+        pdf.Enabled = excel.Enabled = true;
+    }
+
+    private void TabloyuGoster(DataTable yeni)
+    {
+        karsilastir.Enabled = biletCiktisi.Enabled = false;
+        liste.DataSource = yeni;
+        if (liste.Columns.Contains("Doluluk"))
+            liste.Columns["Doluluk"].DefaultCellStyle.Format = "P1";
+        tablo?.Dispose();
+        topluRapor?.Dispose();
+        topluRapor = null;
+        tablo = yeni;
+        sonBaslik = rapor.Text;
+        SecimDurumu();
     }
 
     private string SeciliBiletNo()
@@ -224,16 +248,24 @@ public sealed class RaporForm : Form
     {
         if (tablo is null)
             return;
+        string ad = topluRapor is null ? "EtkinlikRaporu" : $"Toplu_Rapor_{topluRapor.Gun:yyyy-MM-dd}";
         using var sec = new SaveFileDialog
         {
             Filter = pdfMi ? "PDF|*.pdf" : "Excel çalışma kitabı|*.xlsx",
-            FileName = pdfMi ? "EtkinlikRaporu.pdf" : "EtkinlikRaporu.xlsx"
+            FileName = ad + (pdfMi ? ".pdf" : ".xlsx")
         };
         if (sec.ShowDialog(this) != DialogResult.OK)
             return;
         try
         {
-            if (pdfMi)
+            if (topluRapor is not null)
+            {
+                if (pdfMi)
+                    DisariAktar.RaporPdf(topluRapor.Bolumler, sec.FileName);
+                else
+                    DisariAktar.RaporExcel(topluRapor.Bolumler, sec.FileName);
+            }
+            else if (pdfMi)
                 DisariAktar.RaporPdf(sonBaslik, sonDonem, tablo, sec.FileName);
             else
                 DisariAktar.RaporExcel(sonBaslik, tablo, sec.FileName);

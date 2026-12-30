@@ -115,11 +115,29 @@ Test("Eşzamanlı iki okutma tek giriş üretir", () =>
     Bekle(sonuclar.Count(s => s == GirisSonucu.Onaylandi) == 1 &&
          sonuclar.Count(s => s == GirisSonucu.Kullanilmis) == 1);
 });
-Test("Günlük ve sinema satış raporları", () =>
+Test("Günlük ve sinema satışları ile toplu rapor dışa aktarımı", () =>
 {
     using var gunluk = db.SatisRaporu(bugun, bugun.AddDays(1));
     using var sinemaSatisi = db.SatisRaporu(bugun, bugun.AddDays(1), "Sinema");
     Bekle(gunluk.Rows.Count > sinemaSatisi.Rows.Count && sinemaSatisi.Rows.Count == 2);
+    using var toplu = GiseRaporu.Hazirla(db, bugun);
+    using DataTable ozet = toplu.Onizleme();
+    string pdf = Path.Combine(yol, "Toplu_Rapor_Ornek.pdf");
+    string excel = Path.Combine(yol, "Toplu_Rapor_Ornek.xlsx");
+    DisariAktar.RaporPdf(toplu.Bolumler, pdf);
+    DisariAktar.RaporExcel(toplu.Bolumler, excel);
+    using var kitap = new XLWorkbook(excel);
+    Bekle(ozet.Rows.Count == 3 && kitap.Worksheets.Count == 3);
+    Bekle(kitap.Worksheet("Günlük satışlar").LastRowUsed().RowNumber() == gunluk.Rows.Count + 3);
+    var sinemaSayfasi = kitap.Worksheet("Sinema satışları");
+    Bekle(sinemaSayfasi.LastRowUsed().RowNumber() == 5 && sinemaSayfasi.Cell(4, 3).GetString() == "Sinema");
+    Bekle(sinemaSayfasi.Cell(4, 7).DataType == XLDataType.Number);
+    var dolulukSayfasi = kitap.Worksheet("Doluluk oranları");
+    int oranSutunu = dolulukSayfasi.Row(3).CellsUsed().Single(h => h.GetString() == "Doluluk").Address.ColumnNumber;
+    var sinemaSatiri = dolulukSayfasi.RowsUsed().Single(s => s.Cell(2).GetString() == "Sinema");
+    var oran = sinemaSatiri.Cell(oranSutunu);
+    Bekle(Math.Abs(oran.GetDouble() - 0.025) < 0.000001 && oran.Style.NumberFormat.Format == "0.0%");
+    Bekle(File.ReadAllBytes(pdf).AsSpan(0, 5).SequenceEqual("%PDF-"u8));
 });
 Test("Doluluk, filtre ve gelir operatörleri", () =>
 {

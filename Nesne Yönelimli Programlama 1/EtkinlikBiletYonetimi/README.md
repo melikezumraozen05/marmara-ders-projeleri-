@@ -44,6 +44,8 @@ Hesap dosyası yerel kullanıcı dizininde saklanır. Giriş köprüsü yalnızc
 4. **Raporlar** ekranında **Bugün** ve **Sinema satışları** görünümlerini aç. **Etkinlik ve doluluk** raporu etkinlik tarihlerini esas alır. Ctrl ile iki satır seçerek gelirleri karşılaştırabilirsin. **PDF** ve **Excel** düğmeleri ekrandaki raporu dışarı aktarır. Bilet içeren bir raporda satırı seçip **Seçili biletin çıktısı** ile PDF bilet veya QR görseli alabilirsin.
 5. **Yedek al** seçeneğiyle SQLite veya SQL Server yedeği al. Satış tahmini son 14 tamamlanmış günün bilet adetleriyle basit doğrusal regresyon kullanır. En az beş ayrı satış günü gerekir.
 
+Üç raporu birlikte almak için **Raporlar → Toplu rapor → Bugün** yolunu kullan. **PDF** başlıkları ve tabloları üç bölümde, **Excel** ise satırları üç çalışma sayfasında kaydeder. Satışlar seçili güne aittir. Doluluk, seçili gün dahil sonraki 30 gündeki etkinlikleri gösterir.
+
 ## Proje belgeleri
 
 - [Roller ve akış](docs/01-roller-ve-akis.md)
