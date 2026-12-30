@@ -22,6 +22,7 @@ import android.provider.MediaStore;
 import android.provider.Settings;
 import android.text.InputFilter;
 import android.text.InputType;
+import android.view.View;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -56,6 +57,7 @@ public final class MainActivity extends Activity {
     private EditText bilet, pin;
     private CheckBox biyometri;
     private TextView durum;
+    private LinearLayout secenekler;
     private Uri fotograf;
     private volatile BluetoothServerSocket dinleyici;
     private Runnable izinSonrasi;
@@ -75,29 +77,43 @@ public final class MainActivity extends Activity {
         ScrollView kaydir = new ScrollView(this);
         kaydir.addView(govde);
         setContentView(kaydir);
-        govde.addView(GiseTasarimi.baslik(this, "Bilet okuyucu", "QR okut ve gişeye gönder."));
-        durum = GiseTasarimi.etiket(this, "QR'ı okutun veya bilet numarasını girin.", 14, GiseTasarimi.IKINCIL, false);
+        govde.addView(GiseTasarimi.baslik(this, "Bilet okut", "Bileti seçip kapıdaki gişeye gönder."));
+        durum = GiseTasarimi.etiket(this, "", 14, GiseTasarimi.IKINCIL, false);
         durum.setPadding(0, bosluk, 0, bosluk / 2);
         govde.addView(durum);
-        bilet = kutu(govde, "Bilet numarası", InputType.TYPE_CLASS_TEXT, 20);
-        pin = kutu(govde, "Gişe bağlantı kodu", InputType.TYPE_CLASS_NUMBER, 6);
+        GiseTasarimi.dugme(govde, "QR / barkod görseli seç", true, this::galeriyiAc);
+        GiseTasarimi.dugme(govde, "Kameradan okut", false, this::kameraAc);
+        pin = kutu(govde, "PC’deki 6 haneli gişe kodu", InputType.TYPE_CLASS_NUMBER, 6);
+        GiseTasarimi.dugme(govde, "Gişeye gönder", true, () -> gonder(null));
+
+        secenekler = GiseTasarimi.acilirBolum(govde, "Elle giriş ve Bluetooth seçenekleri",
+            state != null && state.getBoolean("secenekler"));
+        bilet = kutu(secenekler, "Bilet numarası (TKT-…)", InputType.TYPE_CLASS_TEXT, 20);
         biyometri = new CheckBox(this);
         biyometri.setText("Cihaz biyometrisiyle onayla");
-        govde.addView(biyometri);
-
-        dugme(govde, "Kameradan okut", this::kameraAc);
-        dugme(govde, "QR / barkod görseli seç", this::galeriyiAc);
-        dugme(govde, "Emülatörden bilgisayara gönder", () -> gonder(null));
-        dugme(govde, "Bluetooth ile gönder", () -> izinIste(this::cihazSec));
-        dugme(govde, "Bluetooth aktarıcıyı başlat / durdur", () -> izinIste(this::aktariciDegistir));
-        dugme(govde, "Bluetooth ayarları", () -> startActivity(new Intent(Settings.ACTION_BLUETOOTH_SETTINGS)));
-        dugme(govde, "Hesap kodu ekranına dön", this::finish);
+        secenekler.addView(biyometri);
+        GiseTasarimi.dugme(secenekler, "Bluetooth ile gönder", false, () -> izinIste(this::cihazSec));
+        GiseTasarimi.dugme(secenekler, "Bluetooth aktarıcıyı başlat / durdur", false, () -> izinIste(this::aktariciDegistir));
+        GiseTasarimi.dugme(secenekler, "Bluetooth ayarları", false,
+            () -> startActivity(new Intent(Settings.ACTION_BLUETOOTH_SETTINGS)));
+        GiseTasarimi.dugme(govde, "Hesap kodu ekranına dön", false, this::finish);
+        if (state != null) {
+            bilet.setText(state.getString("bilet", ""));
+            pin.setText(state.getString("pin", ""));
+            biyometri.setChecked(state.getBoolean("biyometri"));
+            durum.setText(state.getCharSequence("durum", ""));
+        }
     }
 
     @Override
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putParcelable("fotograf", fotograf);
+        out.putBoolean("secenekler", secenekler.getVisibility() == View.VISIBLE);
+        out.putString("bilet", bilet.getText().toString());
+        out.putString("pin", pin.getText().toString());
+        out.putBoolean("biyometri", biyometri.isChecked());
+        out.putCharSequence("durum", durum.getText());
     }
 
     private EditText kutu(LinearLayout govde, String ipucu, int tur, int enFazla) {
@@ -108,10 +124,6 @@ public final class MainActivity extends Activity {
         alan.setFilters(new InputFilter[]{new InputFilter.LengthFilter(enFazla)});
         govde.addView(alan);
         return alan;
-    }
-
-    private void dugme(LinearLayout govde, String metin, Runnable eylem) {
-        GiseTasarimi.dugme(govde, metin, metin.equals("Kameradan okut"), eylem);
     }
 
     private void galeriyiAc() {
@@ -169,7 +181,7 @@ public final class MainActivity extends Activity {
                 throw new IOException("Bu kod Etkinlik Bilet Yönetimi bileti değil.");
             runOnUiThread(() -> {
                 bilet.setText(metin);
-                durum.setText("Bilet okundu. Gönderme yöntemini seçin.");
+                durum.setText("Bilet okundu · " + metin);
             });
         } catch (Exception hata) {
             yaz("Geçerli bilet kodu okunamadı. QR görselini kontrol edin.");
@@ -189,8 +201,12 @@ public final class MainActivity extends Activity {
     private void gonder(BluetoothDevice cihaz) {
         String kod = pin.getText().toString().trim();
         String biletNo = bilet.getText().toString().trim().toUpperCase(Locale.ROOT);
-        if (!kod.matches("[0-9]{6}") || !biletNo.matches("TKT-[A-Z0-9-]{1,16}")) {
-            durum.setText("Altı haneli gişe kodunu ve bilet numarasını girin.");
+        if (!biletNo.matches("TKT-[A-Z0-9-]{1,16}")) {
+            durum.setText("Önce biletin QR’ını okut veya bilet numarasını yaz.");
+            return;
+        }
+        if (!kod.matches("[0-9]{6}")) {
+            durum.setText("PC’de Giriş kontrolü ekranında verilen 6 haneli gişe kodunu yaz.");
             return;
         }
         String mesaj = kod + "|" + biletNo;

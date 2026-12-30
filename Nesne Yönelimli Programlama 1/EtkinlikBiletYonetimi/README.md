@@ -22,7 +22,7 @@ Formların yerleşimi ilgili `.Designer.cs` dosyalarında tutulur. Formlar tasar
 3. Bilgisayarın verdiği sekiz karakterli eşleştirme kodunu Android'de **Hesap kodu** ekranına yaz. Bilgisayardaki kurtarma kodunu sakla.
 4. Hesap adı ve şifre doğrulanınca altı haneli kod Android uygulamasında görünür. O ekranı açık bırak. Kodu bilgisayarda girince gişe paneli açılır. Sonraki girişlerde hesapla telefon zaten eşleşmiş olur.
 
-Hesap dosyası yerel kullanıcı dizininde saklanır. Giriş köprüsü yalnızca yerel adresi dinler ve sanal telefon aynı bilgisayardan bağlanır. Kod iki dakika geçerli ve bir kez kullanılabilir. Bildirim izni açıksa uygulama ayrıca Android bildirimi gösterir. **QR ve Bluetooth okuyucu** ayrı bir ekrandan açılır.
+Hesap dosyası yerel kullanıcı dizininde saklanır. Giriş köprüsü yalnızca yerel adresi dinler ve sanal telefon aynı bilgisayardan bağlanır. Kod iki dakika geçerli ve bir kez kullanılabilir. Bildirim izni açıksa uygulama ayrıca Android bildirimi gösterir. **Bilet okut** düğmesi bilet okuyucuyu açar. Elle bilet numarası girme, Bluetooth ve biyometri okuyucudaki **Elle giriş ve Bluetooth seçenekleri** bölümünde yer alır.
 
 ## Altı haftalık kapsam
 
@@ -41,8 +41,8 @@ Hesap dosyası yerel kullanıcı dizininde saklanır. Giriş köprüsü yalnızc
 1. **Bilet Satışı** ekranında **Kış Konseri - Akustik Gece** etkinliğini seç. **Standart 350 TL**, **VIP 700 TL**.
 2. Bir katılımcı seçip satış yap. **Son biletin çıktısı** üzerinden yazdırılabilir PDF bileti ve QR görselini kaydet.
 3. **Giriş Kontrolü** ekranında aynı etkinliği seç. QR görselini yükle ve onayla. Aynı bileti tekrar onaylayınca sistem ikinci girişi reddeder. Android akışını göstereceksen ilk okutmayı mobil uygulamadan yap.
-4. **Raporlar** ekranında **Bugün** ve **Sinema satışları** görünümlerini aç. **Etkinlik ve doluluk** raporu etkinlik tarihlerini esas alır. Ctrl ile iki satır seçerek gelirleri karşılaştırabilirsin. **PDF** ve **Excel** düğmeleri ekrandaki raporu dışarı aktarır.
-5. **Veritabanını Yedekle** seçeneğiyle SQLite veya SQL Server yedeği al. Satış tahmini son 14 tamamlanmış günün bilet adetleriyle basit doğrusal regresyon kullanır. En az beş ayrı satış günü gerekir.
+4. **Raporlar** ekranında **Bugün** ve **Sinema satışları** görünümlerini aç. **Etkinlik ve doluluk** raporu etkinlik tarihlerini esas alır. Ctrl ile iki satır seçerek gelirleri karşılaştırabilirsin. **PDF** ve **Excel** düğmeleri ekrandaki raporu dışarı aktarır. Bilet içeren bir raporda satırı seçip **Seçili biletin çıktısı** ile PDF bilet veya QR görseli alabilirsin.
+5. **Yedek al** seçeneğiyle SQLite veya SQL Server yedeği al. Satış tahmini son 14 tamamlanmış günün bilet adetleriyle basit doğrusal regresyon kullanır. En az beş ayrı satış günü gerekir.
 
 ## Proje belgeleri
 

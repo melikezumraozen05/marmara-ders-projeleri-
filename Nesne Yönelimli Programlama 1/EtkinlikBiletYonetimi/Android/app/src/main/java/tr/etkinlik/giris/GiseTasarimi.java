@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -66,5 +67,17 @@ final class GiseTasarimi {
         alan.addView(b, boyut);
         b.setOnClickListener(v -> eylem.run());
         return b;
+    }
+
+    static LinearLayout acilirBolum(LinearLayout govde, String baslik, boolean acik) {
+        LinearLayout icerik = new LinearLayout(govde.getContext());
+        icerik.setOrientation(LinearLayout.VERTICAL);
+        icerik.setVisibility(acik ? View.VISIBLE : View.GONE);
+        dugme(govde, baslik, false, () -> {
+            boolean goster = icerik.getVisibility() != View.VISIBLE;
+            icerik.setVisibility(goster ? View.VISIBLE : View.GONE);
+        });
+        govde.addView(icerik);
+        return icerik;
     }
 }

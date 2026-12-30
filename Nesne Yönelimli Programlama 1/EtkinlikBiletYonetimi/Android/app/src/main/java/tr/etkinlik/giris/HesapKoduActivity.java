@@ -40,11 +40,12 @@ public final class HesapKoduActivity extends Activity {
     private static final String SUNUCU = "http://10.0.2.2:5087";
     private static final String KANAL = "gise-giris-kodu";
     private static final int BILDIRIM = 51;
+    private static final String KOD_YONERGESI = "PC giriş ekranında Telefona kod gönder’e bas.";
     private final ScheduledExecutorService ag = Executors.newSingleThreadScheduledExecutor();
     private SharedPreferences ayar;
-    private LinearLayout eslesme;
+    private LinearLayout ayarlar;
     private EditText eslesmeKodu;
-    private TextView eslesmeDurumu, kod, durum;
+    private TextView eslesmeDurumu, kodBasligi, kod, durum;
     private Button esle;
     private ScheduledFuture<?> sorgu;
     private volatile boolean acik;
@@ -63,7 +64,7 @@ public final class HesapKoduActivity extends Activity {
         kaydir.addView(ana);
         setContentView(kaydir);
 
-        ana.addView(GiseTasarimi.baslik(this, "Hesap kodu", "Bilgisayardaki gişe girişini onayla."));
+        ana.addView(GiseTasarimi.baslik(this, "Hesap kodu", "Gişe hesabına giriş"));
         LinearLayout kart = new LinearLayout(this);
         kart.setOrientation(LinearLayout.VERTICAL);
         kart.setPadding(bosluk, bosluk, bosluk, bosluk);
@@ -72,31 +73,31 @@ public final class HesapKoduActivity extends Activity {
         kartBoyut.topMargin = bosluk;
         ana.addView(kart, kartBoyut);
 
-        kod = GiseTasarimi.etiket(this, "— — —", 33, GiseTasarimi.METIN, true);
+        kodBasligi = GiseTasarimi.etiket(this, "", 17, GiseTasarimi.METIN, true);
+        kart.addView(kodBasligi);
+        kod = GiseTasarimi.etiket(this, "", 33, GiseTasarimi.METIN, true);
         kod.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
         kart.addView(kod);
         durum = GiseTasarimi.etiket(this, "", 14, GiseTasarimi.IKINCIL, false);
         kart.addView(durum);
 
-        eslesme = new LinearLayout(this);
-        eslesme.setOrientation(LinearLayout.VERTICAL);
-        eslesme.setPadding(0, bosluk, 0, bosluk / 2);
+        GiseTasarimi.dugme(ana, "Bilet okut", true,
+            () -> startActivity(new Intent(this, MainActivity.class)));
+        boolean yeniTelefon = anahtar().isEmpty();
+        ayarlar = GiseTasarimi.acilirBolum(ana, "Telefon ayarları", yeniTelefon);
         eslesmeKodu = new EditText(this);
         eslesmeKodu.setSingleLine(true);
         eslesmeKodu.setHint("Bilgisayardaki 8 karakterli kod");
         eslesmeKodu.setFilters(new InputFilter[]{new InputFilter.AllCaps(), new InputFilter.LengthFilter(8)});
-        eslesme.addView(eslesmeKodu);
-        esle = GiseTasarimi.dugme(eslesme, "Telefonu eşleştir", true, this::esle);
+        ayarlar.addView(eslesmeKodu);
+        esle = GiseTasarimi.dugme(ayarlar, "Telefonu eşleştir", false, this::esle);
         eslesmeDurumu = GiseTasarimi.etiket(this, "", 12, GiseTasarimi.IKINCIL, false);
-        eslesme.addView(eslesmeDurumu);
-        ana.addView(eslesme);
-
-        GiseTasarimi.dugme(ana, "Eşleştirme alanını aç", false, () -> eslesme.setVisibility(View.VISIBLE));
-        GiseTasarimi.dugme(ana, "QR ve Bluetooth okuyucu", false,
-            () -> startActivity(new Intent(this, MainActivity.class)));
-        GiseTasarimi.dugme(ana, "Kod bildirimlerini aç", false, this::bildirimIzni);
-        eslesme.setVisibility(anahtar().isEmpty() ? View.VISIBLE : View.GONE);
-        durum.setText(anahtar().isEmpty() ? "Önce bilgisayardaki hesabınla eşleştir." : "Bilgisayardan kod iste.");
+        ayarlar.addView(eslesmeDurumu);
+        GiseTasarimi.dugme(ayarlar, "Kod bildirimlerini aç", false, this::bildirimIzni);
+        if (yeniTelefon)
+            kodYok("Telefonu eşleştir", "Bilgisayarın verdiği 8 karakterli kodu aşağıya yaz.");
+        else
+            kodYok("Giriş kodu bekleniyor", KOD_YONERGESI);
         getSystemService(NotificationManager.class).createNotificationChannel(
             new NotificationChannel(KANAL, "Gişe giriş kodları", NotificationManager.IMPORTANCE_DEFAULT));
     }
@@ -141,8 +142,9 @@ public final class HesapKoduActivity extends Activity {
                 ayar.edit().putString("telefon_anahtari", yanit.govde).apply();
                 guncelle(() -> {
                     eslesmeKodu.setText("");
-                    eslesme.setVisibility(View.GONE);
-                    durum.setText("Telefon eşleşti. Bilgisayardan kod iste.");
+                    eslesmeDurumu.setText("");
+                    ayarlar.setVisibility(View.GONE);
+                    kodYok("Telefon eşleşti", KOD_YONERGESI);
                 });
             } catch (IOException hata) {
                 guncelle(() -> eslesmeDurumu.setText("Bilgisayardaki gişe uygulamasını açıp tekrar dene."));
@@ -162,15 +164,13 @@ public final class HesapKoduActivity extends Activity {
                 if (anahtar().equals(token))
                     ayar.edit().remove("telefon_anahtari").apply();
                 guncelle(() -> {
-                    kod.setText("— — —");
-                    durum.setText("Eşleştirme yenilenmeli.");
-                    eslesme.setVisibility(View.VISIBLE);
+                    kodYok("Telefonu yeniden eşleştir", "PC’de Telefonu değiştir’i açıp yeni eşleştirme kodu al.");
+                    ayarlar.setVisibility(View.VISIBLE);
                     bildirimiKapat();
                 });
             } else if (yanit.durum == 204) {
                 guncelle(() -> {
-                    kod.setText("— — —");
-                    durum.setText("Bilgisayardan kod iste.");
+                    kodYok("Giriş kodu bekleniyor", KOD_YONERGESI);
                     bildirimiKapat();
                 });
             } else if (yanit.durum == 200) {
@@ -181,6 +181,8 @@ public final class HesapKoduActivity extends Activity {
                 String id = kayit.getString("id");
                 int saniye = kayit.getInt("kalanSaniye");
                 guncelle(() -> {
+                    kodBasligi.setText("Giriş kodun");
+                    kod.setVisibility(View.VISIBLE);
                     kod.setText(deger.substring(0, 3) + " " + deger.substring(3));
                     durum.setText("Bilgisayara yaz · Kalan süre " + saniye + " sn");
                     if (!id.equals(sonKodId)) {
@@ -191,18 +193,24 @@ public final class HesapKoduActivity extends Activity {
             }
         } catch (IOException | org.json.JSONException hata) {
             guncelle(() -> {
-                kod.setText("— — —");
-                durum.setText("Gişe bağlantısı bekleniyor. Windows uygulamasını açık tut.");
+                kodYok("Bilgisayar bekleniyor", "Windows’ta gişe uygulamasını açık tut.");
                 bildirimiKapat();
             });
         }
+    }
+
+    private void kodYok(String baslik, String aciklama) {
+        kodBasligi.setText(baslik);
+        kod.setVisibility(View.GONE);
+        kod.setText("");
+        durum.setText(aciklama);
     }
 
     private void bildirimIzni() {
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 18);
         else
-            durum.setText("Kod bildirimi açık. Yeni kodu bilgisayardan iste.");
+            eslesmeDurumu.setText("Kod bildirimi açık.");
     }
 
     private void bildirimGonder(String deger, int saniye) {

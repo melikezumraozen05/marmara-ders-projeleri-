@@ -13,11 +13,14 @@ partial class GirisKontrolForm
         qr = new Button();
         durum = new Label();
         android = new Button();
+        ayarlar = new Button();
+        comSecenekleri = new FlowLayoutPanel();
         portlar = new ComboBox();
         bluetooth = new Button();
         eslesme = new Label();
 
         panel.SuspendLayout();
+        comSecenekleri.SuspendLayout();
         SuspendLayout();
 
         panel.Name = "panel";
@@ -86,10 +89,23 @@ partial class GirisKontrolForm
         android.UseVisualStyleBackColor = false;
         android.AutoSize = true;
         android.TabIndex = 4;
+        ayarlar.Name = "ayarlar";
+        ayarlar.Text = "Bluetooth seçenekleri";
+        ayarlar.AutoSize = true;
+        ayarlar.TabIndex = 5;
+        ayarlar.Click += BluetoothSecenekleriniGoster;
+        ayarlar.FlatStyle = FlatStyle.Flat;
+        ayarlar.FlatAppearance.BorderColor = Color.FromArgb(226, 217, 224);
+        ayarlar.BackColor = Color.White;
+        ayarlar.UseVisualStyleBackColor = false;
+        comSecenekleri.Name = "comSecenekleri";
+        comSecenekleri.AutoSize = true;
+        comSecenekleri.WrapContents = false;
+        comSecenekleri.TabIndex = 6;
         portlar.Name = "portlar";
         portlar.Size = new Size(80, 25);
         portlar.DropDownStyle = ComboBoxStyle.DropDownList;
-        portlar.TabIndex = 5;
+        portlar.TabIndex = 0;
         bluetooth.Name = "bluetooth";
         bluetooth.Click += BluetoothDinleTiklandi;
         bluetooth.Text = "COM dinle";
@@ -103,7 +119,7 @@ partial class GirisKontrolForm
         bluetooth.UseVisualStyleBackColor = false;
         bluetooth.AutoSize = true;
         bluetooth.Enabled = false;
-        bluetooth.TabIndex = 6;
+        bluetooth.TabIndex = 1;
         eslesme.Name = "eslesme";
         eslesme.Size = new Size(560, 38);
         eslesme.ForeColor = Color.FromArgb(97, 81, 105);
@@ -115,13 +131,15 @@ partial class GirisKontrolForm
         panel.Controls.Add(qr);
         panel.Controls.Add(durum);
         panel.Controls.Add(android);
-        panel.Controls.Add(portlar);
-        panel.Controls.Add(bluetooth);
+        panel.Controls.Add(ayarlar);
         panel.Controls.Add(eslesme);
+        comSecenekleri.Controls.Add(portlar);
+        comSecenekleri.Controls.Add(bluetooth);
+        panel.Controls.Add(comSecenekleri);
         panel.SetFlowBreak(etkinlik, true);
         panel.SetFlowBreak(qr, true);
         panel.SetFlowBreak(durum, true);
-        panel.SetFlowBreak(bluetooth, true);
+        panel.SetFlowBreak(ayarlar, true);
         panel.SetFlowBreak(eslesme, true);
 
         Name = "GirisKontrolForm";
@@ -135,6 +153,8 @@ partial class GirisKontrolForm
         AcceptButton = islet;
         Controls.Add(panel);
 
+        comSecenekleri.ResumeLayout(false);
+        comSecenekleri.PerformLayout();
         panel.ResumeLayout(false);
         panel.PerformLayout();
         ResumeLayout(false);
@@ -149,6 +169,8 @@ partial class GirisKontrolForm
     private Button qr;
     private Label durum;
     private Button android;
+    private Button ayarlar;
+    private FlowLayoutPanel comSecenekleri;
     private ComboBox portlar;
     private Button bluetooth;
     private Label eslesme;

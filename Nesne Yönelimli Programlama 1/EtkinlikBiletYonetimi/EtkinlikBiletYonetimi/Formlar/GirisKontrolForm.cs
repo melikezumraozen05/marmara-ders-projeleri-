@@ -25,6 +25,8 @@ public sealed partial class GirisKontrolForm : Form
     public GirisKontrolForm(VeriTabani veri) : this()
     {
         servis = new GirisHizmeti(veri);
+        comSecenekleri.Visible = false;
+        eslesme.Visible = false;
         etkinlik.DisplayMember = nameof(Etkinlik.Ad);
         Shown += (_, _) =>
         {
@@ -47,6 +49,11 @@ public sealed partial class GirisKontrolForm : Form
     private async void AndroidBaglantisiTiklandi(object sender, EventArgs e) => await AndroidDegistirAsync();
 
     private void BluetoothDinleTiklandi(object sender, EventArgs e) => ComBaslat();
+
+    private void BluetoothSecenekleriniGoster(object sender, EventArgs e)
+    {
+        comSecenekleri.Visible = !comSecenekleri.Visible;
+    }
 
     private void YerelOnay()
     {
@@ -92,7 +99,7 @@ public sealed partial class GirisKontrolForm : Form
                 etkinlik.Enabled = true;
                 bluetooth.Enabled = false;
                 android.Text = "Android bağlantısını başlat";
-                eslesme.Text = "";
+                eslesme.Visible = false;
                 return;
             }
 
@@ -102,7 +109,8 @@ public sealed partial class GirisKontrolForm : Form
             etkinlik.Enabled = false;
             bluetooth.Enabled = portlar.Items.Count > 0;
             android.Text = "Android bağlantısını kapat";
-            eslesme.Text = $"Gişe kodu {kopru.EslesmeKodu} · Emülatör adresi http://10.0.2.2:{AndroidGirisKoprusu.Port}/giris";
+            eslesme.Text = $"Gişe kodu {kopru.EslesmeKodu} · Telefonda Bilet okut ekranına yaz.";
+            eslesme.Visible = true;
         }
         catch (Exception hata) when (hata is IOException or InvalidOperationException)
         {

@@ -21,6 +21,7 @@ public sealed class RaporForm : Form
     private readonly Label ozet = new() { Dock = DockStyle.Fill, Padding = new Padding(10, 4, 4, 4) };
     private readonly Button pdf = new() { Text = "PDF", AutoSize = true, Enabled = false };
     private readonly Button excel = new() { Text = "Excel", AutoSize = true, Enabled = false };
+    private readonly Button biletCiktisi = new() { Text = "Seçili biletin çıktısı", AutoSize = true, Enabled = false };
     private readonly Button karsilastir = new() { Text = "Seçili iki etkinliği karşılaştır", AutoSize = true, Enabled = false };
     private readonly DataGridView liste = new()
     {
@@ -53,7 +54,7 @@ public sealed class RaporForm : Form
         var kontroller = new FlowLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(7) };
         var getir = new Button { Text = "Raporu getir", AutoSize = true };
         var bugun = new Button { Text = "Bugün", AutoSize = true };
-        kontroller.Controls.AddRange([rapor, baslangic, bitis, tur, mekan, filtre, kisi, getir, bugun, pdf, excel, karsilastir]);
+        kontroller.Controls.AddRange([rapor, baslangic, bitis, tur, mekan, filtre, kisi, getir, bugun, pdf, excel, biletCiktisi, karsilastir]);
         duzen.Controls.Add(kontroller, 0, 0);
         duzen.Controls.Add(liste, 0, 1);
         duzen.Controls.Add(ozet, 0, 2);
@@ -68,7 +69,15 @@ public sealed class RaporForm : Form
             Yenile();
         };
         karsilastir.Click += (_, _) => GelirKarsilastir();
-        liste.SelectionChanged += (_, _) => KarsilastirmaDurumu();
+        liste.SelectionChanged += (_, _) => SecimDurumu();
+        biletCiktisi.Click += (_, _) =>
+        {
+            if (SeciliBiletNo() is not string biletNo)
+                return;
+            using var form = new BiletCiktiForm(veri, biletNo);
+            GiseTema.FormuBicimlendir(form);
+            form.ShowDialog(this);
+        };
         pdf.Click += (_, _) => DisaAktar(true);
         excel.Click += (_, _) => DisaAktar(false);
         Shown += (_, _) =>
@@ -100,7 +109,8 @@ public sealed class RaporForm : Form
         kisi.Visible = gecmis;
         tur.Enabled = rapor.SelectedIndex is 0 or 2;
         mekan.Visible = filtre.Visible = karsilastir.Visible = rapor.SelectedIndex == 2;
-        karsilastir.Enabled = false;
+        biletCiktisi.Visible = rapor.SelectedIndex != 2;
+        karsilastir.Enabled = biletCiktisi.Enabled = false;
         if (rapor.SelectedIndex == 2)
             bitis.Value = baslangic.Value.AddDays(30);
         pdf.Enabled = excel.Enabled = false;
@@ -159,14 +169,14 @@ public sealed class RaporForm : Form
                 if (yeni.Columns.Contains(ad))
                     yeni.Columns[ad].ColumnName = etiket;
 
-            karsilastir.Enabled = false;
+            karsilastir.Enabled = biletCiktisi.Enabled = false;
             liste.DataSource = yeni;
             if (liste.Columns.Contains("Doluluk"))
                 liste.Columns["Doluluk"].DefaultCellStyle.Format = "P1";
             tablo?.Dispose();
             tablo = yeni;
             sonBaslik = rapor.Text;
-            KarsilastirmaDurumu();
+            SecimDurumu();
             sonDonem = rapor.SelectedIndex == 3 ? kisi.Text : $"{ilk:dd.MM.yyyy} – {son.AddDays(-1):dd.MM.yyyy}";
             sonDonem += $" | {adet} bilet · {toplam.Tutar.ToString("C2", Turkce)}";
             ozet.Text = sonDonem + ekstra;
@@ -178,8 +188,18 @@ public sealed class RaporForm : Form
         }
     }
 
-    private void KarsilastirmaDurumu()
+    private string SeciliBiletNo()
     {
+        if (rapor.Text != sonBaslik || liste.SelectedRows.Count != 1
+            || liste.SelectedRows[0].DataBoundItem is not DataRowView secim
+            || !secim.Row.Table.Columns.Contains("Bilet no"))
+            return null;
+        return secim.Row.Field<string>("Bilet no");
+    }
+
+    private void SecimDurumu()
+    {
+        biletCiktisi.Enabled = SeciliBiletNo() is not null;
         karsilastir.Enabled = rapor.SelectedIndex == 2 && sonBaslik == rapor.Text && tablo?.Columns.Contains("Tutar") == true
             && Equals(tablo, liste.DataSource) && liste.SelectedRows.Count == 2;
     }
